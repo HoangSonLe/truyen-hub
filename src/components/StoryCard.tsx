@@ -47,7 +47,7 @@ export function StoryCard({ story }: StoryCardProps) {
       </div>
 
       <div className="flex flex-1 flex-col p-3.5">
-        <h3 className="line-clamp-2 font-serif text-base font-bold leading-snug text-stone-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-400">
+        <h3 className="line-clamp-2 text-base font-bold leading-snug text-stone-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-400">
           {story.title}
         </h3>
         <p className="mt-1 text-xs text-stone-500 dark:text-slate-400">

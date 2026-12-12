@@ -67,7 +67,7 @@ export function StoryDetailPage() {
           />
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="font-serif text-3xl font-bold leading-tight">{story.title}</h1>
+          <h1 className="text-3xl font-bold leading-tight">{story.title}</h1>
           {story.subtitle && (
             <p className="mt-1 italic text-stone-500 dark:text-slate-400">{story.subtitle}</p>
           )}
@@ -104,10 +104,10 @@ export function StoryDetailPage() {
       </section>
 
       <section className="mt-10">
-        <h2 className="mb-3 border-b border-stone-200 pb-2 font-serif text-xl font-bold dark:border-slate-800">
+        <h2 className="mb-3 border-b border-stone-200 pb-2 text-xl font-bold dark:border-slate-800">
           Văn án
         </h2>
-        <div className="space-y-3 font-serif leading-relaxed text-stone-700 dark:text-slate-300">
+        <div className="space-y-3 leading-relaxed text-stone-700 dark:text-slate-300">
           {story.synopsis.split(/\n\s*\n/).map((para, i) => (
             <p key={i}>{para}</p>
           ))}
@@ -116,7 +116,7 @@ export function StoryDetailPage() {
 
       <section className="mt-10">
         <div className="mb-3 flex items-center justify-between border-b border-stone-200 pb-2 dark:border-slate-800">
-          <h2 className="font-serif text-xl font-bold">
+          <h2 className="text-xl font-bold">
             Danh sách chương <span className="text-base font-normal text-stone-500">({story.chapterCount})</span>
           </h2>
           <button

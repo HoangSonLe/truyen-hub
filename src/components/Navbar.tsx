@@ -9,7 +9,7 @@ export function Navbar() {
   return (
     <header className="sticky top-0 z-40 h-14 border-b border-stone-200 bg-white/90 backdrop-blur-sm dark:border-slate-800 dark:bg-[#0d1117]/90">
       <div className="mx-auto flex h-full max-w-5xl items-center justify-between px-4 sm:px-6">
-        <Link to="/" className="flex items-center gap-2 font-serif text-lg font-bold">
+        <Link to="/" className="flex items-center gap-2 text-lg font-bold">
           <BookOpen className="h-5 w-5 text-amber-600" />
           {SITE_CONFIG.name}
         </Link>

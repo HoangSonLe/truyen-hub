@@ -63,7 +63,7 @@ export function BrowsePage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl dark:text-slate-100">
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl dark:text-slate-100">
           Kho Truyện Nguyên Sang
         </h1>
         <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">

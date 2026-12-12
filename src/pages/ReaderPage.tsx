@@ -225,7 +225,7 @@ export function ReaderPage() {
           {arcTitle && (
             <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-amber-600">{arcTitle}</div>
           )}
-          <h1 className="font-serif text-2xl font-bold leading-snug sm:text-3xl">{chapter.title}</h1>
+          <h1 className="text-2xl font-bold leading-snug sm:text-3xl">{chapter.title}</h1>
           <div className={`mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs ${themeStyle.muted}`}>
             <span>{formatWordCount(chapter.wordCount)}</span>
             <span>·</span>

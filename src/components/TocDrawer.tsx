@@ -35,7 +35,7 @@ export function TocDrawer({
       >
         <div className="flex items-center justify-between border-b border-stone-200 px-4 py-3.5 dark:border-slate-800">
           <div className="min-w-0">
-            <h3 className="truncate font-serif text-base font-bold text-stone-900 dark:text-slate-100">
+            <h3 className="truncate text-base font-bold text-stone-900 dark:text-slate-100">
               {story.title}
             </h3>
             <p className="text-xs text-stone-500 dark:text-slate-400">

@@ -1,4 +1,4 @@
-name: Deploy Mặc Đình lên GitHub Pages
+name: Deploy My Lane lên GitHub Pages
 
 on:
   push:

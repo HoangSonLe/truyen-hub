@@ -1,4 +1,4 @@
-# Mặc Đình — Truyện Chữ Nguyên Sang
+# My Lane — Truyện Chữ Nguyên Sang
 
 Web đọc truyện chữ tĩnh (Vite + React + Tailwind), chạy trên GitHub Pages: https://hoangsonle.github.io/truyen-hub/
 

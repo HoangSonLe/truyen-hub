@@ -6,13 +6,13 @@ import type {
 } from '../types/novel';
 
 const KEYS = {
-  uiTheme: 'macdinh:ui-theme',
-  readerPrefs: 'macdinh:reader-prefs',
-  history: 'macdinh:reading-history',
-  bookmarks: 'macdinh:story-bookmarks',
-  paragraphBookmarks: 'macdinh:paragraph-bookmarks',
-  storyNotes: 'macdinh:story-notes',
-  audioPrefs: 'macdinh:audio-prefs',
+  uiTheme: 'mylane:ui-theme',
+  readerPrefs: 'mylane:reader-prefs',
+  history: 'mylane:reading-history',
+  bookmarks: 'mylane:story-bookmarks',
+  paragraphBookmarks: 'mylane:paragraph-bookmarks',
+  storyNotes: 'mylane:story-notes',
+  audioPrefs: 'mylane:audio-prefs',
 };
 
 export const DEFAULT_READER_PREFS: ReaderPreferences = {

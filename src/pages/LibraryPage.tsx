@@ -52,7 +52,7 @@ export function LibraryPage() {
   return (
     <div className="mx-auto max-w-6xl space-y-6 px-4 py-8 sm:px-6">
       <div>
-        <h1 className="font-serif text-2xl font-bold text-stone-900 sm:text-3xl dark:text-slate-100">
+        <h1 className="text-2xl font-bold text-stone-900 sm:text-3xl dark:text-slate-100">
           Tủ Truyện Cá Nhân
         </h1>
         <p className="mt-1 text-sm text-stone-500 dark:text-slate-400">
@@ -128,7 +128,7 @@ export function LibraryPage() {
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/truyen/${item.storySlug}`}
-                      className="block truncate font-serif text-base font-bold text-stone-900 hover:text-amber-700 dark:text-slate-100"
+                      className="block truncate text-base font-bold text-stone-900 hover:text-amber-700 dark:text-slate-100"
                     >
                       {item.storyTitle}
                     </Link>
@@ -198,7 +198,7 @@ export function LibraryPage() {
                   <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">
                     {q.storyTitle} · {q.chapterTitle}
                   </div>
-                  <p className="mt-1.5 font-serif text-sm italic text-stone-700 group-hover:text-stone-900 dark:text-slate-300 dark:group-hover:text-white">
+                  <p className="mt-1.5 text-sm italic text-stone-700 group-hover:text-stone-900 dark:text-slate-300 dark:group-hover:text-white">
                     “{q.excerpt}...”
                   </p>
                 </Link>

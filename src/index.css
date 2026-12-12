@@ -5,9 +5,9 @@
 @layer base {
   :root {
     --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
-    --font-serif-literata: 'Literata', Georgia, serif;
-    --font-serif-lora: 'Lora', Georgia, serif;
-    --font-serif-merriweather: 'Merriweather', Georgia, serif;
+    --font-serif-literata: 'Literata', 'Times New Roman', serif;
+    --font-serif-lora: 'Lora', 'Times New Roman', serif;
+    --font-serif-merriweather: 'Merriweather', 'Times New Roman', serif;
   }
 
   html {

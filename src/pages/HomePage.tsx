@@ -17,7 +17,7 @@ export function HomePage() {
 
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
-      <h1 className="mb-1 font-serif text-2xl font-bold">{SITE_CONFIG.tagline}</h1>
+      <h1 className="mb-1 text-2xl font-bold">{SITE_CONFIG.tagline}</h1>
       <p className="mb-8 text-sm text-stone-500 dark:text-slate-400">{SITE_CONFIG.description}</p>
 
       {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
@@ -41,7 +41,7 @@ export function HomePage() {
               />
             )}
             <div className="min-w-0">
-              <h2 className="font-serif text-lg font-bold">{s.title}</h2>
+              <h2 className="text-lg font-bold">{s.title}</h2>
               <p className="mt-0.5 text-sm text-stone-500 dark:text-slate-400">
                 {s.author} · {formatStatusLabel(s.status)} · {s.chapterCount} chương
               </p>
