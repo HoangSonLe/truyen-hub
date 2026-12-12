@@ -1,0 +1,156 @@
+export type StoryStatus = 'ongoing' | 'completed' | 'hiatus';
+
+export interface ArcInfo {
+  id: string;
+  number: number;
+  title: string;
+  description?: string;
+}
+
+export interface AudioTrack {
+  id: string;
+  label: string;
+  engine: 'neural-mp3' | 'custom-audio';
+  voiceId?: string;
+  audioUrl: string;
+  timingsUrl?: string | null;
+}
+
+export interface AudioTimingSegment {
+  paragraphIndex: number;
+  start: number;
+  end: number;
+}
+
+export interface AudioTimingManifest {
+  voice: string;
+  duration: number;
+  segments: AudioTimingSegment[];
+}
+
+export interface ChapterMeta {
+  number: number;
+  title: string;
+  arc: string;
+  publishedAt: string;
+  summary?: string;
+  wordCount: number;
+  readingMinutes: number;
+  listeningMinutes: number;
+  hasAiAudio: boolean;
+  audioTracks: AudioTrack[];
+}
+
+export interface ChapterParagraph {
+  index: number;
+  type: 'narrative' | 'dialogue' | 'quote' | 'scene-break' | 'heading';
+  plainText: string;
+  html: string;
+}
+
+export interface ChapterDetail {
+  storySlug: string;
+  storyTitle: string;
+  storyCover: string;
+  defaultVoice: string;
+  number: number;
+  title: string;
+  arc: string;
+  publishedAt: string;
+  summary?: string;
+  wordCount: number;
+  readingMinutes: number;
+  listeningMinutes: number;
+  audioTracks: AudioTrack[];
+  paragraphs: ChapterParagraph[];
+  prevChapter: { number: number; title: string } | null;
+  nextChapter: { number: number; title: string } | null;
+}
+
+export interface LoreDoc {
+  id: string;
+  title: string;
+  order: number;
+  category: string;
+  html: string;
+}
+
+export interface StorySummary {
+  slug: string;
+  title: string;
+  subtitle?: string;
+  author: string;
+  cover: string;
+  status: StoryStatus;
+  genres: string[];
+  tags: string[];
+  featured: boolean;
+  defaultVoice: string;
+  updatedAt: string;
+  synopsis: string;
+  chapterCount: number;
+  totalWords: number;
+  totalListeningMinutes: number;
+  hasAiAudio: boolean;
+  latestChapter: {
+    number: number;
+    title: string;
+    publishedAt: string;
+  } | null;
+}
+
+export interface StoryDetail extends StorySummary {
+  arcs: ArcInfo[];
+  chapters: ChapterMeta[];
+  lore: LoreDoc[];
+}
+
+export interface CatalogData {
+  generatedAt: string;
+  genres: string[];
+  stories: StorySummary[];
+}
+
+export type ReaderTheme = 'light' | 'sepia' | 'dark' | 'amoled';
+export type ReaderFont = 'literata' | 'lora' | 'merriweather' | 'sans';
+export type ReaderMaxWidth = 'sm' | 'md' | 'lg';
+
+export interface ReaderPreferences {
+  theme: ReaderTheme;
+  fontFamily: ReaderFont;
+  fontSize: number;
+  lineHeight: number;
+  maxWidth: ReaderMaxWidth;
+  textAlign: 'left' | 'justify';
+  paragraphSpacing: 'normal' | 'relaxed';
+}
+
+export interface ReadingHistoryItem {
+  storySlug: string;
+  storyTitle: string;
+  storyCover: string;
+  chapterNumber: number;
+  chapterTitle: string;
+  scrollPercent: number;
+  paragraphIndex: number;
+  audioTime: number;
+  mode: 'read' | 'listen';
+  updatedAt: string;
+}
+
+export interface ParagraphBookmark {
+  id: string;
+  storySlug: string;
+  storyTitle: string;
+  chapterNumber: number;
+  chapterTitle: string;
+  paragraphIndex: number;
+  excerpt: string;
+  createdAt: string;
+}
+
+export interface StoryNote {
+  rating: number;
+  note: string;
+  updatedAt: string;
+}

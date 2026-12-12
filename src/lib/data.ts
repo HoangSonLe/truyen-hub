@@ -1,0 +1,67 @@
+import type {
+  AudioTimingManifest,
+  CatalogData,
+  ChapterDetail,
+  StoryDetail,
+} from '../types/novel';
+
+const catalogCache = { data: null as CatalogData | null };
+const storyCache = new Map<string, StoryDetail>();
+const chapterCache = new Map<string, ChapterDetail>();
+const timingsCache = new Map<string, AudioTimingManifest>();
+
+export function assetUrl(relativePath: string): string {
+  const clean = relativePath.replace(/^\/+/, '');
+  return `./${clean}`;
+}
+
+async function fetchJson<T>(relativePath: string): Promise<T> {
+  const res = await fetch(assetUrl(relativePath));
+  if (!res.ok) {
+    throw new Error(`Không thể tải dữ liệu (${res.status}): ${relativePath}`);
+  }
+  return (await res.json()) as T;
+}
+
+export async function getCatalog(): Promise<CatalogData> {
+  if (catalogCache.data) return catalogCache.data;
+  const data = await fetchJson<CatalogData>('data/catalog.json');
+  catalogCache.data = data;
+  return data;
+}
+
+export async function getStoryDetail(slug: string): Promise<StoryDetail> {
+  const cached = storyCache.get(slug);
+  if (cached) return cached;
+  const data = await fetchJson<StoryDetail>(`data/stories/${slug}.json`);
+  storyCache.set(slug, data);
+  return data;
+}
+
+export async function getChapterDetail(
+  slug: string,
+  chapterNumber: number
+): Promise<ChapterDetail> {
+  const key = `${slug}:${chapterNumber}`;
+  const cached = chapterCache.get(key);
+  if (cached) return cached;
+  const data = await fetchJson<ChapterDetail>(
+    `data/chapters/${slug}/${chapterNumber}.json`
+  );
+  chapterCache.set(key, data);
+  return data;
+}
+
+export async function getAudioTimings(
+  timingsPath: string
+): Promise<AudioTimingManifest | null> {
+  const cached = timingsCache.get(timingsPath);
+  if (cached) return cached;
+  try {
+    const data = await fetchJson<AudioTimingManifest>(timingsPath);
+    timingsCache.set(timingsPath, data);
+    return data;
+  } catch {
+    return null;
+  }
+}

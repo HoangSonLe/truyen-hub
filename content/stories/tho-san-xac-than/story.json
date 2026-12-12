@@ -1,0 +1,21 @@
+{
+  "slug": "tho-san-xac-than",
+  "title": "Thợ Săn Xác Thần",
+  "subtitle": "Tro tàn dưới đèn khí",
+  "author": "Lê Hoàng Sơn",
+  "cover": "covers/tho-san-xac-than.svg",
+  "status": "ongoing",
+  "genres": ["Dark Fantasy", "Gothic", "Kinh Dị", "Đấu Trí"],
+  "tags": ["Hơi Nước", "Luyện Kim", "Nguyên Sang"],
+  "featured": true,
+  "defaultVoice": "web-speech",
+  "updatedAt": "2026-12-12",
+  "synopsis": "Gần bốn trăm năm sau Vẫn Lạc Kỷ, con người sống co cụm sau những bức tường đá, thắp lò hơi bằng quặng móc lên từ vùng đất chết và tụng kinh trước từng van áp suất để không ai lặp lại tội lỗi của thời đại cũ.\n\nỞ Tàn Đăng Trấn — thị trấn biên ải nằm sát nách vực Phế Lô Uyên — Lucien Vance, một kẻ săn xác hạng bét, trở về từ màn sương đỏ với một thứ không thuộc về con người găm trong lồng ngực. Hắn có rất ít thời gian, rất ít đạn bạc, và một cô bé phải giấu dưới hầm khỏi những người mặc áo xám.",
+  "arcs": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "title": "Quyển 1: Tro Tàn Dưới Đèn Khí"
+    }
+  ]
+}

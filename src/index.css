@@ -1,0 +1,64 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    --font-sans: 'Be Vietnam Pro', system-ui, -apple-system, sans-serif;
+    --font-serif-literata: 'Literata', Georgia, serif;
+    --font-serif-lora: 'Lora', Georgia, serif;
+    --font-serif-merriweather: 'Merriweather', Georgia, serif;
+  }
+
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: #f8f7f4;
+    color: #1c1917;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  .dark body {
+    background-color: #0d1117;
+    color: #e6edf3;
+  }
+}
+
+/* Reader font classes */
+.reader-font-literata {
+  font-family: var(--font-serif-literata);
+}
+
+.reader-font-lora {
+  font-family: var(--font-serif-lora);
+}
+
+.reader-font-merriweather {
+  font-family: var(--font-serif-merriweather);
+}
+
+.reader-font-sans {
+  font-family: var(--font-sans);
+}
+
+/* Custom subtle scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(120, 113, 108, 0.35);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(120, 113, 108, 0.55);
+}

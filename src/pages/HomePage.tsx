@@ -1,0 +1,62 @@
+import { useEffect, useState } from 'react';
+import { Link } from 'react-router-dom';
+import { SITE_CONFIG } from '../config/site';
+import { assetUrl, getCatalog } from '../lib/data';
+import { formatDateVi, formatStatusLabel } from '../lib/format';
+import type { StorySummary } from '../types/novel';
+
+export function HomePage() {
+  const [stories, setStories] = useState<StorySummary[] | null>(null);
+  const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    getCatalog()
+      .then((data) => setStories(data.stories))
+      .catch((err) => setError(err instanceof Error ? err.message : 'Không tải được danh sách truyện'));
+  }, []);
+
+  return (
+    <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
+      <h1 className="mb-1 font-serif text-2xl font-bold">{SITE_CONFIG.tagline}</h1>
+      <p className="mb-8 text-sm text-stone-500 dark:text-slate-400">{SITE_CONFIG.description}</p>
+
+      {error && <p className="text-red-600 dark:text-red-400">{error}</p>}
+
+      {!stories && !error && (
+        <div className="h-48 animate-pulse rounded-2xl bg-stone-200/60 dark:bg-slate-800/60" />
+      )}
+
+      <div className="space-y-4">
+        {stories?.map((s) => (
+          <Link
+            key={s.slug}
+            to={`/truyen/${s.slug}`}
+            className="flex gap-4 rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-amber-500 dark:border-slate-800 dark:bg-slate-900/60"
+          >
+            {s.cover && (
+              <img
+                src={assetUrl(s.cover)}
+                alt={s.title}
+                className="aspect-[2/3] w-24 shrink-0 rounded-lg object-cover shadow sm:w-28"
+              />
+            )}
+            <div className="min-w-0">
+              <h2 className="font-serif text-lg font-bold">{s.title}</h2>
+              <p className="mt-0.5 text-sm text-stone-500 dark:text-slate-400">
+                {s.author} · {formatStatusLabel(s.status)} · {s.chapterCount} chương
+              </p>
+              <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone-700 dark:text-slate-300">
+                {s.synopsis}
+              </p>
+              {s.latestChapter && (
+                <p className="mt-2 text-xs text-stone-500 dark:text-slate-500">
+                  Mới nhất: {s.latestChapter.title} · {formatDateVi(s.latestChapter.publishedAt)}
+                </p>
+              )}
+            </div>
+          </Link>
+        ))}
+      </div>
+    </div>
+  );
+}
