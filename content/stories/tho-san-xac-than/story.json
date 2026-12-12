@@ -1,16 +1,16 @@
 {
   "slug": "tho-san-xac-than",
   "title": "Thợ Săn Xác Thần",
-  "subtitle": "Tro tàn dưới đèn khí",
+  "subtitle": "Đèn khí, sương đỏ và cái giá của tri thức",
   "author": "Lê Hoàng Sơn",
   "cover": "covers/tho-san-xac-than.svg",
   "status": "ongoing",
   "genres": ["Dark Fantasy", "Gothic", "Kinh Dị", "Đấu Trí"],
-  "tags": ["Hơi Nước", "Luyện Kim", "Nguyên Sang"],
+  "tags": ["Hơi Nước", "Luyện Kim", "7 Con Đường", "Cthulhu", "Nguyên Sang"],
   "featured": true,
   "defaultVoice": "web-speech",
   "updatedAt": "2026-12-12",
-  "synopsis": "Gần bốn trăm năm sau Vẫn Lạc Kỷ, con người sống co cụm sau những bức tường đá, thắp lò hơi bằng quặng móc lên từ vùng đất chết và tụng kinh trước từng van áp suất để không ai lặp lại tội lỗi của thời đại cũ.\n\nỞ Tàn Đăng Trấn — thị trấn biên ải nằm sát nách vực Phế Lô Uyên — Lucien Vance, một kẻ săn xác hạng bét, trở về từ màn sương đỏ với một thứ không thuộc về con người găm trong lồng ngực. Hắn có rất ít thời gian, rất ít đạn bạc, và một cô bé phải giấu dưới hầm khỏi những người mặc áo xám.",
+  "synopsis": "“Phước lành cho linh hồn nhỏ bé.”\n\nBốn trăm năm sau Vẫn Lạc Kỷ, nhân loại lay lắt sau tường đá giữa mưa axit, đèn khí vàng đục và thứ tri thức càng hiểu sâu càng hóa điên. Ở nơi này, siêu phàm không phải giấc mơ — mà là đường cùng của kẻ tuyệt vọng, nơi mỗi lần ra tay đều phải tự trói mình trong Huyết Thệ và đánh đổi bằng chính lý trí.\n\nLucien Vance chưa từng muốn bước vào vũng bùn đó. Hắn chỉ bị dồn tới chân tường — giữa thứ đang đếm ngược dưới xương ức, một cô bé giấu dưới hầm, và những ván cờ tàn nhẫn với Giáo Đình cùng các thế lực ngủ say hàng thế kỷ, nơi phần thắng tốt nhất đôi khi chỉ là còn sống tới sáng mai.",
   "arcs": [
     {
       "id": "quyen-1",
