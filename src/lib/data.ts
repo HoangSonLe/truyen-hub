@@ -16,7 +16,8 @@ export function assetUrl(relativePath: string): string {
 }
 
 async function fetchJson<T>(relativePath: string): Promise<T> {
-  const res = await fetch(assetUrl(relativePath));
+  // GitHub Pages cache 10 phút; luôn hỏi lại server để chương/bìa mới hiện ngay (304 nếu không đổi)
+  const res = await fetch(assetUrl(relativePath), { cache: 'no-cache' });
   if (!res.ok) {
     throw new Error(`Không thể tải dữ liệu (${res.status}): ${relativePath}`);
   }
