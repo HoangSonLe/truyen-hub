@@ -2,10 +2,12 @@ import type {
   AudioTimingManifest,
   CatalogData,
   ChapterDetail,
+  DonateGallery,
   StoryDetail,
 } from '../types/novel';
 
 const catalogCache = { data: null as CatalogData | null };
+let donatePromise: Promise<DonateGallery> | null = null;
 const storyCache = new Map<string, StoryDetail>();
 const chapterCache = new Map<string, ChapterDetail>();
 const timingsCache = new Map<string, AudioTimingManifest>();
@@ -65,4 +67,14 @@ export async function getAudioTimings(
   } catch {
     return null;
   }
+}
+
+export function getDonateGallery(): Promise<DonateGallery> {
+  if (!donatePromise) {
+    donatePromise = fetchJson<DonateGallery>('data/donate.json').catch(() => {
+      donatePromise = null;
+      return { images: [] };
+    });
+  }
+  return donatePromise;
 }

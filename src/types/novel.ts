@@ -154,3 +154,13 @@ export interface StoryNote {
   note: string;
   updatedAt: string;
 }
+
+export interface DonateImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
+export interface DonateGallery {
+  images: DonateImage[];
+}

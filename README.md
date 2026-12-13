@@ -5,6 +5,7 @@ Web đọc truyện chữ tĩnh (Vite + React + Tailwind), chạy trên GitHub P
 - Trang truyện: tên, văn án, thông tin cơ bản, danh sách chương.
 - Trình đọc: 4 màu nền, 4 font, cỡ chữ, giãn dòng, độ rộng khung, căn lề; phím tắt `←`/`→` chuyển chương, `T` mục lục, `S` tùy chỉnh.
 - Nghe truyện bằng giọng có sẵn của trình duyệt (Web Speech API) — nút loa trên thanh công cụ.
+- Nút hộp quà "Ủng hộ" trên menu: mở popup ảnh vui kèm mã QR, xáo ngẫu nhiên, có nút lưu ảnh.
 
 ## Cấu trúc
 
@@ -12,6 +13,7 @@ Web đọc truyện chữ tĩnh (Vite + React + Tailwind), chạy trên GitHub P
 content/stories/<slug>/
 ├── story.json        # Tên, văn án, thể loại, danh sách quyển
 └── chapters/*.md     # Chương (frontmatter: number, title, arc, publishedAt)
+content/donate/       # Ảnh ủng hộ tác giả (png/jpg/webp/avif/gif)
 public/covers/        # Ảnh bìa
 scripts/
 ├── sync-from-second-brain.mjs  # Lấy chương đã commit từ repo nguồn, cắt ghi chú nội bộ
@@ -34,3 +36,9 @@ Chương được đồng bộ tự động: mỗi lần repo nguồn (private) 
 ```bash
 node scripts/sync-from-second-brain.mjs --source ../second-brain
 ```
+
+## Thêm ảnh ủng hộ
+
+Chép ảnh vào `content/donate/` rồi commit/push — xong. Lúc build, `build-content.mjs` tự thu ảnh về tối đa 1600px (JPEG; GIF giữ nguyên) ra `public/donate/` và ghi danh sách vào `public/data/donate.json`. Thư mục trống thì nút "Ủng hộ" tự ẩn.
+
+Trước khi thêm, thử quét QR trong ảnh bằng app ngân hàng: ảnh AI ghép QR nhỏ, nghiêng hoặc bị vẽ lại có thể quét không ra.

@@ -2,12 +2,20 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import sharp from 'sharp';
 
 const ROOT_DIR = process.cwd();
 const CONTENT_DIR = path.join(ROOT_DIR, 'content', 'stories');
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const OUTPUT_DATA_DIR = path.join(PUBLIC_DIR, 'data');
 const AUDIO_DIR = path.join(PUBLIC_DIR, 'audio');
+
+// Ảnh "Ủng hộ tác giả": thả ảnh gốc vào content/donate/, build tự thu nhỏ ra public/donate/
+const DONATE_SOURCE_DIR = path.join(ROOT_DIR, 'content', 'donate');
+const DONATE_OUTPUT_DIR = path.join(PUBLIC_DIR, 'donate');
+const DONATE_IMAGE_EXT = /\.(png|jpe?g|webp|avif|gif)$/i;
+// Đủ lớn để mã QR nhỏ trong ảnh vẫn quét được khi phóng to, đủ nhẹ để tải nhanh
+const DONATE_MAX_SIZE = 1600;
 
 const VOICE_LABELS = {
   'vi-VN-NamMinhNeural': 'Nam Minh (AI Neural)',
@@ -352,4 +360,65 @@ function build() {
   );
 }
 
+async function buildDonateGallery() {
+  ensureDir(DONATE_OUTPUT_DIR);
+  const sources = fs.existsSync(DONATE_SOURCE_DIR)
+    ? fs
+        .readdirSync(DONATE_SOURCE_DIR)
+        .filter((f) => DONATE_IMAGE_EXT.test(f))
+        .sort((a, b) => a.localeCompare(b, 'vi'))
+    : [];
+
+  const images = [];
+  const keep = new Set();
+
+  for (const file of sources) {
+    const srcPath = path.join(DONATE_SOURCE_DIR, file);
+    const base = file.replace(DONATE_IMAGE_EXT, '');
+    // GIF giữ nguyên để không mất chuyển động; còn lại xuất JPEG cho mọi app ngân hàng đọc được
+    const isGif = /\.gif$/i.test(file);
+    const outName = isGif ? file : `${base}.jpg`;
+    const outPath = path.join(DONATE_OUTPUT_DIR, outName);
+    keep.add(outName);
+
+    try {
+      const upToDate =
+        fs.existsSync(outPath) &&
+        fs.statSync(outPath).mtimeMs >= fs.statSync(srcPath).mtimeMs;
+      if (!upToDate) {
+        if (isGif) {
+          fs.copyFileSync(srcPath, outPath);
+        } else {
+          await sharp(srcPath)
+            .rotate()
+            .resize(DONATE_MAX_SIZE, DONATE_MAX_SIZE, {
+              fit: 'inside',
+              withoutEnlargement: true,
+            })
+            .flatten({ background: '#ffffff' })
+            .jpeg({ quality: 88, mozjpeg: true })
+            .toFile(outPath);
+        }
+      }
+      const { width, height } = await sharp(outPath).metadata();
+      images.push({ src: `donate/${outName}`, width, height });
+    } catch (err) {
+      console.warn(`[content:build] Bỏ qua ảnh ủng hộ lỗi: ${file} (${err.message})`);
+    }
+  }
+
+  // Xóa ảnh đã build nhưng không còn ảnh gốc
+  for (const file of fs.readdirSync(DONATE_OUTPUT_DIR)) {
+    if (!keep.has(file)) fs.rmSync(path.join(DONATE_OUTPUT_DIR, file), { force: true });
+  }
+
+  fs.writeFileSync(
+    path.join(OUTPUT_DATA_DIR, 'donate.json'),
+    JSON.stringify({ images }),
+    'utf8'
+  );
+  console.log(`[content:build] Đã chuẩn bị ${images.length} ảnh ủng hộ vào public/donate/`);
+}
+
 build();
+await buildDonateGallery();
