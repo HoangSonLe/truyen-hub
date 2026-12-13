@@ -775,7 +775,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       navigator.mediaSession.metadata = new MediaMetadata({
         title: chapter.title,
         artist: chapter.storyTitle,
-        album: activeTrack?.label || 'Mặc Đình',
+        album: activeTrack?.label || 'My Lane',
         artwork: chapter.storyCover
           ? [{ src: assetUrl(chapter.storyCover), sizes: '600x900', type: 'image/svg+xml' }]
           : [],

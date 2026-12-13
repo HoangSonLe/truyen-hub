@@ -417,7 +417,7 @@ async def main_async(args: argparse.Namespace) -> None:
 
 def main() -> None:
     parser = argparse.ArgumentParser(
-        description="Sinh audio TTS tiếng Việt cho Mặc Đình"
+        description="Sinh audio TTS tiếng Việt cho My Lane"
     )
     parser.add_argument("--story", type=str, default=None, help="Chỉ tạo cho 1 slug truyện")
     parser.add_argument("--chapter", type=int, default=None, help="Chỉ tạo cho 1 số chương")
