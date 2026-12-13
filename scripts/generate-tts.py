@@ -12,7 +12,7 @@ Cơ chế tối ưu:
 
 Cách dùng:
   py -3 -u scripts/generate-tts.py
-  py -3 -u scripts/generate-tts.py --story tho-san-xac-than --chapter 1
+  py -3 -u scripts/generate-tts.py --story tan-tro --chapter 1
   py -3 -u scripts/generate-tts.py --voices vi-VN-NamMinhNeural,vi-VN-HoaiMyNeural --force
 """
 

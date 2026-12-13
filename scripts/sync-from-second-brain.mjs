@@ -7,7 +7,7 @@
  * - Ngày đăng = ngày commit đầu tiên của file.
  *
  * Cách dùng:
- *   node scripts/sync-from-second-brain.mjs --source ../second-brain [--story tho-san-xac-than]
+ *   node scripts/sync-from-second-brain.mjs --source ../second-brain [--story tan-tro]
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -20,7 +20,7 @@ function arg(name, fallback) {
 
 const ROOT_DIR = process.cwd();
 const sourceRepo = path.resolve(arg('source', '../second-brain'));
-const storySlug = arg('story', 'tho-san-xac-than');
+const storySlug = arg('story', 'tan-tro');
 const projectsDir = path.join(sourceRepo, 'Personal', '01 - Project');
 const destDir = path.join(ROOT_DIR, 'content', 'stories', storySlug, 'chapters');
 
