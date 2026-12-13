@@ -1,8 +1,10 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowUpDown, BookOpen } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen } from 'lucide-react';
+import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getStoryDetail } from '../lib/data';
 import { formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
+import { scrollChildToCenter } from '../lib/scroll';
 import { getStoryHistory } from '../lib/storage';
 import type { StoryDetail } from '../types/novel';
 
@@ -11,6 +13,9 @@ export function StoryDetailPage() {
   const [story, setStory] = useState<StoryDetail | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [newestFirst, setNewestFirst] = useState(false);
+  const [listOverflows, setListOverflows] = useState(false);
+  const listRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<HTMLAnchorElement>(null);
 
   const history = useMemo(() => (slug ? getStoryHistory(slug) : null), [slug]);
 
@@ -26,6 +31,20 @@ export function StoryDetailPage() {
     if (!story) return [];
     return newestFirst ? [...story.chapters].reverse() : story.chapters;
   }, [story, newestFirst]);
+
+  // Danh sách cuộn riêng: đưa chương đang đọc dở vào giữa khung, không kéo cả trang
+  useEffect(() => {
+    const list = listRef.current;
+    if (!list) return;
+    setListOverflows(list.scrollHeight > list.clientHeight + 1);
+    if (activeRef.current) scrollChildToCenter(list, activeRef.current);
+    else list.scrollTop = 0;
+  }, [chapters]);
+
+  const scrollList = (to: 'top' | 'bottom') => {
+    const list = listRef.current;
+    if (list) list.scrollTo({ top: to === 'top' ? 0 : list.scrollHeight, behavior: 'smooth' });
+  };
 
   if (error) {
     return (
@@ -119,34 +138,65 @@ export function StoryDetailPage() {
           <h2 className="text-xl font-bold">
             Danh sách chương <span className="text-base font-normal text-stone-500">({story.chapterCount})</span>
           </h2>
-          <button
-            type="button"
-            onClick={() => setNewestFirst((v) => !v)}
-            className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-500 hover:bg-stone-100 dark:text-slate-400 dark:hover:bg-slate-800"
-          >
-            <ArrowUpDown className="h-3.5 w-3.5" />
-            {newestFirst ? 'Mới nhất trước' : 'Cũ nhất trước'}
-          </button>
+          <div className="flex items-center gap-1">
+            {listOverflows && (
+              <>
+                <button
+                  type="button"
+                  onClick={() => scrollList('top')}
+                  title="Lên đầu danh sách"
+                  aria-label="Lên đầu danh sách"
+                  className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-amber-600 dark:text-slate-400 dark:hover:bg-slate-800"
+                >
+                  <ArrowUpToLine className="h-3.5 w-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={() => scrollList('bottom')}
+                  title="Xuống cuối danh sách"
+                  aria-label="Xuống cuối danh sách"
+                  className="rounded-lg p-1.5 text-stone-500 hover:bg-stone-100 hover:text-amber-600 dark:text-slate-400 dark:hover:bg-slate-800"
+                >
+                  <ArrowDownToLine className="h-3.5 w-3.5" />
+                </button>
+              </>
+            )}
+            <button
+              type="button"
+              onClick={() => setNewestFirst((v) => !v)}
+              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-500 hover:bg-stone-100 dark:text-slate-400 dark:hover:bg-slate-800"
+            >
+              <ArrowUpDown className="h-3.5 w-3.5" />
+              {newestFirst ? 'Mới nhất trước' : 'Cũ nhất trước'}
+            </button>
+          </div>
         </div>
 
-        <ul className="grid gap-x-6 sm:grid-cols-2">
-          {chapters.map((ch) => (
-            <li key={ch.number}>
-              <Link
-                to={`/doc/${story.slug}/${ch.number}`}
-                className={`flex items-baseline justify-between gap-3 border-b border-dashed border-stone-200 py-2.5 text-sm hover:text-amber-600 dark:border-slate-800 ${
-                  history?.chapterNumber === ch.number ? 'font-semibold text-amber-700 dark:text-amber-400' : ''
-                }`}
-              >
-                <span className="truncate">{ch.title}</span>
-                <span className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
-                  {formatDateVi(ch.publishedAt)}
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <div
+          ref={listRef}
+          className="max-h-[min(60vh,560px)] overflow-y-auto overscroll-contain rounded-xl border border-stone-200 px-4 dark:border-slate-800"
+        >
+          <ul className="grid gap-x-6 sm:grid-cols-2">
+            {chapters.map((ch) => (
+              <li key={ch.number}>
+                <Link
+                  ref={history?.chapterNumber === ch.number ? activeRef : undefined}
+                  to={`/doc/${story.slug}/${ch.number}`}
+                  className={`flex items-baseline justify-between gap-3 border-b border-dashed border-stone-200 py-2.5 text-sm hover:text-amber-600 dark:border-slate-800 ${
+                    history?.chapterNumber === ch.number ? 'font-semibold text-amber-700 dark:text-amber-400' : ''
+                  }`}
+                >
+                  <span className="truncate">{ch.title}</span>
+                  <span className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
+                    {formatDateVi(ch.publishedAt)}
+                  </span>
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </div>
       </section>
+      <ScrollButtons />
     </div>
   );
 }

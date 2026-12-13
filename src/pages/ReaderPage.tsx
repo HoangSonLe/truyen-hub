@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, List, Settings, Square, Volume2 } from 'lucide-react';
 import { ReaderSettingsModal } from '../components/ReaderSettingsModal';
+import { ScrollButtons } from '../components/ScrollButtons';
 import { TocDrawer } from '../components/TocDrawer';
 import { useWebSpeech } from '../hooks/useWebSpeech';
 import { getChapterDetail, getStoryDetail } from '../lib/data';
@@ -323,6 +324,7 @@ export function ReaderPage() {
         onClose={() => setSettingsOpen(false)}
       />
       <TocDrawer open={tocOpen} story={story} currentChapterNumber={chapter.number} onClose={() => setTocOpen(false)} />
+      <ScrollButtons buttonClassName={`${themeStyle.border} ${themeStyle.cardBg} ${themeStyle.text}`} />
     </div>
   );
 }

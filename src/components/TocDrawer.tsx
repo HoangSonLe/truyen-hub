@@ -1,5 +1,7 @@
+import { useEffect, useRef } from 'react';
 import { X } from 'lucide-react';
 import { Link } from 'react-router-dom';
+import { scrollChildToCenter } from '../lib/scroll';
 import type { StoryDetail } from '../types/novel';
 
 interface TocDrawerProps {
@@ -15,6 +17,16 @@ export function TocDrawer({
   currentChapterNumber,
   onClose,
 }: TocDrawerProps) {
+  const listRef = useRef<HTMLDivElement>(null);
+  const activeRef = useRef<HTMLAnchorElement>(null);
+
+  // Mở mục lục là thấy ngay chương đang đọc
+  useEffect(() => {
+    if (open && listRef.current && activeRef.current) {
+      scrollChildToCenter(listRef.current, activeRef.current);
+    }
+  }, [open, story, currentChapterNumber]);
+
   if (!open || !story) return null;
 
   const arcMap = new Map(story.arcs.map((a) => [a.id, a]));
@@ -51,7 +63,7 @@ export function TocDrawer({
           </button>
         </div>
 
-        <div className="flex-1 overflow-y-auto p-4 space-y-5">
+        <div ref={listRef} className="flex-1 overflow-y-auto overscroll-contain p-4 space-y-5">
           {Array.from(grouped.entries()).map(([arcId, chapters]) => {
             const arc = arcMap.get(arcId);
             return (
@@ -65,6 +77,7 @@ export function TocDrawer({
                     return (
                       <Link
                         key={ch.number}
+                        ref={active ? activeRef : undefined}
                         to={`/doc/${story.slug}/${ch.number}`}
                         onClick={onClose}
                         className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm transition-colors ${
