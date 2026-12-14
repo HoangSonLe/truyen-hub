@@ -6,6 +6,7 @@ Web đọc truyện chữ tĩnh (Vite + React + Tailwind), chạy trên GitHub P
 - Trình đọc: 4 màu nền, 4 font, cỡ chữ, giãn dòng, độ rộng khung, căn lề; phím tắt `←`/`→` chuyển chương, `T` mục lục, `S` tùy chỉnh.
 - Nghe truyện bằng giọng có sẵn của trình duyệt (Web Speech API) — nút loa trên thanh công cụ.
 - Nút hộp quà "Ủng hộ" trên menu: mở popup ảnh vui kèm mã QR, xáo ngẫu nhiên, có nút lưu ảnh.
+- Nút "vBook" trên menu: popup hướng dẫn gắn extension My Lane vào app vBook, có nút chép link kho [vbook-extensions](https://github.com/HoangSonLe/vbook-extensions) (`SITE_CONFIG.vbookRepoUrl`).
 
 ## Cấu trúc
 

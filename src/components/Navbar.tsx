@@ -3,6 +3,7 @@ import { BookOpen, Moon, Sun } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { useUiTheme } from '../context/ThemeContext';
 import { DonateButton } from './DonateButton';
+import { VbookButton } from './VbookButton';
 
 export function Navbar() {
   const { uiTheme, toggleUiTheme } = useUiTheme();
@@ -15,6 +16,7 @@ export function Navbar() {
           {SITE_CONFIG.name}
         </Link>
         <div className="flex items-center gap-2">
+          <VbookButton />
           <DonateButton />
           <button
             type="button"
