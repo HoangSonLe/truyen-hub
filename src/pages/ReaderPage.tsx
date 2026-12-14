@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
 import { ChevronLeft, ChevronRight, List, Settings, Square, Volume2, X } from 'lucide-react';
+import { ListenBar } from '../components/ListenBar';
 import { ReaderSettingsModal } from '../components/ReaderSettingsModal';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { TocDrawer } from '../components/TocDrawer';
@@ -71,7 +72,15 @@ export function ReaderPage() {
   const [scrollProgress, setScrollProgress] = useState(0);
 
   const paragraphRefs = useRef<Map<number, HTMLElement>>(new Map());
-  const speech = useWebSpeech(chapter?.paragraphs);
+  // Đang nghe hết chương thì mở chương sau và đọc tiếp ngay khi chương đó tải xong
+  const autoListenRef = useRef(false);
+  const speech = useWebSpeech(chapter?.paragraphs, {
+    onAutoNext: () => {
+      if (!chapter?.nextChapter) return;
+      autoListenRef.current = true;
+      navigate(`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`);
+    },
+  });
 
   useEffect(() => {
     if (!slug || !Number.isFinite(num)) return;
@@ -98,6 +107,13 @@ export function ReaderPage() {
       .catch((err) => setError(err instanceof Error ? err.message : 'Không tải được chương'));
   }, [slug, num]);
 
+  // Chỉ chạy khi chương mới tải xong
+  useEffect(() => {
+    if (!chapter || !autoListenRef.current) return;
+    autoListenRef.current = false;
+    speech.start(0);
+  }, [chapter]);
+
   useEffect(() => {
     saveReaderPrefs(prefs);
   }, [prefs]);
@@ -112,13 +128,15 @@ export function ReaderPage() {
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
-  // Cuộn theo đoạn đang được đọc
+  // Cuộn theo đoạn đang được đọc; tua tới đoạn ở xa thì nhảy thẳng tới thay vì cuộn qua cả chương
   useEffect(() => {
-    if (speech.activeIndex === null) return;
-    paragraphRefs.current
-      .get(speech.activeIndex)
-      ?.scrollIntoView({ behavior: 'smooth', block: 'center' });
-  }, [speech.activeIndex]);
+    if (speech.currentIndex === null) return;
+    const el = paragraphRefs.current.get(speech.currentIndex);
+    if (!el) return;
+    const rect = el.getBoundingClientRect();
+    const far = rect.bottom < -window.innerHeight || rect.top > 2 * window.innerHeight;
+    el.scrollIntoView({ behavior: far ? 'instant' : 'smooth', block: 'center' });
+  }, [speech.currentIndex]);
 
   // Phím tắt: ← → chuyển chương, T mục lục, S cài đặt
   useEffect(() => {
@@ -155,9 +173,8 @@ export function ReaderPage() {
       const rect = paragraphRefs.current.get(index)?.getBoundingClientRect();
       return !!rect && rect.bottom > 120 && rect.top < window.innerHeight;
     };
-    const resumeIndex = speech.getResumeIndex();
-    if (resumeIndex !== null && onScreen(resumeIndex)) {
-      speech.start(resumeIndex);
+    if (speech.currentIndex !== null && onScreen(speech.currentIndex)) {
+      speech.start(speech.currentIndex);
       return;
     }
     const firstVisible = chapter?.paragraphs.find((p) => onScreen(p.index));
@@ -222,6 +239,23 @@ export function ReaderPage() {
           </div>
         </div>
         <div className="h-0.5 bg-amber-600 transition-all duration-150" style={{ width: `${scrollProgress}%` }} />
+        {speech.currentIndex !== null && (
+          <ListenBar
+            isPlaying={speech.isPlaying}
+            position={speech.position}
+            total={speech.speakable.length}
+            rate={speech.rate}
+            autoNext={speech.autoNext}
+            onToggle={() => (speech.isPlaying ? speech.stop() : speech.start(speech.currentIndex ?? 0))}
+            onSeek={(pos) => speech.start(speech.speakable[pos].index)}
+            onRateChange={speech.setRate}
+            onAutoNextChange={speech.setAutoNext}
+            onClose={speech.close}
+            className={`border-t ${themeStyle.border} ${themeStyle.cardBg}`}
+            controlClassName={`${themeStyle.border} ${themeStyle.cardBg}`}
+            mutedClassName={themeStyle.muted}
+          />
+        )}
         {speech.notice && (
           <div className={themeStyle.cardBg}>
             <div className="mx-auto flex max-w-5xl items-start gap-2 px-4 py-2 text-xs sm:px-6">
@@ -269,7 +303,7 @@ export function ReaderPage() {
                 </div>
               );
             }
-            const highlight = speech.activeIndex === p.index ? `${themeStyle.highlight} rounded-lg` : '';
+            const highlight = speech.currentIndex === p.index ? `${themeStyle.highlight} rounded-lg` : '';
             const setRef = (el: HTMLElement | null) => {
               if (el) paragraphRefs.current.set(p.index, el);
               else paragraphRefs.current.delete(p.index);
