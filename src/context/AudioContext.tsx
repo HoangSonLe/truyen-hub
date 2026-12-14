@@ -8,6 +8,7 @@ import React, {
   useState,
 } from 'react';
 import { assetUrl, getAudioTimings, getChapterDetail } from '../lib/data';
+import { NO_VI_VOICE_MESSAGE, pickVietnameseVoice } from '../lib/speech';
 import {
   getAudioPrefs,
   saveAudioPrefs,
@@ -137,6 +138,7 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
   const audioElRef = useRef<HTMLAudioElement | null>(null);
   const speechSessionRef = useRef<number>(0);
+  const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
   const stateRef = useRef({
     chapter,
     activeTrack,
@@ -189,10 +191,8 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       setOsVoices(sorted);
       setSelectedOsVoiceURI((prev) => {
         if (prev && sorted.some((v) => v.voiceURI === prev)) return prev;
-        const firstVi = sorted.find((v) =>
-          v.lang.toLowerCase().startsWith('vi')
-        );
-        return firstVi?.voiceURI || sorted[0]?.voiceURI || '';
+        // Không tự chọn giọng nước ngoài: đọc tiếng Việt bằng giọng đó nghe không ra chữ
+        return pickVietnameseVoice(sorted)?.voiceURI || '';
       });
     };
     loadVoices();
@@ -276,6 +276,15 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
       }
 
       stopWebSpeech();
+
+      // Có danh sách giọng mà chưa chọn được giọng nào (máy không có giọng Việt) thì báo, không đọc
+      const { osVoices: voices, selectedOsVoiceURI: voiceURI } = stateRef.current;
+      if (voices.length > 0 && !voices.some((v) => v.voiceURI === voiceURI)) {
+        setError(NO_VI_VOICE_MESSAGE);
+        setIsPlaying(false);
+        return;
+      }
+
       const sessionId = speechSessionRef.current;
       const speakable = getSpeakableParagraphs(ch);
       if (speakable.length === 0) {
@@ -322,11 +331,17 @@ export function AudioProvider({ children }: { children: React.ReactNode }) {
 
         utter.onerror = (ev) => {
           if (speechSessionRef.current !== sessionId) return;
-          if (ev.error === 'interrupted' || ev.error === 'canceled') return;
-          setError('Không thể phát giọng đọc trình duyệt.');
+          // Bị trình duyệt/hệ điều hành ngắt giữa chừng: dừng hẳn, giữ activeParagraphIndex
+          // để bấm phát là đọc tiếp đoạn này
+          speechSessionRef.current += 1;
+          if (ev.error !== 'interrupted' && ev.error !== 'canceled') {
+            setError('Không thể phát giọng đọc trình duyệt.');
+          }
           setIsPlaying(false);
         };
 
+        // Giữ tham chiếu: Chrome có thể dọn rác utterance và không bao giờ báo onend
+        utterRef.current = utter;
         window.speechSynthesis.speak(utter);
       };
 

@@ -101,6 +101,9 @@ export function AudioMiniPlayer() {
                   onChange={(e) => setSelectedOsVoiceURI(e.target.value)}
                   className="mt-2 w-full rounded-lg border border-stone-200 bg-white px-2.5 py-1.5 text-xs text-stone-700 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200"
                 >
+                  {!selectedOsVoiceURI && (
+                    <option value="">Chưa có giọng tiếng Việt</option>
+                  )}
                   {osVoices.map((v) => (
                     <option key={v.voiceURI} value={v.voiceURI}>
                       {v.name} ({v.lang})
@@ -240,7 +243,7 @@ export function AudioMiniPlayer() {
               )}
             </div>
             {error && (
-              <div className="truncate text-[11px] text-red-600 dark:text-red-400">
+              <div className="line-clamp-3 text-[11px] text-red-600 dark:text-red-400">
                 {error}
               </div>
             )}

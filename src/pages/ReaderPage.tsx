@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, List, Settings, Square, Volume2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, List, Settings, Square, Volume2, X } from 'lucide-react';
 import { ReaderSettingsModal } from '../components/ReaderSettingsModal';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { TocDrawer } from '../components/TocDrawer';
@@ -145,20 +145,23 @@ export function ReaderPage() {
     [story, chapter]
   );
 
-  // Bắt đầu đọc từ đoạn đầu tiên đang hiện trên màn hình
+  // Đọc tiếp đoạn đang dở nếu nó còn trên màn hình; nếu đã cuộn đi chỗ khác thì đọc từ đoạn đầu tiên đang hiện
   const handleToggleSpeech = () => {
     if (speech.isPlaying) {
       speech.stop();
       return;
     }
-    let fromIndex = 0;
-    for (const [index, el] of paragraphRefs.current) {
-      if (el.getBoundingClientRect().bottom > 120) {
-        fromIndex = index;
-        break;
-      }
+    const onScreen = (index: number) => {
+      const rect = paragraphRefs.current.get(index)?.getBoundingClientRect();
+      return !!rect && rect.bottom > 120 && rect.top < window.innerHeight;
+    };
+    const resumeIndex = speech.getResumeIndex();
+    if (resumeIndex !== null && onScreen(resumeIndex)) {
+      speech.start(resumeIndex);
+      return;
     }
-    speech.start(fromIndex);
+    const firstVisible = chapter?.paragraphs.find((p) => onScreen(p.index));
+    speech.start(firstVisible?.index ?? 0);
   };
 
   if (error) {
@@ -219,6 +222,22 @@ export function ReaderPage() {
           </div>
         </div>
         <div className="h-0.5 bg-amber-600 transition-all duration-150" style={{ width: `${scrollProgress}%` }} />
+        {speech.notice && (
+          <div className={themeStyle.cardBg}>
+            <div className="mx-auto flex max-w-5xl items-start gap-2 px-4 py-2 text-xs sm:px-6">
+              <Volume2 className="mt-0.5 h-3.5 w-3.5 shrink-0 text-amber-600" />
+              <p className="flex-1">{speech.notice}</p>
+              <button
+                type="button"
+                onClick={speech.dismissNotice}
+                title="Đóng"
+                className={`shrink-0 ${themeStyle.muted} hover:text-amber-600`}
+              >
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
       </div>
 
       <article className={`mx-auto px-4 pt-8 sm:px-6 ${MAX_WIDTH_CLASS[prefs.maxWidth]}`}>
