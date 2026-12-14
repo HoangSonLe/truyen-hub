@@ -31,28 +31,22 @@ function git(args) {
   });
 }
 
-// Tìm thư mục dự án truyện có thư mục con `chuong/`
-const candidates = fs
-  .readdirSync(projectsDir, { withFileTypes: true })
-  .filter((d) => d.isDirectory() && fs.existsSync(path.join(projectsDir, d.name, 'chuong')))
-  .map((d) => path.join(projectsDir, d.name, 'chuong'));
+// Tìm các file chương đã commit nằm trong thư mục `chuong/` ở bất kỳ cấp nào dưới `01 - Project`
+// (ví dụ `3. Sáng Tác.../01 - Tàn Tro/chuong/q1-c01.md`), để đổi cấu trúc thư mục không làm gãy đồng bộ.
+const relProjectsDir = path.relative(sourceRepo, projectsDir).split(path.sep).join('/');
+const allChapters = git(['ls-files', '-z', '--', relProjectsDir])
+  .split('\0')
+  .filter((f) => /\/chuong\/q\d+-c\d+\.md$/i.test(f));
+
+const candidates = [...new Set(allChapters.map((f) => path.posix.dirname(f)))];
 
 if (candidates.length !== 1) {
-  console.error(`[sync] Cần đúng 1 thư mục chuong/, tìm thấy ${candidates.length}:`, candidates);
+  console.error(`[sync] Cần đúng 1 thư mục chuong/ có chương đã commit, tìm thấy ${candidates.length}:`, candidates);
   process.exit(1);
 }
 
-const chapterDir = candidates[0];
-const relChapterDir = path.relative(sourceRepo, chapterDir).split(path.sep).join('/');
-
-const tracked = git(['ls-files', '-z', '--', relChapterDir])
-  .split('\0')
-  .filter((f) => /\/q\d+-c\d+\.md$/i.test(f));
-
-if (tracked.length === 0) {
-  console.error('[sync] Không có chương nào đã commit trong', relChapterDir);
-  process.exit(1);
-}
+const relChapterDir = candidates[0];
+const tracked = allChapters;
 
 fs.rmSync(destDir, { recursive: true, force: true });
 fs.mkdirSync(destDir, { recursive: true });
