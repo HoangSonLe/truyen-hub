@@ -15,12 +15,18 @@ export function StoryCard({ story }: StoryCardProps) {
       className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90"
     >
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-stone-900">
-        <img
-          src={assetUrl(story.cover)}
-          alt={story.title}
-          loading="lazy"
-          className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-        />
+        {story.cover ? (
+          <img
+            src={assetUrl(story.cover)}
+            alt={story.title}
+            loading="lazy"
+            className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.03]"
+          />
+        ) : (
+          <div className="flex h-full w-full items-center justify-center p-4 text-center">
+            <span className="text-sm font-semibold text-stone-400">{story.title}</span>
+          </div>
+        )}
         <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-black/80 via-black/30 to-transparent" />
 
         {/* Top badges */}

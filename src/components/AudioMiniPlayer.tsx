@@ -211,11 +211,13 @@ export function AudioMiniPlayer() {
           to={`/doc/${chapter.storySlug}/${chapter.number}`}
           className="flex min-w-0 flex-1 items-center gap-3 group"
         >
-          <img
-            src={assetUrl(chapter.storyCover)}
-            alt={chapter.storyTitle}
-            className="hidden h-11 w-8 shrink-0 rounded object-cover shadow-sm sm:block"
-          />
+          {chapter.storyCover && (
+            <img
+              src={assetUrl(chapter.storyCover)}
+              alt={chapter.storyTitle}
+              className="hidden h-11 w-8 shrink-0 rounded object-cover shadow-sm sm:block"
+            />
+          )}
           <div className="min-w-0">
             <div className="flex items-center gap-1.5">
               <span className="truncate text-sm font-semibold text-stone-900 group-hover:text-amber-700 dark:text-slate-100 dark:group-hover:text-amber-400">

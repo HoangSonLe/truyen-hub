@@ -115,16 +115,18 @@ export function LibraryPage() {
                   key={item.storySlug}
                   className="flex items-center gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
                 >
-                  <Link
-                    to={`/truyen/${item.storySlug}`}
-                    className="h-24 w-16 shrink-0 overflow-hidden rounded-lg bg-stone-900"
-                  >
-                    <img
-                      src={assetUrl(item.storyCover)}
-                      alt={item.storyTitle}
-                      className="h-full w-full object-cover"
-                    />
-                  </Link>
+                  {item.storyCover && (
+                    <Link
+                      to={`/truyen/${item.storySlug}`}
+                      className="h-24 w-16 shrink-0 overflow-hidden rounded-lg bg-stone-900"
+                    >
+                      <img
+                        src={assetUrl(item.storyCover)}
+                        alt={item.storyTitle}
+                        className="h-full w-full object-cover"
+                      />
+                    </Link>
+                  )}
                   <div className="min-w-0 flex-1">
                     <Link
                       to={`/truyen/${item.storySlug}`}

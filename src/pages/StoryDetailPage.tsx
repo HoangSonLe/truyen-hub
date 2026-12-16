@@ -161,14 +161,16 @@ export function StoryDetailPage() {
                 </button>
               </>
             )}
-            <button
-              type="button"
-              onClick={() => setNewestFirst((v) => !v)}
-              className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-500 hover:bg-stone-100 dark:text-slate-400 dark:hover:bg-slate-800"
-            >
-              <ArrowUpDown className="h-3.5 w-3.5" />
-              {newestFirst ? 'Mới nhất trước' : 'Cũ nhất trước'}
-            </button>
+            {chapters.length > 1 && (
+              <button
+                type="button"
+                onClick={() => setNewestFirst((v) => !v)}
+                className="inline-flex items-center gap-1 rounded-lg px-2 py-1 text-xs font-medium text-stone-500 hover:bg-stone-100 dark:text-slate-400 dark:hover:bg-slate-800"
+              >
+                <ArrowUpDown className="h-3.5 w-3.5" />
+                {newestFirst ? 'Mới nhất trước' : 'Cũ nhất trước'}
+              </button>
+            )}
           </div>
         </div>
 
@@ -176,24 +178,30 @@ export function StoryDetailPage() {
           ref={listRef}
           className="max-h-[min(60vh,560px)] overflow-y-auto overscroll-contain rounded-xl border border-stone-200 px-4 dark:border-slate-800"
         >
-          <ul className="grid gap-x-6 sm:grid-cols-2">
-            {chapters.map((ch) => (
-              <li key={ch.number}>
-                <Link
-                  ref={history?.chapterNumber === ch.number ? activeRef : undefined}
-                  to={`/doc/${story.slug}/${ch.number}`}
-                  className={`flex items-baseline justify-between gap-3 border-b border-dashed border-stone-200 py-2.5 text-sm hover:text-amber-600 dark:border-slate-800 ${
-                    history?.chapterNumber === ch.number ? 'font-semibold text-amber-700 dark:text-amber-400' : ''
-                  }`}
-                >
-                  <span className="truncate">{ch.title}</span>
-                  <span className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
-                    {formatDateVi(ch.publishedAt)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
+          {chapters.length === 0 ? (
+            <p className="py-8 text-center text-sm text-stone-500 dark:text-slate-400">
+              Truyện đang chuẩn bị phát hành chương đầu tiên.
+            </p>
+          ) : (
+            <ul className="grid gap-x-6 sm:grid-cols-2">
+              {chapters.map((ch) => (
+                <li key={ch.number}>
+                  <Link
+                    ref={history?.chapterNumber === ch.number ? activeRef : undefined}
+                    to={`/doc/${story.slug}/${ch.number}`}
+                    className={`flex items-baseline justify-between gap-3 border-b border-dashed border-stone-200 py-2.5 text-sm hover:text-amber-600 dark:border-slate-800 ${
+                      history?.chapterNumber === ch.number ? 'font-semibold text-amber-700 dark:text-amber-400' : ''
+                    }`}
+                  >
+                    <span className="truncate">{ch.title}</span>
+                    <span className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
+                      {formatDateVi(ch.publishedAt)}
+                    </span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          )}
         </div>
       </section>
       <ScrollButtons />

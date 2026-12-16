@@ -1,13 +1,18 @@
 /**
  * Đồng bộ chương truyện từ repo second-brain sang thư mục content của web.
  *
+ * - Hỗ trợ đồng bộ 1 bộ (`--story <slug>`) hoặc TẤT CẢ các bộ đã khai báo trong
+ *   `content/stories/<slug>/story.json` (mặc định khi chạy từ GitHub Actions).
+ * - Khớp thư mục nguồn theo trường `sourceDir` trong `story.json` (ví dụ `"01 - Tàn Tro"`,
+ *   `"02 - Hỗn Loạn Kỷ"`), fallback khớp slug bỏ dấu tên thư mục.
  * - Chỉ lấy các file ĐÃ COMMIT trong thư mục `chuong/` (git ls-files), bản nháp chưa commit không bị đăng.
  * - Bỏ dòng tiêu đề `# Chương N: ...` (đưa vào frontmatter) và cắt toàn bộ ghi chú nội bộ
  *   từ heading `## ...` đầu tiên trở đi (ví dụ `## Continuity Delta`).
  * - Ngày đăng = ngày commit đầu tiên của file.
  *
  * Cách dùng:
- *   node scripts/sync-from-second-brain.mjs --source ../second-brain [--story tan-tro]
+ *   node scripts/sync-from-second-brain.mjs --source ../second-brain
+ *   node scripts/sync-from-second-brain.mjs --source ../second-brain --story hon-loan-ky
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -18,11 +23,22 @@ function arg(name, fallback) {
   return idx !== -1 && process.argv[idx + 1] ? process.argv[idx + 1] : fallback;
 }
 
+function slugifyVi(text) {
+  return String(text || '')
+    .normalize('NFD')
+    .replace(/[\u0300-\u036f]/g, '')
+    .replace(/đ/gi, 'd')
+    .replace(/^\s*\d+\s*[-_.]+\s*/, '')
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '');
+}
+
 const ROOT_DIR = process.cwd();
 const sourceRepo = path.resolve(arg('source', '../second-brain'));
-const storySlug = arg('story', 'tan-tro');
+const targetStorySlug = arg('story', null);
+const storiesRoot = path.join(ROOT_DIR, 'content', 'stories');
 const projectsDir = path.join(sourceRepo, 'Personal', '01 - Project');
-const destDir = path.join(ROOT_DIR, 'content', 'stories', storySlug, 'chapters');
 
 function git(args) {
   return execFileSync('git', ['-c', 'core.quotepath=off', ...args], {
@@ -31,73 +47,177 @@ function git(args) {
   });
 }
 
-// Tìm các file chương đã commit nằm trong thư mục `chuong/` ở bất kỳ cấp nào dưới `01 - Project`
-// (ví dụ `3. Sáng Tác.../01 - Tàn Tro/chuong/q1-c01.md`), để đổi cấu trúc thư mục không làm gãy đồng bộ.
+function loadStoryConfigs() {
+  if (!fs.existsSync(storiesRoot)) {
+    console.error(`[sync] Không tìm thấy thư mục truyện: ${storiesRoot}`);
+    process.exit(1);
+  }
+
+  const stories = fs
+    .readdirSync(storiesRoot, { withFileTypes: true })
+    .filter((entry) => entry.isDirectory())
+    .map((entry) => {
+      const metaPath = path.join(storiesRoot, entry.name, 'story.json');
+      if (!fs.existsSync(metaPath)) return null;
+      const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
+      return {
+        dirName: entry.name,
+        slug: meta.slug || entry.name,
+        sourceDir: meta.sourceDir || '',
+      };
+    })
+    .filter(Boolean);
+
+  if (targetStorySlug) {
+    const matched = stories.filter(
+      (s) => s.slug === targetStorySlug || s.dirName === targetStorySlug
+    );
+    if (matched.length === 0) {
+      console.error(`[sync] Không tìm thấy story.json cho slug "${targetStorySlug}".`);
+      process.exit(1);
+    }
+    return matched;
+  }
+
+  return stories;
+}
+
+function matchChapterDir(story, chapterDirs) {
+  const normSource = story.sourceDir
+    .normalize('NFC')
+    .replace(/\\/g, '/')
+    .replace(/^\/+|\/+$/g, '');
+
+  if (normSource) {
+    const exact = chapterDirs.filter((dir) => {
+      const normDir = dir.normalize('NFC');
+      const projectFolder = path.posix.dirname(normDir);
+      const baseName = path.posix.basename(projectFolder);
+      return (
+        baseName === normSource ||
+        projectFolder === normSource ||
+        projectFolder.endsWith(`/${normSource}`)
+      );
+    });
+    if (exact.length > 0) return exact;
+  }
+
+  return chapterDirs.filter((dir) => {
+    const baseName = path.posix.basename(path.posix.dirname(dir.normalize('NFC')));
+    return slugifyVi(baseName) === story.slug;
+  });
+}
+
+function syncStory(story, trackedFiles, relChapterDir, today) {
+  const destDir = path.join(storiesRoot, story.dirName, 'chapters');
+  fs.rmSync(destDir, { recursive: true, force: true });
+  fs.mkdirSync(destDir, { recursive: true });
+
+  let count = 0;
+  for (const relFile of trackedFiles) {
+    const m = /q(\d+)-c(\d+)\.md$/i.exec(relFile);
+    if (!m) continue;
+    const quyen = Number(m[1]);
+    const number = Number(m[2]);
+
+    // Đọc đúng nội dung đã commit (HEAD), không đọc bản đang sửa dở trên đĩa
+    const raw = git(['show', `HEAD:${relFile}`]).replace(/\r\n/g, '\n');
+    const lines = raw.split('\n');
+
+    let title = `Chương ${number}`;
+    const h1Index = lines.findIndex((l) => /^#\s+/.test(l));
+    if (h1Index !== -1) {
+      title = lines[h1Index].replace(/^#\s+/, '').trim();
+      lines.splice(h1Index, 1);
+    }
+
+    // Cắt ghi chú nội bộ từ heading cấp 2 đầu tiên
+    const notesIndex = lines.findIndex((l) => /^##\s+/.test(l));
+    const bodyLines = notesIndex !== -1 ? lines.slice(0, notesIndex) : lines;
+    // Bỏ đường kẻ `---` và dòng trống còn sót ở cuối
+    while (
+      bodyLines.length &&
+      /^\s*(-{3,}|\*{3,})?\s*$/.test(bodyLines[bodyLines.length - 1])
+    ) {
+      bodyLines.pop();
+    }
+    const body = bodyLines.join('\n').trim();
+
+    const firstCommit = git([
+      'log',
+      '--diff-filter=A',
+      '--follow',
+      '--format=%cs',
+      '--',
+      relFile,
+    ])
+      .trim()
+      .split('\n')
+      .filter(Boolean)
+      .pop();
+
+    const frontmatter = [
+      '---',
+      `number: ${number}`,
+      `title: ${JSON.stringify(title)}`,
+      `arc: "quyen-${quyen}"`,
+      `publishedAt: "${firstCommit || today}"`,
+      '---',
+      '',
+    ].join('\n');
+
+    const outName = `q${String(quyen).padStart(2, '0')}-c${String(number).padStart(3, '0')}.md`;
+    fs.writeFileSync(path.join(destDir, outName), `${frontmatter}${body}\n`, 'utf8');
+    count += 1;
+  }
+
+  console.log(
+    `[sync] Đã đồng bộ ${count} chương từ "${relChapterDir}" vào ${path.relative(ROOT_DIR, destDir)}`
+  );
+  return count;
+}
+
+const stories = loadStoryConfigs();
+
+// Tìm tất cả file chương đã commit nằm trong thư mục `chuong/` ở bất kỳ cấp nào dưới `01 - Project`
 const relProjectsDir = path.relative(sourceRepo, projectsDir).split(path.sep).join('/');
 const allChapters = git(['ls-files', '-z', '--', relProjectsDir])
   .split('\0')
   .filter((f) => /\/chuong\/q\d+-c\d+\.md$/i.test(f));
 
-const candidates = [...new Set(allChapters.map((f) => path.posix.dirname(f)))];
-
-if (candidates.length !== 1) {
-  console.error(`[sync] Cần đúng 1 thư mục chuong/ có chương đã commit, tìm thấy ${candidates.length}:`, candidates);
-  process.exit(1);
+const chaptersByDir = new Map();
+for (const relFile of allChapters) {
+  const dir = path.posix.dirname(relFile);
+  if (!chaptersByDir.has(dir)) chaptersByDir.set(dir, []);
+  chaptersByDir.get(dir).push(relFile);
 }
 
-const relChapterDir = candidates[0];
-const tracked = allChapters;
-
-fs.rmSync(destDir, { recursive: true, force: true });
-fs.mkdirSync(destDir, { recursive: true });
-
+const allChapterDirs = [...chaptersByDir.keys()];
 const today = new Date().toISOString().slice(0, 10);
-let count = 0;
+let totalSynced = 0;
 
-for (const relFile of tracked) {
-  const m = /q(\d+)-c(\d+)\.md$/i.exec(relFile);
-  const quyen = Number(m[1]);
-  const number = Number(m[2]);
+for (const story of stories) {
+  const matchedDirs = matchChapterDir(story, allChapterDirs);
 
-  // Đọc đúng nội dung đã commit (HEAD), không đọc bản đang sửa dở trên đĩa
-  const raw = git(['show', `HEAD:${relFile}`]).replace(/\r\n/g, '\n');
-  const lines = raw.split('\n');
-
-  let title = `Chương ${number}`;
-  const h1Index = lines.findIndex((l) => /^#\s+/.test(l));
-  if (h1Index !== -1) {
-    title = lines[h1Index].replace(/^#\s+/, '').trim();
-    lines.splice(h1Index, 1);
+  if (matchedDirs.length > 1) {
+    console.error(
+      `[sync] Bộ "${story.slug}" khớp tới ${matchedDirs.length} thư mục chuong/:`,
+      matchedDirs
+    );
+    process.exit(1);
   }
 
-  // Cắt ghi chú nội bộ từ heading cấp 2 đầu tiên
-  const notesIndex = lines.findIndex((l) => /^##\s+/.test(l));
-  let bodyLines = notesIndex !== -1 ? lines.slice(0, notesIndex) : lines;
-  // Bỏ đường kẻ `---` và dòng trống còn sót ở cuối
-  while (bodyLines.length && /^\s*(-{3,}|\*{3,})?\s*$/.test(bodyLines[bodyLines.length - 1])) {
-    bodyLines.pop();
+  if (matchedDirs.length === 0) {
+    console.log(
+      `[sync] Bỏ qua "${story.slug}": chưa có chương đã commit khớp với "${story.sourceDir || story.slug}".`
+    );
+    continue;
   }
-  const body = bodyLines.join('\n').trim();
 
-  const firstCommit = git(['log', '--diff-filter=A', '--follow', '--format=%cs', '--', relFile])
-    .trim()
-    .split('\n')
-    .filter(Boolean)
-    .pop();
-
-  const frontmatter = [
-    '---',
-    `number: ${number}`,
-    `title: ${JSON.stringify(title)}`,
-    `arc: "quyen-${quyen}"`,
-    `publishedAt: "${firstCommit || today}"`,
-    '---',
-    '',
-  ].join('\n');
-
-  const outName = `q${String(quyen).padStart(2, '0')}-c${String(number).padStart(3, '0')}.md`;
-  fs.writeFileSync(path.join(destDir, outName), `${frontmatter}${body}\n`, 'utf8');
-  count += 1;
+  const relChapterDir = matchedDirs[0];
+  totalSynced += syncStory(story, chaptersByDir.get(relChapterDir), relChapterDir, today);
 }
 
-console.log(`[sync] Đã đồng bộ ${count} chương từ "${relChapterDir}" vào ${path.relative(ROOT_DIR, destDir)}`);
+if (totalSynced === 0 && targetStorySlug) {
+  console.log(`[sync] Không có chương nào để đồng bộ cho "${targetStorySlug}".`);
+}
