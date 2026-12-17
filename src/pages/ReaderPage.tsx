@@ -7,44 +7,76 @@ import { ScrollButtons } from '../components/ScrollButtons';
 import { TocDrawer } from '../components/TocDrawer';
 import { useWebSpeech } from '../hooks/useWebSpeech';
 import { getChapterDetail, getStoryDetail } from '../lib/data';
-import { formatDateVi, formatMinutes, formatWordCount } from '../lib/format';
+import { formatDateVi, formatMinutes } from '../lib/format';
 import { getReaderPrefs, saveReaderPrefs, upsertReadingHistory } from '../lib/storage';
 import type { ChapterDetail, ReaderPreferences, ReaderTheme, StoryDetail } from '../types/novel';
 
 const THEME_STYLES: Record<
   ReaderTheme,
-  { pageBg: string; text: string; muted: string; cardBg: string; border: string; highlight: string }
+  {
+    pageBg: string;
+    paperBg: string;
+    paperShadow: string;
+    text: string;
+    muted: string;
+    cardBg: string;
+    border: string;
+    quoteBg: string;
+    quoteBorder: string;
+    accent: string;
+    highlight: string;
+  }
 > = {
   light: {
-    pageBg: 'bg-[#fcfbf8]',
+    pageBg: 'bg-[#f3f1ec]',
+    paperBg: 'bg-white',
+    paperShadow: 'shadow-[0_4px_24px_-6px_rgba(28,25,23,0.08)]',
     text: 'text-[#1c1917]',
     muted: 'text-stone-500',
     cardBg: 'bg-white',
-    border: 'border-stone-200',
+    border: 'border-stone-200/90',
+    quoteBg: 'bg-amber-50/70',
+    quoteBorder: 'border-amber-600/80',
+    accent: 'text-amber-700',
     highlight: 'bg-amber-100/80',
   },
   sepia: {
-    pageBg: 'bg-[#f4ecd8]',
-    text: 'text-[#3b2f20]',
-    muted: 'text-[#7c6951]',
-    cardBg: 'bg-[#efe4ca]',
-    border: 'border-[#dfd0b0]',
+    pageBg: 'bg-[#ebe1c9]',
+    paperBg: 'bg-[#faf3e3]',
+    paperShadow: 'shadow-[0_4px_24px_-6px_rgba(59,47,32,0.10)]',
+    text: 'text-[#31271c]',
+    muted: 'text-[#74634e]',
+    cardBg: 'bg-[#f3e8cf]',
+    border: 'border-[#e0d2b2]',
+    quoteBg: 'bg-[#f1e5ca]/85',
+    quoteBorder: 'border-amber-700/75',
+    accent: 'text-amber-800',
     highlight: 'bg-amber-900/10',
   },
   dark: {
-    pageBg: 'bg-[#161b22]',
-    text: 'text-[#d4dae3]',
+    pageBg: 'bg-[#0d1117]',
+    paperBg: 'bg-[#161b22]',
+    paperShadow: 'shadow-[0_8px_32px_-8px_rgba(0,0,0,0.45)]',
+    text: 'text-[#d8dee6]',
     muted: 'text-slate-400',
-    cardBg: 'bg-[#1e2530]',
-    border: 'border-slate-700/80',
+    cardBg: 'bg-[#1c232e]',
+    border: 'border-slate-800',
+    quoteBg: 'bg-amber-500/[0.06]',
+    quoteBorder: 'border-amber-500/70',
+    accent: 'text-amber-400',
     highlight: 'bg-amber-500/15',
   },
   amoled: {
-    pageBg: 'bg-[#050507]',
-    text: 'text-[#c4c6cf]',
+    pageBg: 'bg-[#000000]',
+    paperBg: 'bg-[#0b0b10]',
+    paperShadow: 'shadow-none',
+    text: 'text-[#c8cad3]',
     muted: 'text-zinc-500',
-    cardBg: 'bg-[#111116]',
-    border: 'border-zinc-800',
+    cardBg: 'bg-[#121218]',
+    border: 'border-zinc-800/90',
+    quoteBg: 'bg-amber-500/[0.07]',
+    quoteBorder: 'border-amber-500/70',
+    accent: 'text-amber-400',
     highlight: 'bg-amber-500/15',
   },
 };
@@ -162,6 +194,10 @@ export function ReaderPage() {
     () => (story && chapter ? story.arcs.find((a) => a.id === chapter.arc)?.title || '' : ''),
     [story, chapter]
   );
+  const displayTitle = useMemo(() => {
+    if (!chapter) return '';
+    return chapter.title.replace(/^Chương\s*\d+\s*[:—\-]\s*/i, '').trim() || chapter.title;
+  }, [chapter]);
 
   // Đọc tiếp đoạn đang dở nếu nó còn trên màn hình; nếu đã cuộn đi chỗ khác thì đọc từ đoạn đầu tiên đang hiện
   const handleToggleSpeech = () => {
@@ -274,101 +310,141 @@ export function ReaderPage() {
         )}
       </div>
 
-      <article className={`mx-auto px-4 pt-8 sm:px-6 ${MAX_WIDTH_CLASS[prefs.maxWidth]}`}>
-        <header className={`mb-8 border-b pb-6 text-center ${themeStyle.border}`}>
-          {arcTitle && (
-            <div className="mb-1.5 text-xs font-semibold uppercase tracking-wider text-amber-600">{arcTitle}</div>
-          )}
-          <h1 className="text-2xl font-bold leading-snug sm:text-3xl">{chapter.title}</h1>
-          <div className={`mt-3 flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs ${themeStyle.muted}`}>
-            <span>{formatWordCount(chapter.wordCount)}</span>
-            <span>·</span>
-            <span>~{formatMinutes(chapter.readingMinutes)} đọc</span>
-            <span>·</span>
-            <span>{formatDateVi(chapter.publishedAt)}</span>
-          </div>
-        </header>
-
-        <div
-          className={`${FONT_CLASS[prefs.fontFamily]} ${prefs.textAlign === 'justify' ? 'text-justify' : 'text-left'} ${
-            prefs.paragraphSpacing === 'relaxed' ? 'space-y-5' : 'space-y-3.5'
-          }`}
-          style={{ fontSize: `${prefs.fontSize}px`, lineHeight: prefs.lineHeight }}
+      <div className={`mx-auto px-3 pt-5 sm:px-6 sm:pt-8 ${MAX_WIDTH_CLASS[prefs.maxWidth]}`}>
+        <article
+          className={`rounded-2xl border px-5 py-8 transition-colors duration-200 sm:px-11 sm:py-12 md:px-14 ${themeStyle.paperBg} ${themeStyle.border} ${themeStyle.paperShadow}`}
         >
-          {chapter.paragraphs.map((p) => {
-            if (p.type === 'scene-break') {
-              return (
-                <div key={p.index} className={`py-3 text-center text-lg tracking-[0.5em] ${themeStyle.muted}`}>
-                  ✦ ✦ ✦
-                </div>
-              );
-            }
-            const highlight = speech.currentIndex === p.index ? `${themeStyle.highlight} rounded-lg` : '';
-            const setRef = (el: HTMLElement | null) => {
-              if (el) paragraphRefs.current.set(p.index, el);
-              else paragraphRefs.current.delete(p.index);
-            };
-            return p.type === 'quote' ? (
-              <blockquote
-                key={p.index}
-                ref={setRef}
-                className={`border-l-3 border-amber-600/70 pl-4 italic opacity-90 ${highlight}`}
-                dangerouslySetInnerHTML={{ __html: p.html }}
-              />
-            ) : (
-              <p
-                key={p.index}
-                ref={setRef}
-                className={`-mx-2 px-2 transition-colors ${highlight}`}
-                dangerouslySetInnerHTML={{ __html: p.html }}
-              />
-            );
-          })}
-        </div>
+          <header className={`mb-8 border-b pb-6 text-center ${themeStyle.border}`}>
+            <div className={`text-[11px] font-bold uppercase tracking-[0.14em] sm:text-xs ${themeStyle.accent}`}>
+              {arcTitle ? `${arcTitle} · ` : ''}Chương {chapter.number}
+              {story?.chapterCount ? ` / ${story.chapterCount}` : ''}
+            </div>
+            <h1 className="reader-font-literata mt-2.5 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
+              {displayTitle}
+            </h1>
+            <div className={`my-3 text-xs tracking-[0.45em] opacity-70 select-none ${themeStyle.accent}`} aria-hidden="true">
+              · ✦ ·
+            </div>
+            <div className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs ${themeStyle.muted}`}>
+              <span>{chapter.wordCount.toLocaleString('vi-VN')} chữ</span>
+              <span>·</span>
+              <span>~{formatMinutes(chapter.readingMinutes)} đọc</span>
+              <span>·</span>
+              <span>{formatDateVi(chapter.publishedAt)}</span>
+            </div>
+            {chapter.timeline && (
+              <p className={`mx-auto mt-3 max-w-2xl text-xs leading-relaxed ${themeStyle.muted}`}>
+                {chapter.timeline}
+              </p>
+            )}
+          </header>
 
-        <nav className={`mt-12 flex items-center justify-between gap-3 border-t pt-6 ${themeStyle.border}`}>
+          <div
+            className={`${FONT_CLASS[prefs.fontFamily]} ${prefs.textAlign === 'justify' ? 'text-justify' : 'text-left'} ${
+              prefs.paragraphSpacing === 'relaxed' ? 'space-y-5' : 'space-y-3.5'
+            }`}
+            style={{ fontSize: `${prefs.fontSize}px`, lineHeight: prefs.lineHeight }}
+          >
+            {chapter.paragraphs.map((p) => {
+              if (p.type === 'scene-break') {
+                return (
+                  <div
+                    key={p.index}
+                    className={`py-4 text-center text-sm tracking-[0.55em] select-none ${themeStyle.muted}`}
+                    aria-hidden="true"
+                  >
+                    ✦ ✦ ✦
+                  </div>
+                );
+              }
+              const highlight = speech.currentIndex === p.index ? `${themeStyle.highlight} rounded-lg` : '';
+              const setRef = (el: HTMLElement | null) => {
+                if (el) paragraphRefs.current.set(p.index, el);
+                else paragraphRefs.current.delete(p.index);
+              };
+              if (p.type === 'quote') {
+                return (
+                  <blockquote
+                    key={p.index}
+                    ref={setRef}
+                    className={`reader-quote my-5 rounded-r-xl border-l-[3px] px-4 py-3.5 italic sm:px-5 sm:py-4 transition-colors ${themeStyle.quoteBg} ${themeStyle.quoteBorder} ${highlight}`}
+                    dangerouslySetInnerHTML={{ __html: p.html }}
+                  />
+                );
+              }
+              const indentClass = p.type === 'narrative' ? 'indent-[1.65em]' : 'indent-0 pl-1';
+              return (
+                <p
+                  key={p.index}
+                  ref={setRef}
+                  className={`-mx-2 px-2 transition-colors ${indentClass} ${highlight}`}
+                  dangerouslySetInnerHTML={{ __html: p.html }}
+                />
+              );
+            })}
+          </div>
+        </article>
+
+        <nav className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
           {chapter.prevChapter ? (
             <Link
               to={`/doc/${chapter.storySlug}/${chapter.prevChapter.number}`}
-              className={`inline-flex items-center gap-2 rounded-xl border ${themeStyle.border} ${themeStyle.cardBg} px-4 py-2.5 text-sm font-semibold hover:border-amber-500`}
+              className={`group flex flex-col gap-1 rounded-2xl border px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border}`}
             >
-              <ChevronLeft className="h-4 w-4" />
-              Chương trước
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.accent}`}>
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Chương trước
+              </span>
+              <span className="truncate text-sm font-semibold">{chapter.prevChapter.title}</span>
             </Link>
           ) : (
-            <span className={`inline-flex items-center gap-2 rounded-xl border ${themeStyle.border} px-4 py-2.5 text-sm opacity-40`}>
-              <ChevronLeft className="h-4 w-4" />
-              Chương đầu
-            </span>
+            <div
+              className={`flex flex-col justify-center gap-1 rounded-2xl border px-4 py-3.5 text-left opacity-45 ${themeStyle.paperBg} ${themeStyle.border}`}
+            >
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.muted}`}>
+                <ChevronLeft className="h-3.5 w-3.5" />
+                Chương đầu
+              </span>
+              <span className="text-sm">Bạn đang ở chương mở đầu</span>
+            </div>
           )}
-
-          <button
-            type="button"
-            onClick={() => setTocOpen(true)}
-            className={`inline-flex items-center gap-1.5 rounded-xl border ${themeStyle.border} ${themeStyle.cardBg} px-4 py-2.5 text-sm font-medium hover:border-amber-500`}
-          >
-            <List className="h-4 w-4" />
-            <span className="hidden sm:inline">Mục lục</span>
-          </button>
 
           {chapter.nextChapter ? (
             <Link
               to={`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`}
-              className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
+              className={`group flex flex-col items-end gap-1 rounded-2xl border border-amber-500/45 px-4 py-3.5 text-right transition-all hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg}`}
             >
-              Chương sau
-              <ChevronRight className="h-4 w-4" />
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.accent}`}>
+                Chương sau
+                <ChevronRight className="h-3.5 w-3.5" />
+              </span>
+              <span className="max-w-full truncate text-sm font-semibold">{chapter.nextChapter.title}</span>
             </Link>
           ) : (
             <Link
               to={`/truyen/${chapter.storySlug}`}
-              className={`inline-flex items-center gap-2 rounded-xl border ${themeStyle.border} ${themeStyle.cardBg} px-4 py-2.5 text-sm font-medium`}
+              className={`flex flex-col items-end justify-center gap-1 rounded-2xl border px-4 py-3.5 text-right transition-all hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border}`}
             >
-              Về trang truyện
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.accent}`}>
+                Hết chương hiện có
+                <ChevronRight className="h-3.5 w-3.5" />
+              </span>
+              <span className="text-sm font-semibold">Về trang thông tin truyện</span>
             </Link>
           )}
         </nav>
-      </article>
+
+        <div className="mt-4 flex justify-center">
+          <button
+            type="button"
+            onClick={() => setTocOpen(true)}
+            className={`inline-flex items-center gap-1.5 rounded-xl border px-4 py-2 text-xs font-medium hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border}`}
+          >
+            <List className="h-3.5 w-3.5" />
+            Mở mục lục ({story?.chapterCount || chapter.number} chương)
+          </button>
+        </div>
+      </div>
 
       <ReaderSettingsModal
         open={settingsOpen}

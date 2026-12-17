@@ -78,7 +78,14 @@ function parseParagraphs(markdownBody) {
     }
 
     let type = 'narrative';
-    if (block.startsWith('—') || block.startsWith('–') || block.startsWith('- ')) {
+    if (
+      block.startsWith('—') ||
+      block.startsWith('–') ||
+      block.startsWith('- ') ||
+      block.startsWith('“') ||
+      block.startsWith('"') ||
+      block.startsWith('«')
+    ) {
       type = 'dialogue';
     } else if (block.startsWith('>')) {
       type = 'quote';
@@ -87,10 +94,30 @@ function parseParagraphs(markdownBody) {
     }
 
     const plainText = stripInlineMarkdown(block);
-    const rendered =
-      type === 'quote' || type === 'heading'
-        ? marked.parse(block)
-        : marked.parseInline(block.replace(/\n+/g, ' '));
+    let rendered;
+    if (type === 'quote') {
+      const subParas = [];
+      let cur = [];
+      for (const rawLine of block.split('\n')) {
+        const cleaned = rawLine.replace(/^>\s?/, '').trim();
+        if (!cleaned) {
+          if (cur.length) {
+            subParas.push(cur.join(' '));
+            cur = [];
+          }
+        } else {
+          cur.push(cleaned);
+        }
+      }
+      if (cur.length) subParas.push(cur.join(' '));
+      rendered = subParas
+        .map((sp) => `<p>${marked.parseInline(sp)}</p>`)
+        .join('');
+    } else if (type === 'heading') {
+      rendered = marked.parse(block);
+    } else {
+      rendered = marked.parseInline(block.replace(/\n+/g, ' '));
+    }
 
     return {
       index,
@@ -214,6 +241,7 @@ function build() {
         title: parsed.data.title || `Chương ${number}`,
         arc: parsed.data.arc || meta.arcs?.[0]?.id || 'quyen-1',
         publishedAt: parsed.data.publishedAt || meta.updatedAt || '2026-12-12',
+        timeline: parsed.data.timeline || '',
         summary: parsed.data.summary || '',
         wordCount,
         readingMinutes,
@@ -243,6 +271,7 @@ function build() {
         title: ch.title,
         arc: ch.arc,
         publishedAt: ch.publishedAt,
+        timeline: ch.timeline,
         summary: ch.summary,
         wordCount: ch.wordCount,
         readingMinutes: ch.readingMinutes,

@@ -64,6 +64,7 @@ function loadStoryConfigs() {
         dirName: entry.name,
         slug: meta.slug || entry.name,
         sourceDir: meta.sourceDir || '',
+        showTimeline: Boolean(meta.showTimeline),
       };
     })
     .filter(Boolean);
@@ -106,6 +107,26 @@ function matchChapterDir(story, chapterDirs) {
     const baseName = path.posix.basename(path.posix.dirname(dir.normalize('NFC')));
     return slugifyVi(baseName) === story.slug;
   });
+}
+
+function extractArchivalTimeline(raw) {
+  const deltaIdx = raw.search(/^##\s+Continuity Delta/im);
+  if (deltaIdx === -1) return '';
+  const deltaText = raw.slice(deltaIdx);
+  const m = deltaText.match(/^-\s*Thời gian\s*\/\s*Địa điểm(?:\s+kết chương)?\s*:\s*(.+)$/im);
+  if (!m) return '';
+  let s = m[1].trim();
+  // Loại bỏ mệnh đề spoil & thuật ngữ sản xuất nội bộ (Tầng A/B, đang dừng ở...)
+  s = s.replace(/;\s*phụ lục[^)]*(?=\)|$)/gi, '');
+  s = s.replace(/,\s*(?:giải đáp|đang dừng ở|tiết lộ|lộ diện)[^)]*(?=\)|$)/gi, '');
+  s = s.replace(/Tầng\s+A\s+bên\s+trong\s+/gi, '');
+  s = s.replace(
+    /Tầng\s+A\s+và\s+Tầng\s+B\s+(?:trùng\s+thời\s+điểm|đều\s+thuộc)\s+/gi,
+    'Điền dã thực địa · '
+  );
+  s = s.replace(/\s+do\s+Trịnh\s+Hoài\s+Ân\s+trực\s+tiếp\s+điền\s+dã\s+thực\s+địa/gi, '');
+  s = s.replace(/\s*\(\s*\)\s*/g, '').replace(/\s{2,}/g, ' ').trim();
+  return s;
 }
 
 function syncStory(story, trackedFiles, relChapterDir, today) {
@@ -156,15 +177,20 @@ function syncStory(story, trackedFiles, relChapterDir, today) {
       .filter(Boolean)
       .pop();
 
-    const frontmatter = [
+    const timeline = story.showTimeline ? extractArchivalTimeline(raw) : '';
+
+    const frontmatterLines = [
       '---',
       `number: ${number}`,
       `title: ${JSON.stringify(title)}`,
       `arc: "quyen-${quyen}"`,
       `publishedAt: "${firstCommit || today}"`,
-      '---',
-      '',
-    ].join('\n');
+    ];
+    if (timeline) {
+      frontmatterLines.push(`timeline: ${JSON.stringify(timeline)}`);
+    }
+    frontmatterLines.push('---', '');
+    const frontmatter = frontmatterLines.join('\n');
 
     const outName = `q${String(quyen).padStart(2, '0')}-c${String(number).padStart(3, '0')}.md`;
     fs.writeFileSync(path.join(destDir, outName), `${frontmatter}${body}\n`, 'utf8');

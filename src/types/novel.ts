@@ -33,6 +33,7 @@ export interface ChapterMeta {
   title: string;
   arc: string;
   publishedAt: string;
+  timeline?: string;
   summary?: string;
   wordCount: number;
   readingMinutes: number;
@@ -57,6 +58,7 @@ export interface ChapterDetail {
   title: string;
   arc: string;
   publishedAt: string;
+  timeline?: string;
   summary?: string;
   wordCount: number;
   readingMinutes: number;

@@ -44,6 +44,15 @@
   font-family: var(--font-sans);
 }
 
+/* Book-page quote callout paragraph spacing */
+.reader-quote p {
+  margin: 0;
+}
+
+.reader-quote p + p {
+  margin-top: 0.78em;
+}
+
 /* Custom subtle scrollbar */
 ::-webkit-scrollbar {
   width: 8px;
