@@ -68,7 +68,7 @@ function parseParagraphs(markdownBody) {
     .filter(Boolean);
 
   return rawBlocks.map((block, index) => {
-    if (/^(-{3,}|\*{3,}|_{3,})$/.test(block)) {
+    if (/^(?:(?:-\s*){3,}|(?:\*\s*){3,}|(?:_\s*){3,})$/.test(block)) {
       return {
         index,
         type: 'scene-break',
