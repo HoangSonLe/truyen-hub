@@ -23,6 +23,9 @@ const THEME_STYLES: Record<
     border: string;
     quoteBg: string;
     quoteBorder: string;
+    nextPrimaryBg: string;
+    nextPrimaryBorder: string;
+    pctBg: string;
     accent: string;
     highlight: string;
   }
@@ -37,6 +40,9 @@ const THEME_STYLES: Record<
     border: 'border-stone-200/90',
     quoteBg: 'bg-amber-50/70',
     quoteBorder: 'border-amber-600/80',
+    nextPrimaryBg: 'bg-gradient-to-br from-white via-amber-50/45 to-amber-100/70',
+    nextPrimaryBorder: 'border-amber-500/45',
+    pctBg: 'bg-amber-100/80',
     accent: 'text-amber-700',
     highlight: 'bg-amber-100/80',
   },
@@ -50,6 +56,9 @@ const THEME_STYLES: Record<
     border: 'border-[#e0d2b2]',
     quoteBg: 'bg-[#f1e5ca]/85',
     quoteBorder: 'border-amber-700/75',
+    nextPrimaryBg: 'bg-gradient-to-br from-[#faf3e3] via-[#f5e8cc] to-[#edd8ae]',
+    nextPrimaryBorder: 'border-amber-700/40',
+    pctBg: 'bg-amber-900/10',
     accent: 'text-amber-800',
     highlight: 'bg-amber-900/10',
   },
@@ -63,6 +72,9 @@ const THEME_STYLES: Record<
     border: 'border-slate-800',
     quoteBg: 'bg-amber-500/[0.06]',
     quoteBorder: 'border-amber-500/70',
+    nextPrimaryBg: 'bg-gradient-to-br from-[#161b22] via-[#1c1f24] to-[#282117]',
+    nextPrimaryBorder: 'border-amber-500/40',
+    pctBg: 'bg-amber-500/15',
     accent: 'text-amber-400',
     highlight: 'bg-amber-500/15',
   },
@@ -76,6 +88,9 @@ const THEME_STYLES: Record<
     border: 'border-zinc-800/90',
     quoteBg: 'bg-amber-500/[0.07]',
     quoteBorder: 'border-amber-500/70',
+    nextPrimaryBg: 'bg-gradient-to-br from-[#0b0b10] via-[#121014] to-[#1e170e]',
+    nextPrimaryBorder: 'border-amber-500/40',
+    pctBg: 'bg-amber-500/15',
     accent: 'text-amber-400',
     highlight: 'bg-amber-500/15',
   },
@@ -194,10 +209,23 @@ export function ReaderPage() {
     () => (story && chapter ? story.arcs.find((a) => a.id === chapter.arc)?.title || '' : ''),
     [story, chapter]
   );
-  const displayTitle = useMemo(() => {
-    if (!chapter) return '';
-    return chapter.title.replace(/^Chương\s*\d+\s*[:—\-]\s*/i, '').trim() || chapter.title;
-  }, [chapter]);
+  const stripChapterPrefix = (t: string) =>
+    t.replace(/^Chương\s*\d+\s*[:—\-]\s*/i, '').trim() || t;
+
+  const displayTitle = useMemo(
+    () => (chapter ? stripChapterPrefix(chapter.title) : ''),
+    [chapter]
+  );
+
+  const prevMeta = useMemo(
+    () => (story && chapter?.prevChapter ? story.chapters.find((c) => c.number === chapter.prevChapter?.number) || null : null),
+    [story, chapter]
+  );
+
+  const nextMeta = useMemo(
+    () => (story && chapter?.nextChapter ? story.chapters.find((c) => c.number === chapter.nextChapter?.number) || null : null),
+    [story, chapter]
+  );
 
   // Đọc tiếp đoạn đang dở nếu nó còn trên màn hình; nếu đã cuộn đi chỗ khác thì đọc từ đoạn đầu tiên đang hiện
   const handleToggleSpeech = () => {
@@ -254,6 +282,32 @@ export function ReaderPage() {
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
+            <span
+              className={`hidden rounded-full px-2 py-0.5 text-[11px] font-bold sm:inline-block ${themeStyle.pctBg} ${themeStyle.accent}`}
+              title="Tiến độ đọc chương"
+            >
+              {scrollProgress}%
+            </span>
+            {chapter.prevChapter && (
+              <Link
+                to={`/doc/${chapter.storySlug}/${chapter.prevChapter.number}`}
+                title={`Chương trước (←): ${chapter.prevChapter.title}`}
+                aria-label="Chương trước"
+                className={toolButton}
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+              </Link>
+            )}
+            {chapter.nextChapter && (
+              <Link
+                to={`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`}
+                title={`Chương kế tiếp (→): ${chapter.nextChapter.title}`}
+                aria-label="Chương kế tiếp"
+                className={toolButton}
+              >
+                <ChevronRight className="h-3.5 w-3.5" />
+              </Link>
+            )}
             {speech.supported && (
               <button
                 type="button"
@@ -385,51 +439,67 @@ export function ReaderPage() {
           </div>
         </article>
 
-        <nav className="mt-6 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <nav className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Chuyển chương">
           {chapter.prevChapter ? (
             <Link
               to={`/doc/${chapter.storySlug}/${chapter.prevChapter.number}`}
-              className={`group flex flex-col gap-1 rounded-2xl border px-4 py-3.5 text-left transition-all hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border}`}
+              className={`group flex flex-col gap-1 rounded-[14px] border px-4 py-3.5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border} ${themeStyle.paperShadow}`}
             >
-              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.accent}`}>
-                <ChevronLeft className="h-3.5 w-3.5" />
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>
+                <ChevronLeft className="h-3.5 w-3.5 transition-transform group-hover:-translate-x-0.5" />
                 Chương trước
               </span>
-              <span className="truncate text-sm font-semibold">{chapter.prevChapter.title}</span>
+              <span className="truncate text-[15px] font-semibold leading-snug">
+                Ch. {chapter.prevChapter.number}: {stripChapterPrefix(chapter.prevChapter.title)}
+              </span>
+              <span className={`text-xs ${themeStyle.muted}`}>
+                {prevMeta
+                  ? `${prevMeta.wordCount.toLocaleString('vi-VN')} chữ · ~${formatMinutes(prevMeta.readingMinutes)}`
+                  : 'Phím ←'}
+              </span>
             </Link>
           ) : (
             <div
-              className={`flex flex-col justify-center gap-1 rounded-2xl border px-4 py-3.5 text-left opacity-45 ${themeStyle.paperBg} ${themeStyle.border}`}
+              className={`flex flex-col gap-1 rounded-[14px] border px-4 py-3.5 text-left opacity-45 select-none ${themeStyle.paperBg} ${themeStyle.border}`}
             >
-              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.muted}`}>
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>
                 <ChevronLeft className="h-3.5 w-3.5" />
-                Chương đầu
+                Chương trước
               </span>
-              <span className="text-sm">Bạn đang ở chương mở đầu</span>
+              <span className="text-[15px] font-semibold leading-snug">Đang ở chương đầu tiên</span>
+              <span className={`text-xs ${themeStyle.muted}`}>Phím ←</span>
             </div>
           )}
 
           {chapter.nextChapter ? (
             <Link
               to={`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`}
-              className={`group flex flex-col items-end gap-1 rounded-2xl border border-amber-500/45 px-4 py-3.5 text-right transition-all hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg}`}
+              className={`group flex flex-col items-end gap-1 rounded-[14px] border px-4 py-3.5 text-right transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.nextPrimaryBg} ${themeStyle.nextPrimaryBorder} ${themeStyle.paperShadow}`}
             >
-              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.accent}`}>
-                Chương sau
-                <ChevronRight className="h-3.5 w-3.5" />
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>
+                Chương kế tiếp
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
-              <span className="max-w-full truncate text-sm font-semibold">{chapter.nextChapter.title}</span>
+              <span className="max-w-full truncate text-[15px] font-semibold leading-snug">
+                Ch. {chapter.nextChapter.number}: {stripChapterPrefix(chapter.nextChapter.title)}
+              </span>
+              <span className={`text-xs ${themeStyle.muted}`}>
+                {nextMeta
+                  ? `${nextMeta.wordCount.toLocaleString('vi-VN')} chữ · ~${formatMinutes(nextMeta.readingMinutes)}`
+                  : 'Phím →'}
+              </span>
             </Link>
           ) : (
             <Link
               to={`/truyen/${chapter.storySlug}`}
-              className={`flex flex-col items-end justify-center gap-1 rounded-2xl border px-4 py-3.5 text-right transition-all hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border}`}
+              className={`group flex flex-col items-end gap-1 rounded-[14px] border px-4 py-3.5 text-right transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.nextPrimaryBg} ${themeStyle.nextPrimaryBorder} ${themeStyle.paperShadow}`}
             >
-              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-wider ${themeStyle.accent}`}>
-                Hết chương hiện có
-                <ChevronRight className="h-3.5 w-3.5" />
+              <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>
+                Chương kế tiếp
+                <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
-              <span className="text-sm font-semibold">Về trang thông tin truyện</span>
+              <span className="text-[15px] font-semibold leading-snug">Đã tới chương mới nhất</span>
+              <span className={`text-xs ${themeStyle.muted}`}>Về trang thông tin truyện · Phím →</span>
             </Link>
           )}
         </nav>
