@@ -1,16 +1,18 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen, Eye } from 'lucide-react';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getStoryDetail } from '../lib/data';
-import { formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
+import { formatCompactNumber, formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
 import { scrollChildToCenter } from '../lib/scroll';
 import { getStoryHistory } from '../lib/storage';
+import { getStoryViews, type StoryViews } from '../lib/views';
 import type { StoryDetail } from '../types/novel';
 
 export function StoryDetailPage() {
   const { slug } = useParams<{ slug: string }>();
   const [story, setStory] = useState<StoryDetail | null>(null);
+  const [views, setViews] = useState<StoryViews | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [newestFirst, setNewestFirst] = useState(false);
   const [listOverflows, setListOverflows] = useState(false);
@@ -21,10 +23,22 @@ export function StoryDetailPage() {
 
   useEffect(() => {
     if (!slug) return;
+    let cancelled = false;
     setError(null);
+    setViews(null);
     getStoryDetail(slug)
-      .then(setStory)
-      .catch((err) => setError(err instanceof Error ? err.message : 'Không tải được truyện'));
+      .then((data) => {
+        if (!cancelled) setStory(data);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Không tải được truyện');
+      });
+    getStoryViews(slug).then((data) => {
+      if (!cancelled) setViews(data);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, [slug]);
 
   const chapters = useMemo(() => {
@@ -72,6 +86,7 @@ export function StoryDetailPage() {
     ['Tình trạng', formatStatusLabel(story.status)],
     ['Số chương', String(story.chapterCount)],
     ['Độ dài', formatWordCount(story.totalWords)],
+    ...(views !== null ? [['Lượt đọc', views.total.toLocaleString('vi-VN')] as [string, string]] : []),
     ['Cập nhật', formatDateVi(story.updatedAt)],
   ];
 
@@ -194,8 +209,17 @@ export function StoryDetailPage() {
                     }`}
                   >
                     <span className="truncate">{ch.title}</span>
-                    <span className="shrink-0 text-xs text-stone-400 dark:text-slate-500">
-                      {formatDateVi(ch.publishedAt)}
+                    <span className="flex shrink-0 items-center gap-2.5 text-xs text-stone-400 dark:text-slate-500">
+                      {views !== null && (views.chapters[String(ch.number)] ?? 0) > 0 && (
+                        <span
+                          className="inline-flex items-center gap-1"
+                          title={`${(views.chapters[String(ch.number)] ?? 0).toLocaleString('vi-VN')} lượt đọc`}
+                        >
+                          <Eye className="h-3 w-3" />
+                          {formatCompactNumber(views.chapters[String(ch.number)] ?? 0)}
+                        </span>
+                      )}
+                      <span>{formatDateVi(ch.publishedAt)}</span>
                     </span>
                   </Link>
                 </li>

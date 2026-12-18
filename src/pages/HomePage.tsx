@@ -2,17 +2,30 @@ import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { SITE_CONFIG } from '../config/site';
 import { assetUrl, getCatalog } from '../lib/data';
-import { formatDateVi, formatStatusLabel } from '../lib/format';
+import { formatDateVi, formatStatusLabel, formatViewCount } from '../lib/format';
+import { getAllStoryViews } from '../lib/views';
 import type { StorySummary } from '../types/novel';
 
 export function HomePage() {
   const [stories, setStories] = useState<StorySummary[] | null>(null);
+  const [storyViews, setStoryViews] = useState<Record<string, number> | null>(null);
   const [error, setError] = useState<string | null>(null);
 
   useEffect(() => {
+    let cancelled = false;
     getCatalog()
-      .then((data) => setStories(data.stories))
-      .catch((err) => setError(err instanceof Error ? err.message : 'Không tải được danh sách truyện'));
+      .then((data) => {
+        if (!cancelled) setStories(data.stories);
+      })
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Không tải được danh sách truyện');
+      });
+    getAllStoryViews().then((data) => {
+      if (!cancelled && data) setStoryViews(data);
+    });
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   return (
@@ -44,6 +57,7 @@ export function HomePage() {
               <h2 className="text-lg font-bold">{s.title}</h2>
               <p className="mt-0.5 text-sm text-stone-500 dark:text-slate-400">
                 {s.author} · {formatStatusLabel(s.status)} · {s.chapterCount} chương
+                {storyViews !== null && ` · ${formatViewCount(storyViews[s.slug] ?? 0)}`}
               </p>
               <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone-700 dark:text-slate-300">
                 {s.synopsis}

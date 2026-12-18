@@ -7,6 +7,20 @@ export function formatWordCount(words: number): string {
   return `${words} chữ`;
 }
 
+export function formatViewCount(views: number): string {
+  return `${views.toLocaleString('vi-VN')} lượt đọc`;
+}
+
+export function formatCompactNumber(n: number): string {
+  if (n >= 1_000_000) {
+    return `${(n / 1_000_000).toFixed(1).replace(/\.0$/, '').replace('.', ',')}M`;
+  }
+  if (n >= 1_000) {
+    return `${(n / 1_000).toFixed(1).replace(/\.0$/, '').replace('.', ',')}K`;
+  }
+  return String(n);
+}
+
 export function formatMinutes(minutes: number): string {
   if (minutes < 60) return `${minutes} phút`;
   const h = Math.floor(minutes / 60);

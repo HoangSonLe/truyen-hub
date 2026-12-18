@@ -1,0 +1,12 @@
+name = "truyen-hub-views"
+main = "index.js"
+compatibility_date = "2026-01-01"
+
+[vars]
+SITE_BASE_URL = "https://hoangsonle.github.io/truyen-hub"
+ALLOWED_ORIGINS = "https://hoangsonle.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "truyen-hub-views"
+database_id = "4d680be2-e4e9-4a50-8845-689d7ae05bf8"

@@ -43,3 +43,7 @@ node scripts/sync-from-second-brain.mjs --source ../second-brain
 Chép ảnh vào `content/donate/` rồi commit/push — xong. Lúc build, `build-content.mjs` tự thu ảnh về tối đa 1600px (JPEG; GIF giữ nguyên) ra `public/donate/` và ghi danh sách vào `public/data/donate.json`. Thư mục trống thì nút "Ủng hộ" tự ẩn.
 
 Trước khi thêm, thử quét QR trong ảnh bằng app ngân hàng: ảnh AI ghép QR nhỏ, nghiêng hoặc bị vẽ lại có thể quét không ra.
+
+## Đếm lượt đọc (Cloudflare Worker + D1)
+
+Mã nguồn Worker + bảng SQL nằm trong `worker/` (xem hướng dẫn 4 lệnh deploy tại `worker/README.md`). Sau khi deploy Worker, dán URL vào `SITE_CONFIG.viewsApiUrl` trong `src/config/site.ts` (hoặc đặt biến GitHub Actions `VITE_VIEWS_API_URL`). Để trống sẽ tự ẩn mục lượt đọc mà không ảnh hưởng giao diện.

@@ -7,8 +7,9 @@ import { ScrollButtons } from '../components/ScrollButtons';
 import { TocDrawer } from '../components/TocDrawer';
 import { useWebSpeech } from '../hooks/useWebSpeech';
 import { getChapterDetail, getStoryDetail } from '../lib/data';
-import { formatDateVi, formatMinutes } from '../lib/format';
+import { formatDateVi, formatMinutes, formatViewCount } from '../lib/format';
 import { getReaderPrefs, saveReaderPrefs, upsertReadingHistory } from '../lib/storage';
+import { getStoryViews, recordChapterView } from '../lib/views';
 import type { ChapterDetail, ReaderPreferences, ReaderTheme, StoryDetail } from '../types/novel';
 
 const THEME_STYLES: Record<
@@ -112,6 +113,7 @@ export function ReaderPage() {
 
   const [story, setStory] = useState<StoryDetail | null>(null);
   const [chapter, setChapter] = useState<ChapterDetail | null>(null);
+  const [chapterViews, setChapterViews] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [prefs, setPrefs] = useState<ReaderPreferences>(() => getReaderPrefs());
   const [settingsOpen, setSettingsOpen] = useState(false);
@@ -159,6 +161,36 @@ export function ReaderPage() {
     if (!chapter || !autoListenRef.current) return;
     autoListenRef.current = false;
     speech.start(0);
+  }, [chapter]);
+
+  // Hiển thị lượt đọc chương và ghi nhận +1 sau 3 giây đọc thực tế (chống bấm lướt nhanh & F5 trong phiên)
+  useEffect(() => {
+    if (!chapter) {
+      setChapterViews(null);
+      return;
+    }
+    let cancelled = false;
+    const slugVal = chapter.storySlug;
+    const chapterNum = chapter.number;
+
+    getStoryViews(slugVal).then((data) => {
+      if (!cancelled && data) {
+        setChapterViews(data.chapters[String(chapterNum)] ?? 0);
+      }
+    });
+
+    const timer = window.setTimeout(() => {
+      recordChapterView(slugVal, chapterNum).then((res) => {
+        if (!cancelled && res) {
+          setChapterViews(res.views);
+        }
+      });
+    }, 3000);
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
   }, [chapter]);
 
   useEffect(() => {
@@ -385,6 +417,12 @@ export function ReaderPage() {
               <span>~{formatMinutes(chapter.readingMinutes)} đọc</span>
               <span>·</span>
               <span>{formatDateVi(chapter.publishedAt)}</span>
+              {chapterViews !== null && (
+                <>
+                  <span>·</span>
+                  <span>{formatViewCount(chapterViews)}</span>
+                </>
+              )}
             </div>
             {chapter.timeline && (
               <p className={`mx-auto mt-3 max-w-2xl text-xs leading-relaxed ${themeStyle.muted}`}>
