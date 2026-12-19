@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
-import { Sparkles } from 'lucide-react';
+import { Sparkles, UserRound } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { assetUrl, getCatalog } from '../lib/data';
 import { formatDateVi, formatStatusLabel, formatViewCount } from '../lib/format';
@@ -57,6 +57,12 @@ export function HomePage() {
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
                 <h2 className="text-lg font-bold">{s.title}</h2>
+                {s.guest && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2 py-0.5 text-[11px] font-semibold text-sky-800 dark:bg-sky-500/20 dark:text-sky-300">
+                    <UserRound className="h-3 w-3" />
+                    Khách mời
+                  </span>
+                )}
                 {s.editionLabel && (
                   <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                     <Sparkles className="h-3 w-3" />

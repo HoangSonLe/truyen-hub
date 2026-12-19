@@ -106,6 +106,8 @@ export interface StorySummary {
   museChapterCount?: number;
   originalSlug?: string;
   editionLabel?: string;
+  /** Truyện của khách mời, lấy từ repo GitHub của người khác */
+  guest?: boolean;
   latestChapter: {
     number: number;
     title: string;

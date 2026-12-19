@@ -38,6 +38,10 @@ Chương được đồng bộ tự động: mỗi lần repo nguồn (private) 
 node scripts/sync-from-second-brain.mjs --source ../second-brain
 ```
 
+## Truyện khách mời (bạn bè đăng ké)
+
+Bạn bè để truyện trong repo GitHub public của họ; khai báo repo vào `content/guest-sources.json`. Mỗi lần họ push, webhook → Cloudflare Worker (`worker/guest-hook.js`) bấm build lại ngay; `deploy.yml` còn tự build 1 lần/ngày (03:00) để vớt tín hiệu lạc. Truyện được lấy về bằng `scripts/fetch-guest-stories.mjs`, lọc HTML và gắn nhãn "Khách mời". Gỡ nhanh: `"enabled": false`. Chi tiết định dạng, cài đặt webhook & cơ chế an toàn: [docs/dang-truyen-khach-moi.md](docs/dang-truyen-khach-moi.md).
+
 ## Thêm ảnh ủng hộ
 
 Chép ảnh vào `content/donate/` rồi commit/push — xong. Lúc build, `build-content.mjs` tự thu ảnh về tối đa 1600px (JPEG; GIF giữ nguyên) ra `public/donate/` và ghi danh sách vào `public/data/donate.json`. Thư mục trống thì nút "Ủng hộ" tự ẩn.

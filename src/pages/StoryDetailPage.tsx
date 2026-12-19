@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen, Eye, Sparkles } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen, Eye, Sparkles, UserRound } from 'lucide-react';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getStoryDetail } from '../lib/data';
 import { formatCompactNumber, formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
@@ -103,6 +103,15 @@ export function StoryDetailPage() {
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
             <h1 className="text-3xl font-bold leading-tight">{story.title}</h1>
+            {story.guest && (
+              <span
+                title="Truyện của tác giả khách mời, đăng ké trên trang"
+                className="inline-flex items-center gap-1 rounded-full bg-sky-100 px-2.5 py-0.5 text-xs font-semibold text-sky-800 dark:bg-sky-500/20 dark:text-sky-300"
+              >
+                <UserRound className="h-3 w-3" />
+                Khách mời
+              </span>
+            )}
             {story.editionLabel && (
               <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
                 <Sparkles className="h-3 w-3" />

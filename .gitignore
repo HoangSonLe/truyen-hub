@@ -6,4 +6,7 @@ Thumbs.db
 .env
 public/data/
 public/donate/
+# Truyện khách mời: tải lại mỗi lần build bằng `npm run content:guest`
+content/guest/
+public/covers/guest/
 .wrangler/

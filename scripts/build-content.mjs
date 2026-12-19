@@ -2,10 +2,43 @@ import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
 import { marked } from 'marked';
+import sanitizeHtml from 'sanitize-html';
 import sharp from 'sharp';
 
 const ROOT_DIR = process.cwd();
 const CONTENT_DIR = path.join(ROOT_DIR, 'content', 'stories');
+// Truyện khách mời do scripts/fetch-guest-stories.mjs tải về (không commit)
+const GUEST_CONTENT_DIR = path.join(ROOT_DIR, 'content', 'guest');
+
+// Chỉ giữ thẻ định dạng văn bản; bỏ script, ảnh, link, iframe, thuộc tính on*... (chống XSS)
+const SANITIZE_OPTIONS = {
+  allowedTags: [
+    'p', 'br', 'em', 'strong', 'b', 'i', 'u', 's', 'del', 'sub', 'sup', 'mark', 'small',
+    'code', 'blockquote', 'h1', 'h2', 'h3', 'h4', 'h5', 'h6', 'hr', 'ul', 'ol', 'li',
+  ],
+  allowedAttributes: {},
+  disallowedTagsMode: 'discard',
+};
+
+function cleanHtml(html) {
+  return sanitizeHtml(html, SANITIZE_OPTIONS);
+}
+
+// gray-matter mặc định `eval` frontmatter dạng `---js`; khóa lại để nội dung không thể chạy mã lúc build
+const blockedEngine = {
+  parse() {
+    throw new Error('frontmatter dạng mã (js/coffee) không được phép');
+  },
+};
+const MATTER_OPTIONS = {
+  engines: {
+    javascript: blockedEngine,
+    js: blockedEngine,
+    coffee: blockedEngine,
+    coffeescript: blockedEngine,
+    cson: blockedEngine,
+  },
+};
 const PUBLIC_DIR = path.join(ROOT_DIR, 'public');
 const OUTPUT_DATA_DIR = path.join(PUBLIC_DIR, 'data');
 const AUDIO_DIR = path.join(PUBLIC_DIR, 'audio');
@@ -50,6 +83,7 @@ function stripInlineMarkdown(text) {
     .replace(/~~(.+?)~~/g, '$1')
     .replace(/^>\s?/gm, '')
     .replace(/^#{1,6}\s+/gm, '')
+    .replace(/<[^>]*>/g, '')
     .replace(/\s+/g, ' ')
     .trim();
 }
@@ -123,9 +157,12 @@ function parseParagraphs(markdownBody) {
       index,
       type,
       plainText,
-      html: typeof rendered === 'string' ? rendered.trim() : plainText,
+      html: cleanHtml(typeof rendered === 'string' ? rendered.trim() : plainText),
     };
-  });
+  })
+    // Đoạn chỉ gồm HTML bị lọc sạch (vd. <script>) thì bỏ hẳn, rồi đánh số lại
+    .filter((p) => p.type === 'scene-break' || p.html.trim() !== '')
+    .map((p, index) => ({ ...p, index }));
 }
 
 function discoverAudioTracks(slug, chapterNumber, customAudioFile) {
@@ -194,23 +231,45 @@ function build() {
   ensureDir(storiesOutDir);
   ensureDir(chaptersOutDir);
 
-  const storyDirs = fs
-    .readdirSync(CONTENT_DIR, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .map((entry) => entry.name);
+  const listStoryDirs = (root, isGuest) =>
+    fs.existsSync(root)
+      ? fs
+          .readdirSync(root, { withFileTypes: true })
+          .filter((entry) => entry.isDirectory())
+          .map((entry) => ({ root, dirName: entry.name, isGuest }))
+      : [];
+  // Truyện của chủ web đọc trước để luôn thắng khi trùng slug
+  const storyDirs = [
+    ...listStoryDirs(CONTENT_DIR, false),
+    ...listStoryDirs(GUEST_CONTENT_DIR, true),
+  ];
 
   const catalogStories = [];
   const genreSet = new Set();
   const parsedStories = [];
   const storyMap = new Map();
 
-  for (const dirName of storyDirs) {
-    const storyDir = path.join(CONTENT_DIR, dirName);
+  for (const { root, dirName, isGuest } of storyDirs) {
+    const storyDir = path.join(root, dirName);
     const metaPath = path.join(storyDir, 'story.json');
     if (!fs.existsSync(metaPath)) continue;
 
     const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
     const slug = meta.slug || dirName;
+
+    if (storyMap.has(slug)) {
+      console.warn(`[content:build] Bỏ qua truyện trùng slug "${slug}" (${path.relative(ROOT_DIR, storyDir)})`);
+      continue;
+    }
+    if (isGuest) {
+      // Khách mời không được liên kết sang truyện khác hay tự gắn nhãn phiên bản
+      delete meta.museSlug;
+      delete meta.originalSlug;
+      delete meta.editionLabel;
+      meta.guest = true;
+    } else {
+      delete meta.guest;
+    }
 
     for (const g of meta.genres || []) {
       genreSet.add(g);
@@ -225,7 +284,13 @@ function build() {
     const rawChapters = [];
     for (const file of chapterFiles) {
       const raw = fs.readFileSync(path.join(chaptersDir, file), 'utf8');
-      const parsed = matter(raw);
+      let parsed;
+      try {
+        parsed = matter(raw, MATTER_OPTIONS);
+      } catch (err) {
+        console.warn(`[content:build] Bỏ qua ${slug}/${file}: ${err.message}`);
+        continue;
+      }
       const fallbackNum = parseInt(file, 10);
       const number = Number(parsed.data.number ?? fallbackNum);
       const paragraphs = parseParagraphs(parsed.content);
@@ -236,7 +301,11 @@ function build() {
       const wordCount = countWords(plainFull);
       const readingMinutes = Math.max(1, Math.round(wordCount / 220));
       const listeningMinutes = Math.max(1, Math.round(wordCount / 165));
-      const audioTracks = discoverAudioTracks(slug, number, parsed.data.audioFile);
+      const audioTracks = discoverAudioTracks(
+        slug,
+        number,
+        isGuest ? undefined : parsed.data.audioFile
+      );
 
       rawChapters.push({
         number,
@@ -345,6 +414,7 @@ function build() {
       ...(meta.museSlug ? { museSlug: meta.museSlug, museChapterCount } : {}),
       ...(meta.originalSlug ? { originalSlug: meta.originalSlug } : {}),
       ...(meta.editionLabel ? { editionLabel: meta.editionLabel } : {}),
+      ...(meta.guest ? { guest: true } : {}),
     };
 
     const storyDetail = {

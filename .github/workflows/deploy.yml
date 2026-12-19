@@ -3,6 +3,10 @@ name: Deploy My Lane lên GitHub Pages
 on:
   push:
     branches: [main, master]
+  # Truyện khách mời được build ngay khi có tín hiệu (webhook → Cloudflare Worker → workflow_dispatch).
+  # Lịch này chỉ là lưới an toàn 1 lần/ngày (03:00 giờ VN) để vớt các tín hiệu bị lạc.
+  schedule:
+    - cron: '0 20 * * *'
   workflow_dispatch:
 
 permissions:
@@ -29,6 +33,9 @@ jobs:
 
       - name: Cài đặt dependencies
         run: npm ci
+
+      - name: Lấy truyện khách mời
+        run: npm run content:guest
 
       - name: Build nội dung & ứng dụng Vite
         run: npm run build

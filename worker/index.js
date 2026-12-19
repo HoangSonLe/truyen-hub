@@ -6,6 +6,9 @@
 //   GET  /views/:slug                       -> tổng lượt đọc 1 truyện + từng chương
 //   POST /hit                               -> tăng +1 lượt đọc cho web ({ story, chapter })
 //   GET  /vbook/chapters/:slug/:num.json    -> proxy JSON chương từ GitHub Pages + đếm ngầm cho vBook
+//   POST /hooks/github/:sourceId            -> webhook push từ repo khách mời -> build lại web (guest-hook.js)
+
+import { handleGuestHook } from './guest-hook.js';
 
 const SLUG_RE = /^[a-z0-9][a-z0-9-]{0,80}$/;
 
@@ -218,6 +221,12 @@ export default {
           ...corsHeaders(origin, env, true),
         },
       });
+    }
+
+    // POST /hooks/github/:sourceId -> khách mời push chương mới, bấm build lại web ngay
+    const hookMatch = request.method === 'POST' && path.match(/^\/hooks\/github\/([^/]+)$/);
+    if (hookMatch) {
+      return handleGuestHook(request, env, decodeURIComponent(hookMatch[1]));
     }
 
     return jsonResponse({ error: 'Not found' }, 404, corsHeaders(origin, env, true));

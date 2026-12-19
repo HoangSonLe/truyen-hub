@@ -1,0 +1,12 @@
+{
+  "_ghiChu": "Danh sách repo GitHub PUBLIC được phép đăng ké truyện. Hướng dẫn: docs/dang-truyen-khach-moi.md. Gỡ nhanh 1 nguồn: đặt \"enabled\": false rồi push.",
+  "sources": [
+    {
+      "id": "vi-du-ban-be",
+      "enabled": false,
+      "repo": "ten-github-cua-ban/ten-repo",
+      "ref": "main",
+      "path": "truyen"
+    }
+  ]
+}

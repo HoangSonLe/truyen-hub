@@ -32,3 +32,14 @@ npx wrangler deploy
 - Mở `https://<worker-url>/` → thấy `{"ok":true,"service":"truyen-hub-views"}`.
 - Mở `https://<worker-url>/views` → thấy `{"stories":{}}`.
 - Mở 1 chương bất kỳ trên web quá 3 giây rồi tải lại `https://<worker-url>/views` → thấy lượt đọc tăng `+1`.
+
+## Webhook khách mời (build lại web ngay khi bạn bè push chương)
+
+Route `POST /hooks/github/:sourceId` (code: `guest-hook.js`). Cài đặt 1 lần:
+
+```bash
+npx wrangler secret put GH_DISPATCH_TOKEN   # fine-grained token, chỉ repo truyen-hub, quyền "Actions: Read and write"
+npx wrangler deploy
+```
+
+Thêm/thu hồi mã webhook cho từng người: `node guest-hook-admin.mjs add|remove <id>` (tự tạo bảng `guest_hooks` trên D1 nếu chưa có). Hướng dẫn đầy đủ: [`../docs/dang-truyen-khach-moi.md`](../docs/dang-truyen-khach-moi.md).

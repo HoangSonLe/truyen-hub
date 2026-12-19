@@ -5,6 +5,11 @@ compatibility_date = "2026-01-01"
 [vars]
 SITE_BASE_URL = "https://hoangsonle.github.io/truyen-hub"
 ALLOWED_ORIGINS = "https://hoangsonle.github.io"
+# Webhook khách mời → bấm workflow deploy.yml của repo này (token đặt bằng: npx wrangler secret put GH_DISPATCH_TOKEN)
+SITE_REPO = "HoangSonLe/truyen-hub"
+SITE_REPO_REF = "main"
+DEPLOY_WORKFLOW = "deploy.yml"
+GUEST_HOOK_MAX_PER_HOUR = "20"
 
 [[d1_databases]]
 binding = "DB"
