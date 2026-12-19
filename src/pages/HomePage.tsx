@@ -1,5 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Link } from 'react-router-dom';
+import { Sparkles } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { assetUrl, getCatalog } from '../lib/data';
 import { formatDateVi, formatStatusLabel, formatViewCount } from '../lib/format';
@@ -54,9 +55,18 @@ export function HomePage() {
               />
             )}
             <div className="min-w-0">
-              <h2 className="text-lg font-bold">{s.title}</h2>
+              <div className="flex flex-wrap items-center gap-2">
+                <h2 className="text-lg font-bold">{s.title}</h2>
+                {s.editionLabel && (
+                  <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2 py-0.5 text-[11px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                    <Sparkles className="h-3 w-3" />
+                    {s.editionLabel}
+                  </span>
+                )}
+              </div>
               <p className="mt-0.5 text-sm text-stone-500 dark:text-slate-400">
                 {s.author} · {formatStatusLabel(s.status)} · {s.chapterCount} chương
+                {s.museSlug && (s.museChapterCount ?? 0) > 0 && ` · ${s.museChapterCount} ch. Bản Muse`}
                 {storyViews !== null && ` · ${formatViewCount(storyViews[s.slug] ?? 0)}`}
               </p>
               <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-stone-700 dark:text-slate-300">

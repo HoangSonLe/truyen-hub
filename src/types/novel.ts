@@ -1,4 +1,5 @@
 export type StoryStatus = 'ongoing' | 'completed' | 'hiatus';
+export type ChapterEdition = 'original' | 'muse';
 
 export interface ArcInfo {
   id: string;
@@ -40,6 +41,8 @@ export interface ChapterMeta {
   listeningMinutes: number;
   hasAiAudio: boolean;
   audioTracks: AudioTrack[];
+  hasMuse?: boolean;
+  hasOriginal?: boolean;
 }
 
 export interface ChapterParagraph {
@@ -54,6 +57,11 @@ export interface ChapterDetail {
   storyTitle: string;
   storyCover: string;
   defaultVoice: string;
+  museSlug?: string;
+  originalSlug?: string;
+  editionLabel?: string;
+  hasMuse?: boolean;
+  hasOriginal?: boolean;
   number: number;
   title: string;
   arc: string;
@@ -94,6 +102,10 @@ export interface StorySummary {
   totalWords: number;
   totalListeningMinutes: number;
   hasAiAudio: boolean;
+  museSlug?: string;
+  museChapterCount?: number;
+  originalSlug?: string;
+  editionLabel?: string;
   latestChapter: {
     number: number;
     title: string;

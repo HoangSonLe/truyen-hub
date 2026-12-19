@@ -1,0 +1,42 @@
+{
+  "slug": "khuyet-tich-muse",
+  "sourceDir": "03 - Khuyết Tích",
+  "chaptersDir": "chuong-muse",
+  "fallbackChaptersDir": "chuong",
+  "originalSlug": "khuyet-tich",
+  "editionLabel": "Bản Muse",
+  "title": "Khuyết Tích (Bản Muse)",
+  "subtitle": "Bản trau chuốt văn chương · Chép để nhớ, cấm đọc thành tiếng",
+  "author": "Lê Hoàng Sơn",
+  "cover": "covers/khuyet-tich.jpg",
+  "status": "ongoing",
+  "genres": ["Linh Dị", "Dân Gian", "Kinh Dị", "Trinh Thám"],
+  "tags": ["Bản Muse", "Dị Bản Cổ Tích", "Đồng Dao", "Quái Đàm", "Hồ Sơ Độc Lập", "Nguyên Sang"],
+  "featured": false,
+  "showTimeline": true,
+  "defaultVoice": "web-speech",
+  "updatedAt": "2026-12-19",
+  "synopsis": "Phiên bản được Muse trau chuốt văn chương từ bản gốc 《Khuyết Tích》 (giữ nguyên cấu trúc hồ sơ sưu tầm dân gian).\n\n“Chép để nhớ, cấm đọc thành tiếng.”\n\nNgười ta hay tưởng cổ tích và đồng dao sinh ra để ru trẻ con ngủ. Thật ra ngày xưa các cụ kể mấy chuyện ấy quanh bếp lửa ban đêm là để nhắc nhau: thứ gì ngoài kia tuyệt đối đừng tò mò chạm vào.\n\nCuối ngõ hẹp Phố Hàng Giấy có một thư khố dân gian cũ kỹ, nơi đặt chiếc Tủ Gỗ Lim ba ngăn đóng dấu son đỏ khuyết góc. Tiếp quản chùm chìa khóa từ người thầy cũ, Trịnh Hoài Ân lần lượt mở lại những cuộn băng cassette điền dã, xấp giấy dó úa vàng và lời kể rải rác khắp các thập niên — để gặp lại phần tối bị lược bỏ của Trương Chi, Bắc Kim Thang, Bà Già Áo Đỏ, Trầu Cau, Cây Tre Trăm Đốt hay Chi Chi Chành Chành.",
+  "arcs": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "title": "Cuốn 1: Tủ Gỗ Lim Mở Ngăn"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "title": "Cuốn 2: Sương Ngõ & Bãi Bồi"
+    },
+    {
+      "id": "quyen-3",
+      "number": 3,
+      "title": "Cuốn 3: Đồi Sương & Bếp Kín"
+    },
+    {
+      "id": "quyen-4",
+      "number": 4,
+      "title": "Cuốn 4: Nhịp Cưa & Bến Phá"
+    }
+  ]
+}

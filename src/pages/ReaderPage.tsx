@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, List, Settings, Square, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, List, Settings, Sparkles, Square, Volume2, X } from 'lucide-react';
 import { ListenBar } from '../components/ListenBar';
 import { ReaderSettingsModal } from '../components/ReaderSettingsModal';
 import { ScrollButtons } from '../components/ScrollButtons';
@@ -8,9 +8,21 @@ import { TocDrawer } from '../components/TocDrawer';
 import { useWebSpeech } from '../hooks/useWebSpeech';
 import { getChapterDetail, getStoryDetail } from '../lib/data';
 import { formatDateVi, formatMinutes, formatViewCount } from '../lib/format';
-import { getReaderPrefs, saveReaderPrefs, upsertReadingHistory } from '../lib/storage';
+import {
+  getPreferredEdition,
+  getReaderPrefs,
+  savePreferredEdition,
+  saveReaderPrefs,
+  upsertReadingHistory,
+} from '../lib/storage';
 import { getStoryViews, recordChapterView } from '../lib/views';
-import type { ChapterDetail, ReaderPreferences, ReaderTheme, StoryDetail } from '../types/novel';
+import type {
+  ChapterDetail,
+  ChapterEdition,
+  ReaderPreferences,
+  ReaderTheme,
+  StoryDetail,
+} from '../types/novel';
 
 const THEME_STYLES: Record<
   ReaderTheme,
@@ -113,6 +125,9 @@ export function ReaderPage() {
 
   const [story, setStory] = useState<StoryDetail | null>(null);
   const [chapter, setChapter] = useState<ChapterDetail | null>(null);
+  const [altChapter, setAltChapter] = useState<ChapterDetail | null>(null);
+  const [edition, setEdition] = useState<ChapterEdition>('original');
+  const [loadingEdition, setLoadingEdition] = useState(false);
   const [chapterViews, setChapterViews] = useState<number | null>(null);
   const [error, setError] = useState<string | null>(null);
   const [prefs, setPrefs] = useState<ReaderPreferences>(() => getReaderPrefs());
@@ -120,10 +135,18 @@ export function ReaderPage() {
   const [tocOpen, setTocOpen] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(0);
 
+  const isMuseStory = Boolean(story?.originalSlug);
+  const activeChapter = useMemo(() => {
+    if (!chapter) return null;
+    if (!isMuseStory && edition === 'muse' && altChapter) return altChapter;
+    if (isMuseStory && edition === 'original' && altChapter) return altChapter;
+    return chapter;
+  }, [chapter, altChapter, edition, isMuseStory]);
+
   const paragraphRefs = useRef<Map<number, HTMLElement>>(new Map());
   // Đang nghe hết chương thì mở chương sau và đọc tiếp ngay khi chương đó tải xong
   const autoListenRef = useRef(false);
-  const speech = useWebSpeech(chapter?.paragraphs, {
+  const speech = useWebSpeech(activeChapter?.paragraphs, {
     onAutoNext: () => {
       if (!chapter?.nextChapter) return;
       autoListenRef.current = true;
@@ -133,14 +156,38 @@ export function ReaderPage() {
 
   useEffect(() => {
     if (!slug || !Number.isFinite(num)) return;
+    let cancelled = false;
     setError(null);
     setChapter(null);
+    setAltChapter(null);
+    setLoadingEdition(false);
     window.scrollTo({ top: 0, behavior: 'auto' });
 
     Promise.all([getStoryDetail(slug), getChapterDetail(slug, num)])
       .then(([s, c]) => {
+        if (cancelled) return;
         setStory(s);
         setChapter(c);
+        const onMuseStory = Boolean(s.originalSlug);
+        const preferred = getPreferredEdition();
+        if (onMuseStory) {
+          setEdition('muse');
+        } else if (preferred === 'muse' && c.hasMuse && s.museSlug) {
+          setEdition('muse');
+          setLoadingEdition(true);
+          getChapterDetail(s.museSlug, num)
+            .then((museCh) => {
+              if (!cancelled) setAltChapter(museCh);
+            })
+            .catch(() => {
+              if (!cancelled) setEdition('original');
+            })
+            .finally(() => {
+              if (!cancelled) setLoadingEdition(false);
+            });
+        } else {
+          setEdition('original');
+        }
         upsertReadingHistory({
           storySlug: s.slug,
           storyTitle: s.title,
@@ -153,15 +200,21 @@ export function ReaderPage() {
           mode: 'read',
         });
       })
-      .catch((err) => setError(err instanceof Error ? err.message : 'Không tải được chương'));
+      .catch((err) => {
+        if (!cancelled) setError(err instanceof Error ? err.message : 'Không tải được chương');
+      });
+
+    return () => {
+      cancelled = true;
+    };
   }, [slug, num]);
 
-  // Chỉ chạy khi chương mới tải xong
+  // Chỉ chạy khi chương mới tải xong (và đã tải xong bản Muse nếu đang chọn)
   useEffect(() => {
-    if (!chapter || !autoListenRef.current) return;
+    if (!activeChapter || loadingEdition || !autoListenRef.current) return;
     autoListenRef.current = false;
     speech.start(0);
-  }, [chapter]);
+  }, [activeChapter, loadingEdition]);
 
   // Hiển thị lượt đọc chương và ghi nhận +1 sau 3 giây đọc thực tế (chống bấm lướt nhanh & F5 trong phiên)
   useEffect(() => {
@@ -245,9 +298,64 @@ export function ReaderPage() {
     t.replace(/^Chương\s*\d+\s*[:—\-]\s*/i, '').trim() || t;
 
   const displayTitle = useMemo(
-    () => (chapter ? stripChapterPrefix(chapter.title) : ''),
-    [chapter]
+    () => (activeChapter ? stripChapterPrefix(activeChapter.title) : ''),
+    [activeChapter]
   );
+
+  const canSwitchEdition = Boolean(
+    chapter &&
+      story &&
+      ((!isMuseStory && chapter.hasMuse && story.museSlug) ||
+        (isMuseStory && chapter.hasOriginal && story.originalSlug))
+  );
+
+  const handleSelectEdition = (target: ChapterEdition) => {
+    if (!chapter || !story || target === edition) return;
+    if (speech.isPlaying) speech.stop();
+
+    if (!isMuseStory) {
+      savePreferredEdition(target);
+      if (target === 'original') {
+        setEdition('original');
+        return;
+      }
+      if (!story.museSlug || !chapter.hasMuse) return;
+      if (altChapter && altChapter.storySlug === story.museSlug && altChapter.number === chapter.number) {
+        setEdition('muse');
+        return;
+      }
+      setLoadingEdition(true);
+      getChapterDetail(story.museSlug, chapter.number)
+        .then((museCh) => {
+          setAltChapter(museCh);
+          setEdition('muse');
+        })
+        .catch(() => setEdition('original'))
+        .finally(() => setLoadingEdition(false));
+    } else {
+      if (target === 'muse') {
+        setEdition('muse');
+        return;
+      }
+      if (!story.originalSlug || !chapter.hasOriginal) return;
+      if (
+        altChapter &&
+        altChapter.storySlug === story.originalSlug &&
+        altChapter.number === chapter.number
+      ) {
+        setEdition('original');
+        return;
+      }
+      setLoadingEdition(true);
+      getChapterDetail(story.originalSlug, chapter.number)
+        .then((origCh) => {
+          setAltChapter(origCh);
+          setEdition('original');
+        })
+        .catch(() => setEdition('muse'))
+        .finally(() => setLoadingEdition(false));
+    }
+  };
 
   const prevMeta = useMemo(
     () => (story && chapter?.prevChapter ? story.chapters.find((c) => c.number === chapter.prevChapter?.number) || null : null),
@@ -273,7 +381,7 @@ export function ReaderPage() {
       speech.start(speech.currentIndex);
       return;
     }
-    const firstVisible = chapter?.paragraphs.find((p) => onScreen(p.index));
+    const firstVisible = activeChapter?.paragraphs.find((p) => onScreen(p.index));
     speech.start(firstVisible?.index ?? 0);
   };
 
@@ -288,7 +396,7 @@ export function ReaderPage() {
     );
   }
 
-  if (!chapter) {
+  if (!chapter || !activeChapter) {
     return (
       <div className={`min-h-screen ${themeStyle.pageBg} py-12`}>
         <div className="mx-auto max-w-3xl space-y-4 px-4">
@@ -412,11 +520,11 @@ export function ReaderPage() {
               · ✦ ·
             </div>
             <div className={`flex flex-wrap items-center justify-center gap-x-3 gap-y-1 text-xs ${themeStyle.muted}`}>
-              <span>{chapter.wordCount.toLocaleString('vi-VN')} chữ</span>
+              <span>{activeChapter.wordCount.toLocaleString('vi-VN')} chữ</span>
               <span>·</span>
-              <span>~{formatMinutes(chapter.readingMinutes)} đọc</span>
+              <span>~{formatMinutes(activeChapter.readingMinutes)} đọc</span>
               <span>·</span>
-              <span>{formatDateVi(chapter.publishedAt)}</span>
+              <span>{formatDateVi(activeChapter.publishedAt)}</span>
               {chapterViews !== null && (
                 <>
                   <span>·</span>
@@ -424,9 +532,52 @@ export function ReaderPage() {
                 </>
               )}
             </div>
-            {chapter.timeline && (
+            {canSwitchEdition && (
+              <div className="mt-4 flex flex-wrap items-center justify-center gap-2">
+                <div
+                  className={`inline-flex items-center rounded-xl border p-0.5 text-xs ${themeStyle.border} ${themeStyle.cardBg}`}
+                  role="group"
+                  aria-label="Chọn phiên bản chương"
+                >
+                  <button
+                    type="button"
+                    disabled={loadingEdition}
+                    onClick={() => handleSelectEdition('original')}
+                    className={`rounded-lg px-3 py-1 font-medium transition-colors ${
+                      edition === 'original'
+                        ? 'bg-amber-600 text-white shadow-sm'
+                        : `${themeStyle.muted} hover:text-amber-600`
+                    }`}
+                  >
+                    Bản gốc
+                  </button>
+                  <button
+                    type="button"
+                    disabled={loadingEdition}
+                    onClick={() => handleSelectEdition('muse')}
+                    className={`inline-flex items-center gap-1 rounded-lg px-3 py-1 font-medium transition-colors ${
+                      edition === 'muse'
+                        ? 'bg-amber-600 text-white shadow-sm'
+                        : `${themeStyle.muted} hover:text-amber-600`
+                    }`}
+                  >
+                    <Sparkles className="h-3 w-3" />
+                    Bản Muse
+                  </button>
+                </div>
+                {loadingEdition && (
+                  <span className={`text-[11px] ${themeStyle.muted}`}>Đang tải bản chọn…</span>
+                )}
+              </div>
+            )}
+            {!isMuseStory && !chapter.hasMuse && story?.museSlug && getPreferredEdition() === 'muse' && (
+              <p className={`mt-3 text-[11px] ${themeStyle.muted}`}>
+                Đang hiển thị Bản gốc · Chương này chưa có Bản Muse
+              </p>
+            )}
+            {activeChapter.timeline && (
               <p className={`mx-auto mt-3 max-w-2xl text-xs leading-relaxed ${themeStyle.muted}`}>
-                {chapter.timeline}
+                {activeChapter.timeline}
               </p>
             )}
           </header>
@@ -437,7 +588,7 @@ export function ReaderPage() {
             }`}
             style={{ fontSize: `${prefs.fontSize}px`, lineHeight: prefs.lineHeight }}
           >
-            {chapter.paragraphs.map((p) => {
+            {activeChapter.paragraphs.map((p) => {
               if (p.type === 'scene-break') {
                 return (
                   <div

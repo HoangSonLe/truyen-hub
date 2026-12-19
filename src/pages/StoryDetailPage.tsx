@@ -1,6 +1,6 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen, Eye } from 'lucide-react';
+import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen, Eye, Sparkles } from 'lucide-react';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getStoryDetail } from '../lib/data';
 import { formatCompactNumber, formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
@@ -101,7 +101,15 @@ export function StoryDetailPage() {
           />
         )}
         <div className="min-w-0 flex-1">
-          <h1 className="text-3xl font-bold leading-tight">{story.title}</h1>
+          <div className="flex flex-wrap items-center gap-2">
+            <h1 className="text-3xl font-bold leading-tight">{story.title}</h1>
+            {story.editionLabel && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-100 px-2.5 py-0.5 text-xs font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300">
+                <Sparkles className="h-3 w-3" />
+                {story.editionLabel}
+              </span>
+            )}
+          </div>
           {story.subtitle && (
             <p className="mt-1 italic text-stone-500 dark:text-slate-400">{story.subtitle}</p>
           )}
@@ -131,6 +139,23 @@ export function StoryDetailPage() {
                 className="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
               >
                 Đọc tiếp chương {history.chapterNumber}
+              </Link>
+            )}
+            {story.museSlug && (
+              <Link
+                to={`/truyen/${story.museSlug}`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-50/70 px-4 py-2.5 text-sm font-semibold text-amber-800 hover:border-amber-500 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
+              >
+                <Sparkles className="h-4 w-4" />
+                Bản Muse ({story.museChapterCount ?? 0} ch.)
+              </Link>
+            )}
+            {story.originalSlug && (
+              <Link
+                to={`/truyen/${story.originalSlug}`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
+              >
+                Xem bản gốc đầy đủ
               </Link>
             )}
           </div>
@@ -208,7 +233,18 @@ export function StoryDetailPage() {
                       history?.chapterNumber === ch.number ? 'font-semibold text-amber-700 dark:text-amber-400' : ''
                     }`}
                   >
-                    <span className="truncate">{ch.title}</span>
+                    <span className="flex min-w-0 items-center gap-1.5">
+                      <span className="truncate">{ch.title}</span>
+                      {ch.hasMuse && (
+                        <span
+                          title="Chương này đã có Bản Muse"
+                          className="inline-flex shrink-0 items-center gap-0.5 rounded-full bg-amber-100 px-1.5 py-0.5 text-[10px] font-semibold text-amber-800 dark:bg-amber-500/20 dark:text-amber-300"
+                        >
+                          <Sparkles className="h-2.5 w-2.5" />
+                          Muse
+                        </span>
+                      )}
+                    </span>
                     <span className="flex shrink-0 items-center gap-2.5 text-xs text-stone-400 dark:text-slate-500">
                       {views !== null && (views.chapters[String(ch.number)] ?? 0) > 0 && (
                         <span

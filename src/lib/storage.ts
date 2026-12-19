@@ -1,4 +1,5 @@
 import type {
+  ChapterEdition,
   ParagraphBookmark,
   ReaderPreferences,
   ReadingHistoryItem,
@@ -8,6 +9,7 @@ import type {
 const KEYS = {
   uiTheme: 'mylane:ui-theme',
   readerPrefs: 'mylane:reader-prefs',
+  preferredEdition: 'mylane:preferred-edition',
   history: 'mylane:reading-history',
   bookmarks: 'mylane:story-bookmarks',
   paragraphBookmarks: 'mylane:paragraph-bookmarks',
@@ -87,6 +89,24 @@ export function getReaderPrefs(): ReaderPreferences {
 
 export function saveReaderPrefs(prefs: ReaderPreferences): void {
   writeStorage(KEYS.readerPrefs, prefs);
+}
+
+export function getPreferredEdition(): ChapterEdition {
+  try {
+    const val = localStorage.getItem(KEYS.preferredEdition);
+    if (val === 'muse' || val === 'original') return val;
+  } catch {
+    // ignore
+  }
+  return 'original';
+}
+
+export function savePreferredEdition(edition: ChapterEdition): void {
+  try {
+    localStorage.setItem(KEYS.preferredEdition, edition);
+  } catch {
+    // ignore
+  }
 }
 
 export function getAudioPrefs(): AudioPrefs {

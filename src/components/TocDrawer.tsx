@@ -1,5 +1,5 @@
 import { useEffect, useRef } from 'react';
-import { X } from 'lucide-react';
+import { Sparkles, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { scrollChildToCenter } from '../lib/scroll';
 import type { StoryDetail } from '../types/novel';
@@ -87,6 +87,12 @@ export function TocDrawer({
                         }`}
                       >
                         <span className="truncate">{ch.title}</span>
+                        {ch.hasMuse && (
+                          <Sparkles
+                            className="h-3 w-3 shrink-0 text-amber-500"
+                            aria-label="Có Bản Muse"
+                          />
+                        )}
                       </Link>
                     );
                   })}

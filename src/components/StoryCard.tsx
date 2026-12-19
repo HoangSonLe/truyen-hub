@@ -1,4 +1,4 @@
-import { Headphones, BookText } from 'lucide-react';
+import { Headphones, BookText, Sparkles } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { assetUrl } from '../lib/data';
 import { formatMinutes, formatStatusLabel, formatWordCount } from '../lib/format';
@@ -34,12 +34,20 @@ export function StoryCard({ story }: StoryCardProps) {
           <span className="rounded-full bg-black/65 px-2.5 py-0.5 text-[11px] font-medium text-stone-100 backdrop-blur-sm">
             {formatStatusLabel(story.status)}
           </span>
-          {story.hasAiAudio && (
-            <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
-              <Headphones className="h-3 w-3" />
-              Audio AI
-            </span>
-          )}
+          <div className="flex items-center gap-1">
+            {story.editionLabel && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-amber-600/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
+                <Sparkles className="h-3 w-3" />
+                {story.editionLabel}
+              </span>
+            )}
+            {story.hasAiAudio && (
+              <span className="inline-flex items-center gap-1 rounded-full bg-emerald-600/90 px-2 py-0.5 text-[11px] font-semibold text-white shadow-sm backdrop-blur-sm">
+                <Headphones className="h-3 w-3" />
+                Audio AI
+              </span>
+            )}
+          </div>
         </div>
 
         {/* Bottom stats */}

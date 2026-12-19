@@ -1,0 +1,31 @@
+{
+  "slug": "tan-tro-muse",
+  "sourceDir": "01 - Tàn Tro",
+  "chaptersDir": "chuong-muse",
+  "fallbackChaptersDir": "chuong",
+  "originalSlug": "tan-tro",
+  "editionLabel": "Bản Muse",
+  "title": "Tàn Tro (Bản Muse)",
+  "subtitle": "Bản trau chuốt văn chương · Đèn khí, sương đỏ và cái giá của tri thức",
+  "author": "Lê Hoàng Sơn",
+  "cover": "covers/tan-tro.jpg",
+  "status": "ongoing",
+  "genres": ["Dark Fantasy", "Gothic", "Kinh Dị", "Đấu Trí"],
+  "tags": ["Bản Muse", "Hơi Nước", "Luyện Kim", "7 Con Đường", "Cthulhu", "Nguyên Sang"],
+  "featured": false,
+  "defaultVoice": "web-speech",
+  "updatedAt": "2026-12-19",
+  "synopsis": "Phiên bản được Muse trau chuốt văn chương từ bản gốc 《Tàn Tro》 (giữ nguyên cốt truyện và thế giới quan).\n\n“Phước lành cho linh hồn nhỏ bé.”\n\nBốn trăm năm sau Vẫn Lạc Kỷ, nhân loại lay lắt sau tường đá giữa mưa axit, đèn khí vàng đục và thứ tri thức càng hiểu sâu càng hóa điên. Ở nơi này, siêu phàm không phải giấc mơ — mà là đường cùng của kẻ tuyệt vọng, nơi mỗi lần ra tay đều phải tự trói mình trong Huyết Thệ và đánh đổi bằng chính lý trí.\n\nLucien Vance chưa từng muốn bước vào vũng bùn đó. Hắn chỉ bị dồn tới chân tường — giữa thứ đang đếm ngược dưới xương ức, một cô bé giấu dưới hầm, và những ván cờ tàn nhẫn với Giáo Đình cùng các thế lực ngủ say hàng thế kỷ, nơi phần thắng tốt nhất đôi khi chỉ là còn sống tới sáng mai.",
+  "arcs": [
+    {
+      "id": "quyen-1",
+      "number": 1,
+      "title": "Quyển 1: Tro Tàn Dưới Đèn Khí"
+    },
+    {
+      "id": "quyen-2",
+      "number": 2,
+      "title": "Quyển 2: Hắc Thiết Bảo & Thánh Kinh Câm"
+    }
+  ]
+}

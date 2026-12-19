@@ -201,6 +201,8 @@ function build() {
 
   const catalogStories = [];
   const genreSet = new Set();
+  const parsedStories = [];
+  const storyMap = new Map();
 
   for (const dirName of storyDirs) {
     const storyDir = path.join(CONTENT_DIR, dirName);
@@ -254,6 +256,23 @@ function build() {
 
     rawChapters.sort((a, b) => a.number - b.number);
 
+    const parsedStory = {
+      slug,
+      meta,
+      rawChapters,
+      chapterNumbers: new Set(rawChapters.map((c) => c.number)),
+    };
+    parsedStories.push(parsedStory);
+    storyMap.set(slug, parsedStory);
+  }
+
+  for (const { slug, meta, rawChapters } of parsedStories) {
+    const museStory = meta.museSlug ? storyMap.get(meta.museSlug) : null;
+    const originalStory = meta.originalSlug ? storyMap.get(meta.originalSlug) : null;
+    const museChapterNumbers = museStory ? museStory.chapterNumbers : null;
+    const originalChapterNumbers = originalStory ? originalStory.chapterNumbers : null;
+    const museChapterCount = museStory ? museStory.rawChapters.length : 0;
+
     // Emit chapter JSON files
     const storyChapterOutDir = path.join(chaptersOutDir, slug);
     ensureDir(storyChapterOutDir);
@@ -267,6 +286,13 @@ function build() {
         storyTitle: meta.title,
         storyCover: meta.cover,
         defaultVoice: meta.defaultVoice || 'vi-VN-NamMinhNeural',
+        ...(meta.museSlug ? { museSlug: meta.museSlug } : {}),
+        ...(meta.originalSlug ? { originalSlug: meta.originalSlug } : {}),
+        ...(meta.editionLabel ? { editionLabel: meta.editionLabel } : {}),
+        ...(museChapterNumbers ? { hasMuse: museChapterNumbers.has(ch.number) } : {}),
+        ...(originalChapterNumbers
+          ? { hasOriginal: originalChapterNumbers.has(ch.number) }
+          : {}),
         number: ch.number,
         title: ch.title,
         arc: ch.arc,
@@ -309,7 +335,17 @@ function build() {
       listeningMinutes: ch.listeningMinutes,
       hasAiAudio: ch.hasAiAudio,
       audioTracks: ch.audioTracks,
+      ...(museChapterNumbers ? { hasMuse: museChapterNumbers.has(ch.number) } : {}),
+      ...(originalChapterNumbers
+        ? { hasOriginal: originalChapterNumbers.has(ch.number) }
+        : {}),
     }));
+
+    const editionFields = {
+      ...(meta.museSlug ? { museSlug: meta.museSlug, museChapterCount } : {}),
+      ...(meta.originalSlug ? { originalSlug: meta.originalSlug } : {}),
+      ...(meta.editionLabel ? { editionLabel: meta.editionLabel } : {}),
+    };
 
     const storyDetail = {
       slug,
@@ -329,6 +365,7 @@ function build() {
       totalWords,
       totalListeningMinutes,
       hasAiAudio,
+      ...editionFields,
       chapters: chapterSummaries,
       lore: [],
     };
@@ -356,6 +393,7 @@ function build() {
       totalWords,
       totalListeningMinutes,
       hasAiAudio,
+      ...editionFields,
       latestChapter: latestChapter
         ? {
             number: latestChapter.number,

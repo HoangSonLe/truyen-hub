@@ -3,16 +3,18 @@
  *
  * - Hỗ trợ đồng bộ 1 bộ (`--story <slug>`) hoặc TẤT CẢ các bộ đã khai báo trong
  *   `content/stories/<slug>/story.json` (mặc định khi chạy từ GitHub Actions).
- * - Khớp thư mục nguồn theo trường `sourceDir` trong `story.json` (ví dụ `"01 - Tàn Tro"`,
- *   `"02 - Hỗn Loạn Kỷ"`), fallback khớp slug bỏ dấu tên thư mục.
- * - Chỉ lấy các file ĐÃ COMMIT trong thư mục `chuong/` (git ls-files), bản nháp chưa commit không bị đăng.
+ * - Khớp thư mục nguồn theo trường `sourceDir` (vd. `"01 - Tàn Tro"`) và `chaptersDir`
+ *   (mặc định `"chuong"`, hoặc `"chuong-muse"` cho bản trau chuốt Muse).
+ * - Hỗ trợ `fallbackChaptersDir` (vd. `"chuong"`): nếu bản Muse bỏ qua dòng tiêu đề `# ...`
+ *   hoặc mục `## Continuity Delta` (chứa `timeline`), script tự kế thừa từ file cùng tên ở thư mục gốc.
+ * - Chỉ lấy các file ĐÃ COMMIT trong thư mục chương (git ls-files), bản nháp chưa commit không bị đăng.
  * - Bỏ dòng tiêu đề `# Chương N: ...` (đưa vào frontmatter) và cắt toàn bộ ghi chú nội bộ
  *   từ heading `## ...` đầu tiên trở đi (ví dụ `## Continuity Delta`).
  * - Ngày đăng = ngày commit đầu tiên của file.
  *
  * Cách dùng:
  *   node scripts/sync-from-second-brain.mjs --source ../second-brain
- *   node scripts/sync-from-second-brain.mjs --source ../second-brain --story hon-loan-ky
+ *   node scripts/sync-from-second-brain.mjs --source ../second-brain --story tan-tro-muse
  */
 import fs from 'node:fs';
 import path from 'node:path';
@@ -32,6 +34,13 @@ function slugifyVi(text) {
     .toLowerCase()
     .replace(/[^a-z0-9]+/g, '-')
     .replace(/^-+|-+$/g, '');
+}
+
+function normalizeSegment(value, fallback = '') {
+  return String(value || fallback)
+    .normalize('NFC')
+    .replace(/\\/g, '/')
+    .replace(/^\/+|\/+$/g, '');
 }
 
 const ROOT_DIR = process.cwd();
@@ -64,6 +73,8 @@ function loadStoryConfigs() {
         dirName: entry.name,
         slug: meta.slug || entry.name,
         sourceDir: meta.sourceDir || '',
+        chaptersDir: normalizeSegment(meta.chaptersDir, 'chuong'),
+        fallbackChaptersDir: normalizeSegment(meta.fallbackChaptersDir, ''),
         showTimeline: Boolean(meta.showTimeline),
       };
     })
@@ -83,14 +94,17 @@ function loadStoryConfigs() {
   return stories;
 }
 
-function matchChapterDir(story, chapterDirs) {
-  const normSource = story.sourceDir
-    .normalize('NFC')
-    .replace(/\\/g, '/')
-    .replace(/^\/+|\/+$/g, '');
+function matchChapterDir(story, chapterDirs, targetSubdir) {
+  const normSubdir = normalizeSegment(targetSubdir, 'chuong');
+  const candidates = chapterDirs.filter(
+    (dir) => path.posix.basename(dir.normalize('NFC')) === normSubdir
+  );
+  if (candidates.length === 0) return [];
+
+  const normSource = normalizeSegment(story.sourceDir);
 
   if (normSource) {
-    const exact = chapterDirs.filter((dir) => {
+    const exact = candidates.filter((dir) => {
       const normDir = dir.normalize('NFC');
       const projectFolder = path.posix.dirname(normDir);
       const baseName = path.posix.basename(projectFolder);
@@ -103,10 +117,16 @@ function matchChapterDir(story, chapterDirs) {
     if (exact.length > 0) return exact;
   }
 
-  return chapterDirs.filter((dir) => {
+  return candidates.filter((dir) => {
     const baseName = path.posix.basename(path.posix.dirname(dir.normalize('NFC')));
     return slugifyVi(baseName) === story.slug;
   });
+}
+
+function extractH1Title(raw) {
+  const lines = raw.split('\n');
+  const h1 = lines.find((l) => /^#\s+/.test(l));
+  return h1 ? h1.replace(/^#\s+/, '').trim() : '';
 }
 
 function extractArchivalTimeline(raw) {
@@ -129,10 +149,15 @@ function extractArchivalTimeline(raw) {
   return s;
 }
 
-function syncStory(story, trackedFiles, relChapterDir, today) {
+function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
   const destDir = path.join(storiesRoot, story.dirName, 'chapters');
   fs.rmSync(destDir, { recursive: true, force: true });
   fs.mkdirSync(destDir, { recursive: true });
+
+  const fallbackByName = new Map();
+  for (const relFallback of fallbackFiles || []) {
+    fallbackByName.set(path.posix.basename(relFallback).toLowerCase(), relFallback);
+  }
 
   let count = 0;
   for (const relFile of trackedFiles) {
@@ -145,11 +170,26 @@ function syncStory(story, trackedFiles, relChapterDir, today) {
     const raw = git(['show', `HEAD:${relFile}`]).replace(/\r\n/g, '\n');
     const lines = raw.split('\n');
 
-    let title = `Chương ${number}`;
+    let fallbackRaw = null;
+    const getFallbackRaw = () => {
+      if (fallbackRaw !== null) return fallbackRaw;
+      const fallbackRel = fallbackByName.get(path.posix.basename(relFile).toLowerCase());
+      fallbackRaw = fallbackRel
+        ? git(['show', `HEAD:${fallbackRel}`]).replace(/\r\n/g, '\n')
+        : '';
+      return fallbackRaw;
+    };
+
+    let title = '';
     const h1Index = lines.findIndex((l) => /^#\s+/.test(l));
     if (h1Index !== -1) {
       title = lines[h1Index].replace(/^#\s+/, '').trim();
       lines.splice(h1Index, 1);
+    } else if (fallbackByName.size > 0) {
+      title = extractH1Title(getFallbackRaw());
+    }
+    if (!title) {
+      title = `Chương ${number}`;
     }
 
     // Cắt ghi chú nội bộ từ heading cấp 2 đầu tiên
@@ -177,7 +217,10 @@ function syncStory(story, trackedFiles, relChapterDir, today) {
       .filter(Boolean)
       .pop();
 
-    const timeline = story.showTimeline ? extractArchivalTimeline(raw) : '';
+    let timeline = story.showTimeline ? extractArchivalTimeline(raw) : '';
+    if (story.showTimeline && !timeline && fallbackByName.size > 0) {
+      timeline = extractArchivalTimeline(getFallbackRaw());
+    }
 
     const frontmatterLines = [
       '---',
@@ -204,12 +247,22 @@ function syncStory(story, trackedFiles, relChapterDir, today) {
 }
 
 const stories = loadStoryConfigs();
+const allowedSubdirs = new Set(
+  stories.flatMap((s) => [s.chaptersDir, s.fallbackChaptersDir]).filter(Boolean)
+);
 
-// Tìm tất cả file chương đã commit nằm trong thư mục `chuong/` ở bất kỳ cấp nào dưới `01 - Project`
+// Tìm tất cả file chương đã commit nằm trong các thư mục chương đã khai báo (`chuong/`, `chuong-muse/`, ...)
 const relProjectsDir = path.relative(sourceRepo, projectsDir).split(path.sep).join('/');
 const allChapters = git(['ls-files', '-z', '--', relProjectsDir])
   .split('\0')
-  .filter((f) => /\/chuong\/q\d+-c\d+\.md$/i.test(f));
+  .filter((f) => {
+    if (!f) return false;
+    const norm = f.normalize('NFC');
+    const fileName = path.posix.basename(norm);
+    if (!/^q\d+-c\d+\.md$/i.test(fileName)) return false;
+    const parentName = path.posix.basename(path.posix.dirname(norm));
+    return allowedSubdirs.has(parentName);
+  });
 
 const chaptersByDir = new Map();
 for (const relFile of allChapters) {
@@ -223,25 +276,47 @@ const today = new Date().toISOString().slice(0, 10);
 let totalSynced = 0;
 
 for (const story of stories) {
-  const matchedDirs = matchChapterDir(story, allChapterDirs);
+  const matchedDirs = matchChapterDir(story, allChapterDirs, story.chaptersDir);
 
   if (matchedDirs.length > 1) {
     console.error(
-      `[sync] Bộ "${story.slug}" khớp tới ${matchedDirs.length} thư mục chuong/:`,
+      `[sync] Bộ "${story.slug}" khớp tới ${matchedDirs.length} thư mục ${story.chaptersDir}/:`,
       matchedDirs
     );
     process.exit(1);
   }
 
   if (matchedDirs.length === 0) {
+    const destDir = path.join(storiesRoot, story.dirName, 'chapters');
+    if (fs.existsSync(destDir)) {
+      for (const file of fs.readdirSync(destDir)) {
+        if (/^q\d+-c\d+\.md$/i.test(file)) {
+          fs.rmSync(path.join(destDir, file), { force: true });
+        }
+      }
+    }
     console.log(
-      `[sync] Bỏ qua "${story.slug}": chưa có chương đã commit khớp với "${story.sourceDir || story.slug}".`
+      `[sync] Bỏ qua "${story.slug}": chưa có chương đã commit trong "${story.chaptersDir}/" khớp với "${story.sourceDir || story.slug}".`
     );
     continue;
   }
 
   const relChapterDir = matchedDirs[0];
-  totalSynced += syncStory(story, chaptersByDir.get(relChapterDir), relChapterDir, today);
+  let fallbackFiles = [];
+  if (story.fallbackChaptersDir) {
+    const matchedFallback = matchChapterDir(story, allChapterDirs, story.fallbackChaptersDir);
+    if (matchedFallback.length === 1) {
+      fallbackFiles = chaptersByDir.get(matchedFallback[0]) || [];
+    }
+  }
+
+  totalSynced += syncStory(
+    story,
+    chaptersByDir.get(relChapterDir),
+    relChapterDir,
+    fallbackFiles,
+    today
+  );
 }
 
 if (totalSynced === 0 && targetStorySlug) {
