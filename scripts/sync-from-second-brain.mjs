@@ -264,8 +264,10 @@ function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
     frontmatterLines.push('---', '');
     const frontmatter = frontmatterLines.join('\n');
 
+    // Dùng mẫu qNN-c990N.md để khớp kiểm tra đường dẫn của workflow sync-truyen-hub.yml;
+    // thứ tự hiển thị và URL đọc trên web lấy hoàn toàn từ frontmatter (`number`, `kind`).
     const outName = isAfterword
-      ? `q${String(quyen).padStart(2, '0')}-loi-bat.md`
+      ? `q${String(quyen).padStart(2, '0')}-c${9900 + quyen}.md`
       : `q${String(quyen).padStart(2, '0')}-c${String(number).padStart(3, '0')}.md`;
     fs.writeFileSync(path.join(destDir, outName), `${frontmatter}${body}\n`, 'utf8');
     count += 1;

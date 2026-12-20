@@ -402,6 +402,9 @@ async def main_async(args: argparse.Namespace) -> None:
             continue
         md_files = sorted(chapters_dir.glob("*.md"))
         for md_file in md_files:
+            raw_head = md_file.read_text(encoding="utf-8")[:500]
+            if re.search(r'^kind:\s*["\']?afterword["\']?\s*$', raw_head, re.MULTILINE):
+                continue
             num, _, _ = parse_chapter_markdown(md_file)
             if args.chapter is not None and num != args.chapter:
                 continue
