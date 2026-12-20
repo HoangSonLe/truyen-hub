@@ -3,6 +3,20 @@ import { NO_VI_VOICE_MESSAGE, pickVietnameseVoice, speechSupported as supported 
 import { getAudioPrefs, saveAudioPrefs } from '../lib/storage';
 import type { ChapterParagraph } from '../types/novel';
 
+/** Nhịp chờ sau cancel() trước khi speak(), tránh lỗi Safari bỏ mất câu mới */
+const SPEAK_AFTER_CANCEL_MS = 150;
+/** Quá thời gian này mà câu đầu chưa phát thì coi như trình duyệt đã bỏ qua */
+const START_WATCHDOG_MS = 4000;
+
+const AUTOPLAY_BLOCKED_MESSAGE =
+  'Trình duyệt không tự đọc tiếp được chương này. Bấm nút phát trên thanh nghe để đọc tiếp.';
+
+function isSynthBusy(): boolean {
+  if (!supported) return false;
+  const synth = window.speechSynthesis;
+  return synth.speaking || synth.pending;
+}
+
 interface WebSpeechOptions {
   /** Gọi khi đã đọc hết chương và đang bật tự sang chương */
   onAutoNext?: () => void;
@@ -28,6 +42,14 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
   const sessionRef = useRef(0);
   // Giữ tham chiếu câu đang đọc: Chrome có thể dọn rác utterance và không bao giờ báo onend, làm đọc đứng giữa chừng
   const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
+  // Hẹn giờ: đợi trước khi nói sau cancel(), và canh xem câu đầu có thật sự phát không
+  const kickTimerRef = useRef<number | undefined>(undefined);
+  const watchdogRef = useRef<number | undefined>(undefined);
+
+  const clearTimers = () => {
+    window.clearTimeout(kickTimerRef.current);
+    window.clearTimeout(watchdogRef.current);
+  };
 
   const speakable = useMemo(
     () => (paragraphs || []).filter((p) => p.type !== 'scene-break' && p.plainText.trim()),
@@ -41,7 +63,9 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
 
   const stop = useCallback(() => {
     sessionRef.current += 1;
-    if (supported) window.speechSynthesis.cancel();
+    clearTimers();
+    // Chỉ cancel() khi còn đang đọc: Safari gọi cancel() liên tiếp rồi speak() ngay sẽ nuốt mất câu mới
+    if (isSynthBusy()) window.speechSynthesis.cancel();
     utterRef.current = null;
     setIsPlaying(false);
   }, []);
@@ -49,7 +73,12 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
   const start = useCallback(
     (fromIndex = 0) => {
       if (!supported || speakable.length === 0) return;
-      window.speechSynthesis.cancel();
+      clearTimers();
+      const synth = window.speechSynthesis;
+      // Safari: cancel() rồi speak() ngay trong cùng lượt thì câu mới bị bỏ, không phát và không báo onend.
+      // Nên chỉ cancel khi thật sự còn đang đọc, và khi đó đợi một nhịp mới nói.
+      const hadQueue = isSynthBusy();
+      if (hadQueue) synth.cancel();
       const session = ++sessionRef.current;
       const queue = speakable.filter((p) => p.index >= fromIndex);
 
@@ -63,9 +92,10 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
       }
       setNotice(null);
 
-      const speak = (pos: number) => {
+      const speak = (pos: number, retried = false) => {
         if (sessionRef.current !== session) return;
         if (pos >= queue.length) {
+          window.clearTimeout(watchdogRef.current);
           utterRef.current = null;
           setIsPlaying(false);
           setCurrentIndex(null);
@@ -78,22 +108,58 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
         utter.lang = 'vi-VN';
         utter.rate = rateRef.current;
         if (voice) utter.voice = voice;
-        utter.onend = () => speak(pos + 1);
+        let started = false;
+        utter.onstart = () => {
+          started = true;
+          if (pos === 0) window.clearTimeout(watchdogRef.current);
+        };
+        utter.onend = () => {
+          // utterRef đã trỏ sang câu khác (câu này bị bỏ khi thử lại) thì bỏ qua
+          if (sessionRef.current !== session || utterRef.current !== utter) return;
+          speak(pos + 1);
+        };
         utter.onerror = () => {
           // Lỗi của lượt cũ (do mình dừng hoặc đọc lại) thì bỏ qua
-          if (sessionRef.current !== session) return;
+          if (sessionRef.current !== session || utterRef.current !== utter) return;
           // Trình duyệt/hệ điều hành ngắt giữa chừng (khóa màn hình, chuyển tab...): dừng hẳn,
           // giữ currentIndex để bấm nghe là đọc tiếp đoạn này
           sessionRef.current += 1;
+          clearTimers();
           utterRef.current = null;
           setIsPlaying(false);
         };
         utterRef.current = utter;
-        window.speechSynthesis.speak(utter);
+        // Safari đôi khi kẹt ở trạng thái paused sau khi đổi trang: câu vào hàng đợi mà không phát
+        if (synth.paused) synth.resume();
+        synth.speak(utter);
+
+        // Canh câu đầu của lượt đọc (vd. tự sang chương): Safari có thể lặng lẽ bỏ qua speak().
+        // Không thấy phát thì thử lại một lần; vẫn không được thì dừng và nhắc bấm Nghe để đọc tiếp.
+        if (pos === 0) {
+          window.clearTimeout(watchdogRef.current);
+          watchdogRef.current = window.setTimeout(() => {
+            // Không dựa vào synth.speaking: Safari có thể báo đang đọc dù câu bị kẹt, không phát ra tiếng
+            if (sessionRef.current !== session || started) return;
+            if (!retried) {
+              utterRef.current = null; // để onerror/onend của câu bị kẹt không dừng lượt thử lại
+              synth.cancel();
+              kickTimerRef.current = window.setTimeout(() => speak(0, true), SPEAK_AFTER_CANCEL_MS);
+              return;
+            }
+            sessionRef.current += 1;
+            utterRef.current = null;
+            setIsPlaying(false);
+            setNotice(AUTOPLAY_BLOCKED_MESSAGE);
+          }, START_WATCHDOG_MS);
+        }
       };
 
       setIsPlaying(true);
-      speak(0);
+      if (hadQueue) {
+        kickTimerRef.current = window.setTimeout(() => speak(0), SPEAK_AFTER_CANCEL_MS);
+      } else {
+        speak(0);
+      }
     },
     [speakable]
   );

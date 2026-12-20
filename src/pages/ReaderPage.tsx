@@ -216,6 +216,26 @@ export function ReaderPage() {
     speech.start(0);
   }, [activeChapter, loadingEdition]);
 
+  // Đang nghe và bật tự sang chương: tải sẵn chương sau (cả bản đang chọn) vào cache để lúc đọc hết
+  // chuyển chương ngay, không phải chờ mạng — iPhone khóa màn hình/chạy nền có thể treo fetch rất lâu
+  useEffect(() => {
+    if (!speech.isPlaying || !speech.autoNext || !story || !chapter?.nextChapter) return;
+    const nextNum = chapter.nextChapter.number;
+    getChapterDetail(chapter.storySlug, nextNum)
+      .then((next) => {
+        if (!isMuseStory && edition === 'muse' && next.hasMuse && story.museSlug) {
+          return getChapterDetail(story.museSlug, nextNum);
+        }
+        if (isMuseStory && edition === 'original' && next.hasOriginal && story.originalSlug) {
+          return getChapterDetail(story.originalSlug, nextNum);
+        }
+        return undefined;
+      })
+      .catch(() => {
+        // Tải sẵn thất bại thì lúc chuyển chương sẽ tải lại như bình thường
+      });
+  }, [speech.isPlaying, speech.autoNext, story, chapter, edition, isMuseStory]);
+
   // Hiển thị lượt đọc chương và ghi nhận +1 sau 3 giây đọc thực tế (chống bấm lướt nhanh & F5 trong phiên)
   useEffect(() => {
     if (!chapter) {
