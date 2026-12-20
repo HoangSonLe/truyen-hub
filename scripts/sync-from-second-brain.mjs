@@ -149,6 +149,10 @@ function extractArchivalTimeline(raw) {
   return s;
 }
 
+const CHAPTER_FILE_RE = /^q(\d+)-c(\d+)\.md$/i;
+const AFTERWORD_FILE_RE = /^q(\d+)-loi-bat\.md$/i;
+const SYNCABLE_FILE_RE = /^q\d+-(?:c\d+|loi-bat)\.md$/i;
+
 function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
   const destDir = path.join(storiesRoot, story.dirName, 'chapters');
   fs.rmSync(destDir, { recursive: true, force: true });
@@ -159,12 +163,34 @@ function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
     fallbackByName.set(path.posix.basename(relFallback).toLowerCase(), relFallback);
   }
 
+  // Tìm số chương lớn nhất của mỗi quyển để gắn lời bạt (qN-loi-bat.md) đúng vị trí N_max + 0.5
+  const maxChapterByVolume = new Map();
+  for (const relFile of [...trackedFiles, ...(fallbackFiles || [])]) {
+    const m = CHAPTER_FILE_RE.exec(path.posix.basename(relFile));
+    if (!m) continue;
+    const q = Number(m[1]);
+    const num = Number(m[2]);
+    const prev = maxChapterByVolume.get(q) ?? 0;
+    if (num > prev) maxChapterByVolume.set(q, num);
+  }
+
   let count = 0;
   for (const relFile of trackedFiles) {
-    const m = /q(\d+)-c(\d+)\.md$/i.exec(relFile);
-    if (!m) continue;
-    const quyen = Number(m[1]);
-    const number = Number(m[2]);
+    const fileName = path.posix.basename(relFile);
+    const chMatch = CHAPTER_FILE_RE.exec(fileName);
+    const awMatch = !chMatch ? AFTERWORD_FILE_RE.exec(fileName) : null;
+    if (!chMatch && !awMatch) continue;
+
+    const isAfterword = Boolean(awMatch);
+    const quyen = Number((chMatch || awMatch)[1]);
+    let number;
+    if (isAfterword) {
+      const maxInVol = maxChapterByVolume.get(quyen);
+      if (!maxInVol) continue;
+      number = maxInVol + 0.5;
+    } else {
+      number = Number(chMatch[2]);
+    }
 
     // Đọc đúng nội dung đã commit (HEAD), không đọc bản đang sửa dở trên đĩa
     const raw = git(['show', `HEAD:${relFile}`]).replace(/\r\n/g, '\n');
@@ -173,7 +199,7 @@ function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
     let fallbackRaw = null;
     const getFallbackRaw = () => {
       if (fallbackRaw !== null) return fallbackRaw;
-      const fallbackRel = fallbackByName.get(path.posix.basename(relFile).toLowerCase());
+      const fallbackRel = fallbackByName.get(fileName.toLowerCase());
       fallbackRaw = fallbackRel
         ? git(['show', `HEAD:${fallbackRel}`]).replace(/\r\n/g, '\n')
         : '';
@@ -189,7 +215,7 @@ function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
       title = extractH1Title(getFallbackRaw());
     }
     if (!title) {
-      title = `Chương ${number}`;
+      title = isAfterword ? `Lời Bạt Quyển ${quyen}` : `Chương ${number}`;
     }
 
     // Cắt ghi chú nội bộ từ heading cấp 2 đầu tiên
@@ -217,8 +243,8 @@ function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
       .filter(Boolean)
       .pop();
 
-    let timeline = story.showTimeline ? extractArchivalTimeline(raw) : '';
-    if (story.showTimeline && !timeline && fallbackByName.size > 0) {
+    let timeline = !isAfterword && story.showTimeline ? extractArchivalTimeline(raw) : '';
+    if (!isAfterword && story.showTimeline && !timeline && fallbackByName.size > 0) {
       timeline = extractArchivalTimeline(getFallbackRaw());
     }
 
@@ -229,13 +255,18 @@ function syncStory(story, trackedFiles, relChapterDir, fallbackFiles, today) {
       `arc: "quyen-${quyen}"`,
       `publishedAt: "${firstCommit || today}"`,
     ];
+    if (isAfterword) {
+      frontmatterLines.push('kind: "afterword"');
+    }
     if (timeline) {
       frontmatterLines.push(`timeline: ${JSON.stringify(timeline)}`);
     }
     frontmatterLines.push('---', '');
     const frontmatter = frontmatterLines.join('\n');
 
-    const outName = `q${String(quyen).padStart(2, '0')}-c${String(number).padStart(3, '0')}.md`;
+    const outName = isAfterword
+      ? `q${String(quyen).padStart(2, '0')}-loi-bat.md`
+      : `q${String(quyen).padStart(2, '0')}-c${String(number).padStart(3, '0')}.md`;
     fs.writeFileSync(path.join(destDir, outName), `${frontmatter}${body}\n`, 'utf8');
     count += 1;
   }
@@ -259,7 +290,7 @@ const allChapters = git(['ls-files', '-z', '--', relProjectsDir])
     if (!f) return false;
     const norm = f.normalize('NFC');
     const fileName = path.posix.basename(norm);
-    if (!/^q\d+-c\d+\.md$/i.test(fileName)) return false;
+    if (!SYNCABLE_FILE_RE.test(fileName)) return false;
     const parentName = path.posix.basename(path.posix.dirname(norm));
     return allowedSubdirs.has(parentName);
   });
@@ -290,7 +321,7 @@ for (const story of stories) {
     const destDir = path.join(storiesRoot, story.dirName, 'chapters');
     if (fs.existsSync(destDir)) {
       for (const file of fs.readdirSync(destDir)) {
-        if (/^q\d+-c\d+\.md$/i.test(file)) {
+        if (SYNCABLE_FILE_RE.test(file)) {
           fs.rmSync(path.join(destDir, file), { force: true });
         }
       }

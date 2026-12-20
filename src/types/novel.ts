@@ -1,5 +1,6 @@
 export type StoryStatus = 'ongoing' | 'completed' | 'hiatus';
 export type ChapterEdition = 'original' | 'muse';
+export type ChapterKind = 'afterword';
 
 export interface ArcInfo {
   id: string;
@@ -31,6 +32,7 @@ export interface AudioTimingManifest {
 
 export interface ChapterMeta {
   number: number;
+  kind?: ChapterKind;
   title: string;
   arc: string;
   publishedAt: string;
@@ -63,6 +65,7 @@ export interface ChapterDetail {
   hasMuse?: boolean;
   hasOriginal?: boolean;
   number: number;
+  kind?: ChapterKind;
   title: string;
   arc: string;
   publishedAt: string;
@@ -73,8 +76,8 @@ export interface ChapterDetail {
   listeningMinutes: number;
   audioTracks: AudioTrack[];
   paragraphs: ChapterParagraph[];
-  prevChapter: { number: number; title: string } | null;
-  nextChapter: { number: number; title: string } | null;
+  prevChapter: { number: number; title: string; kind?: ChapterKind } | null;
+  nextChapter: { number: number; title: string; kind?: ChapterKind } | null;
 }
 
 export interface LoreDoc {

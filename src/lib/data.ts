@@ -55,6 +55,11 @@ export async function getChapterDetail(
   return data;
 }
 
+/** Lấy chương đã có trong cache (không tải mạng), null nếu chưa tải */
+export function peekChapterDetail(slug: string, chapterNumber: number): ChapterDetail | null {
+  return chapterCache.get(`${slug}:${chapterNumber}`) || null;
+}
+
 export async function getAudioTimings(
   timingsPath: string
 ): Promise<AudioTimingManifest | null> {

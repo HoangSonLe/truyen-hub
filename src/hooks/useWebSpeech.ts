@@ -11,6 +11,13 @@ const START_WATCHDOG_MS = 4000;
 const AUTOPLAY_BLOCKED_MESSAGE =
   'Trình duyệt không tự đọc tiếp được chương này. Bấm nút phát trên thanh nghe để đọc tiếp.';
 
+/** Đọc nối sang chương sau mà trang mãi không chuyển tới đúng chương đó thì thôi giữ chuỗi đọc sau chừng này */
+const HANDOFF_TIMEOUT_MS = 20000;
+
+function toSpeakable(paragraphs: ChapterParagraph[] | undefined | null): ChapterParagraph[] {
+  return (paragraphs || []).filter((p) => p.type !== 'scene-break' && p.plainText.trim());
+}
+
 function isSynthBusy(): boolean {
   if (!supported) return false;
   const synth = window.speechSynthesis;
@@ -18,15 +25,25 @@ function isSynthBusy(): boolean {
 }
 
 interface WebSpeechOptions {
-  /** Gọi khi đã đọc hết chương và đang bật tự sang chương */
+  /** Gọi khi đã đọc hết chương và đang bật tự sang chương (cách cũ: chuyển trang rồi mới đọc) */
   onAutoNext?: () => void;
+  /**
+   * Trả về ngay (không chờ mạng) các đoạn của chương sau nếu đã tải sẵn, null nếu chưa có.
+   * Có thì đọc nối thẳng sang chương sau trong cùng chuỗi đọc, rồi mới gọi onHandoff để trang chạy theo.
+   */
+  getNextParagraphs?: () => ChapterParagraph[] | null;
+  /** Gọi sau khi đã bắt đầu đọc nối sang chương sau: chuyển trang sang chương đó (không tự đọc lại) */
+  onHandoff?: () => void;
 }
 
 /**
  * Đọc chương bằng giọng có sẵn của trình duyệt (Web Speech API), từng đoạn một.
  * Tự dừng khi đổi chương hoặc rời trang.
  */
-export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAutoNext }: WebSpeechOptions = {}) {
+export function useWebSpeech(
+  paragraphs: ChapterParagraph[] | undefined,
+  { onAutoNext, getNextParagraphs, onHandoff }: WebSpeechOptions = {}
+) {
   const [isPlaying, setIsPlaying] = useState(false);
   // Đoạn đang đọc; khi bị dừng/ngắt thì giữ lại để bấm nghe lại là đọc tiếp đúng đoạn đó
   const [currentIndex, setCurrentIndex] = useState<number | null>(null);
@@ -36,9 +53,15 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
   const [autoNext, setAutoNextState] = useState(() => getAudioPrefs().autoNext);
   const autoNextRef = useRef(autoNext);
   const onAutoNextRef = useRef(onAutoNext);
+  const getNextParagraphsRef = useRef(getNextParagraphs);
+  const onHandoffRef = useRef(onHandoff);
   useEffect(() => {
     onAutoNextRef.current = onAutoNext;
+    getNextParagraphsRef.current = getNextParagraphs;
+    onHandoffRef.current = onHandoff;
   });
+  // Đang đọc nối sang chương sau: chờ trang chuyển tới đúng các đoạn này, trong lúc đó đổi paragraphs không được dừng đọc
+  const handoffRef = useRef<{ paragraphs: ChapterParagraph[]; expiresAt: number } | null>(null);
   const sessionRef = useRef(0);
   // Giữ tham chiếu câu đang đọc: Chrome có thể dọn rác utterance và không bao giờ báo onend, làm đọc đứng giữa chừng
   const utterRef = useRef<SpeechSynthesisUtterance | null>(null);
@@ -51,10 +74,7 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
     window.clearTimeout(watchdogRef.current);
   };
 
-  const speakable = useMemo(
-    () => (paragraphs || []).filter((p) => p.type !== 'scene-break' && p.plainText.trim()),
-    [paragraphs]
-  );
+  const speakable = useMemo(() => toSpeakable(paragraphs), [paragraphs]);
 
   // Chrome nạp danh sách giọng bất đồng bộ: gọi sớm để lúc bấm nghe đã có sẵn
   useEffect(() => {
@@ -63,6 +83,7 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
 
   const stop = useCallback(() => {
     sessionRef.current += 1;
+    handoffRef.current = null;
     clearTimers();
     // Chỉ cancel() khi còn đang đọc: Safari gọi cancel() liên tiếp rồi speak() ngay sẽ nuốt mất câu mới
     if (isSynthBusy()) window.speechSynthesis.cancel();
@@ -79,8 +100,9 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
       // Nên chỉ cancel khi thật sự còn đang đọc, và khi đó đợi một nhịp mới nói.
       const hadQueue = isSynthBusy();
       if (hadQueue) synth.cancel();
+      handoffRef.current = null;
       const session = ++sessionRef.current;
-      const queue = speakable.filter((p) => p.index >= fromIndex);
+      let queue = speakable.filter((p) => p.index >= fromIndex);
 
       // Chưa nạp được danh sách giọng thì vẫn thử đọc với lang vi-VN; đã có danh sách mà không có
       // giọng Việt thì không đọc, vì giọng nước ngoài đọc tiếng Việt nghe không ra chữ.
@@ -96,6 +118,20 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
         if (sessionRef.current !== session) return;
         if (pos >= queue.length) {
           window.clearTimeout(watchdogRef.current);
+          // handoffRef còn nghĩa là trang chưa kịp chuyển sang chương đang đọc: không nối tiếp nữa kẻo đọc lặp
+          if (autoNextRef.current && !handoffRef.current) {
+            // Đọc nối ngay trong onend của câu cuối, giống hệt chuyển đoạn giữa chương: không cancel,
+            // không chờ mạng, không để hàng đợi giọng đọc trống — Safari iPhone hay bỏ speak() gọi sau khoảng trống đó
+            const nextParagraphs = getNextParagraphsRef.current?.() ?? null;
+            const nextQueue = toSpeakable(nextParagraphs);
+            if (nextParagraphs && nextQueue.length > 0) {
+              handoffRef.current = { paragraphs: nextParagraphs, expiresAt: Date.now() + HANDOFF_TIMEOUT_MS };
+              queue = nextQueue;
+              speak(0);
+              onHandoffRef.current?.();
+              return;
+            }
+          }
           utterRef.current = null;
           setIsPlaying(false);
           setCurrentIndex(null);
@@ -189,8 +225,29 @@ export function useWebSpeech(paragraphs: ChapterParagraph[] | undefined, { onAut
 
   const dismissNotice = useCallback(() => setNotice(null), []);
 
-  // Dừng đọc và quên chỗ đọc dở khi đổi chương hoặc rời trang
-  useEffect(() => close, [paragraphs, close]);
+  // Dừng đọc và quên chỗ đọc dở khi đổi chương — trừ lúc đang đọc nối sang chương sau và trang chưa chuyển xong
+  useEffect(
+    () => () => {
+      const handoff = handoffRef.current;
+      if (handoff && Date.now() < handoff.expiresAt) return;
+      close();
+    },
+    [paragraphs, close]
+  );
+
+  // Trang đã chuyển tới đúng chương đang đọc nối: hết giai đoạn chuyển giao
+  useEffect(() => {
+    if (handoffRef.current && paragraphs === handoffRef.current.paragraphs) handoffRef.current = null;
+  }, [paragraphs]);
+
+  // Rời trang đọc thì luôn dừng, kể cả đang chuyển giao
+  useEffect(
+    () => () => {
+      handoffRef.current = null;
+      close();
+    },
+    [close]
+  );
 
   const position = currentIndex === null ? -1 : speakable.findIndex((p) => p.index === currentIndex);
 

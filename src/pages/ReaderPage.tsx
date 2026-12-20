@@ -6,7 +6,7 @@ import { ReaderSettingsModal } from '../components/ReaderSettingsModal';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { TocDrawer } from '../components/TocDrawer';
 import { useWebSpeech } from '../hooks/useWebSpeech';
-import { getChapterDetail, getStoryDetail } from '../lib/data';
+import { getChapterDetail, getStoryDetail, peekChapterDetail } from '../lib/data';
 import { formatDateVi, formatMinutes, formatViewCount } from '../lib/format';
 import {
   getPreferredEdition,
@@ -111,6 +111,19 @@ const THEME_STYLES: Record<
 
 const MAX_WIDTH_CLASS = { sm: 'max-w-xl', md: 'max-w-3xl', lg: 'max-w-4xl' };
 
+/** Đang nghe thì tải sẵn bao nhiêu chương phía trước (iPhone khóa màn hình có thể treo mạng rất lâu) */
+const PREFETCH_AHEAD = 3;
+
+/** Trang có hiển thị bản Muse thay cho chương `base` không — giống hệt lúc tải chương trong ReaderPage */
+function showsMuseOf(story: StoryDetail, base: ChapterDetail): boolean {
+  return !story.originalSlug && getPreferredEdition() === 'muse' && Boolean(base.hasMuse && story.museSlug);
+}
+
+/** Chương mà trang sẽ hiển thị cho `base`, lấy từ cache; null nếu cần bản Muse mà chưa tải */
+function displayedChapterFromCache(story: StoryDetail, base: ChapterDetail): ChapterDetail | null {
+  return showsMuseOf(story, base) ? peekChapterDetail(story.museSlug!, base.number) : base;
+}
+
 const FONT_CLASS = {
   literata: 'reader-font-literata',
   lora: 'reader-font-lora',
@@ -150,6 +163,16 @@ export function ReaderPage() {
     onAutoNext: () => {
       if (!chapter?.nextChapter) return;
       autoListenRef.current = true;
+      navigate(`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`);
+    },
+    // Chương sau đã tải sẵn thì đọc nối thẳng sang đó, trang chạy theo sau (onHandoff)
+    getNextParagraphs: () => {
+      if (!story || !chapter?.nextChapter) return null;
+      const next = peekChapterDetail(chapter.storySlug, chapter.nextChapter.number);
+      return next ? displayedChapterFromCache(story, next)?.paragraphs ?? null : null;
+    },
+    onHandoff: () => {
+      if (!chapter?.nextChapter) return;
       navigate(`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`);
     },
   });
@@ -216,25 +239,25 @@ export function ReaderPage() {
     speech.start(0);
   }, [activeChapter, loadingEdition]);
 
-  // Đang nghe và bật tự sang chương: tải sẵn chương sau (cả bản đang chọn) vào cache để lúc đọc hết
-  // chuyển chương ngay, không phải chờ mạng — iPhone khóa màn hình/chạy nền có thể treo fetch rất lâu
+  // Đang nghe và bật tự sang chương: tải sẵn vài chương sau (đúng bản trang sẽ hiển thị) vào cache để đọc
+  // nối thẳng sang chương sau — iPhone khóa màn hình/chạy nền có thể treo fetch rất lâu
   useEffect(() => {
     if (!speech.isPlaying || !speech.autoNext || !story || !chapter?.nextChapter) return;
-    const nextNum = chapter.nextChapter.number;
-    getChapterDetail(chapter.storySlug, nextNum)
-      .then((next) => {
-        if (!isMuseStory && edition === 'muse' && next.hasMuse && story.museSlug) {
-          return getChapterDetail(story.museSlug, nextNum);
-        }
-        if (isMuseStory && edition === 'original' && next.hasOriginal && story.originalSlug) {
-          return getChapterDetail(story.originalSlug, nextNum);
-        }
-        return undefined;
-      })
-      .catch(() => {
-        // Tải sẵn thất bại thì lúc chuyển chương sẽ tải lại như bình thường
-      });
-  }, [speech.isPlaying, speech.autoNext, story, chapter, edition, isMuseStory]);
+    let cancelled = false;
+    (async () => {
+      let nextRef: ChapterDetail['nextChapter'] = chapter.nextChapter;
+      for (let i = 0; i < PREFETCH_AHEAD && nextRef && !cancelled; i++) {
+        const next: ChapterDetail = await getChapterDetail(chapter.storySlug, nextRef.number);
+        if (showsMuseOf(story, next)) await getChapterDetail(story.museSlug!, next.number);
+        nextRef = next.nextChapter;
+      }
+    })().catch(() => {
+      // Tải sẵn thất bại thì lúc hết chương sẽ chuyển trang rồi tải như bình thường
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [speech.isPlaying, speech.autoNext, story, chapter]);
 
   // Hiển thị lượt đọc chương và ghi nhận +1 sau 3 giây đọc thực tế (chống bấm lướt nhanh & F5 trong phiên)
   useEffect(() => {
@@ -427,6 +450,10 @@ export function ReaderPage() {
     );
   }
 
+  const isAfterwordRef = (ref: { number: number; kind?: string } | null | undefined) =>
+    Boolean(ref && (ref.kind === 'afterword' || !Number.isInteger(ref.number)));
+  const isCurrentAfterword = isAfterwordRef(chapter);
+
   const toolButton = `inline-flex items-center gap-1 rounded-lg border ${themeStyle.border} px-2.5 py-1.5 text-xs font-medium hover:border-amber-500`;
 
   return (
@@ -438,7 +465,9 @@ export function ReaderPage() {
               {chapter.storyTitle}
             </Link>
             <span className={themeStyle.muted}>/</span>
-            <span className={`shrink-0 ${themeStyle.muted}`}>Chương {chapter.number}</span>
+            <span className={`shrink-0 ${themeStyle.muted}`}>
+              {isCurrentAfterword ? 'Lời Bạt' : `Chương ${chapter.number}`}
+            </span>
           </div>
 
           <div className="flex shrink-0 items-center gap-1.5">
@@ -530,8 +559,10 @@ export function ReaderPage() {
         >
           <header className={`mb-8 border-b pb-6 text-center ${themeStyle.border}`}>
             <div className={`text-[11px] font-bold uppercase tracking-[0.14em] sm:text-xs ${themeStyle.accent}`}>
-              {arcTitle ? `${arcTitle} · ` : ''}Chương {chapter.number}
-              {story?.chapterCount ? ` / ${story.chapterCount}` : ''}
+              {arcTitle ? `${arcTitle} · ` : ''}
+              {isCurrentAfterword
+                ? 'Lời Bạt'
+                : `Chương ${chapter.number}${story?.chapterCount ? ` / ${story.chapterCount}` : ''}`}
             </div>
             <h1 className="reader-font-literata mt-2.5 text-2xl font-semibold leading-snug tracking-tight sm:text-3xl">
               {displayTitle}
@@ -659,7 +690,9 @@ export function ReaderPage() {
                 Chương trước
               </span>
               <span className="truncate text-[15px] font-semibold leading-snug">
-                Ch. {chapter.prevChapter.number}: {stripChapterPrefix(chapter.prevChapter.title)}
+                {isAfterwordRef(chapter.prevChapter)
+                  ? chapter.prevChapter.title
+                  : `Ch. ${chapter.prevChapter.number}: ${stripChapterPrefix(chapter.prevChapter.title)}`}
               </span>
               <span className={`text-xs ${themeStyle.muted}`}>
                 {prevMeta
@@ -690,7 +723,9 @@ export function ReaderPage() {
                 <ChevronRight className="h-3.5 w-3.5 transition-transform group-hover:translate-x-0.5" />
               </span>
               <span className="max-w-full truncate text-[15px] font-semibold leading-snug">
-                Ch. {chapter.nextChapter.number}: {stripChapterPrefix(chapter.nextChapter.title)}
+                {isAfterwordRef(chapter.nextChapter)
+                  ? chapter.nextChapter.title
+                  : `Ch. ${chapter.nextChapter.number}: ${stripChapterPrefix(chapter.nextChapter.title)}`}
               </span>
               <span className={`text-xs ${themeStyle.muted}`}>
                 {nextMeta

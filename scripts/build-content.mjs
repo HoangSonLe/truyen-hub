@@ -309,6 +309,7 @@ function build() {
 
       rawChapters.push({
         number,
+        kind: parsed.data.kind || '',
         title: parsed.data.title || `Chương ${number}`,
         arc: parsed.data.arc || meta.arcs?.[0]?.id || 'quyen-1',
         publishedAt: parsed.data.publishedAt || meta.updatedAt || '2026-12-12',
@@ -363,6 +364,7 @@ function build() {
           ? { hasOriginal: originalChapterNumbers.has(ch.number) }
           : {}),
         number: ch.number,
+        ...(ch.kind ? { kind: ch.kind } : {}),
         title: ch.title,
         arc: ch.arc,
         publishedAt: ch.publishedAt,
@@ -373,8 +375,12 @@ function build() {
         listeningMinutes: ch.listeningMinutes,
         audioTracks: ch.audioTracks,
         paragraphs: ch.paragraphs,
-        prevChapter: prev ? { number: prev.number, title: prev.title } : null,
-        nextChapter: next ? { number: next.number, title: next.title } : null,
+        prevChapter: prev
+          ? { number: prev.number, title: prev.title, ...(prev.kind ? { kind: prev.kind } : {}) }
+          : null,
+        nextChapter: next
+          ? { number: next.number, title: next.title, ...(next.kind ? { kind: next.kind } : {}) }
+          : null,
       };
 
       fs.writeFileSync(
@@ -390,11 +396,18 @@ function build() {
       0
     );
     const hasAiAudio = rawChapters.some((ch) => ch.hasAiAudio);
+    const storyChaptersOnly = rawChapters.filter((ch) => ch.kind !== 'afterword');
+    const chapterCount = storyChaptersOnly.length;
     const latestChapter =
-      rawChapters.length > 0 ? rawChapters[rawChapters.length - 1] : null;
+      storyChaptersOnly.length > 0
+        ? storyChaptersOnly[storyChaptersOnly.length - 1]
+        : rawChapters.length > 0
+          ? rawChapters[rawChapters.length - 1]
+          : null;
 
     const chapterSummaries = rawChapters.map((ch) => ({
       number: ch.number,
+      ...(ch.kind ? { kind: ch.kind } : {}),
       title: ch.title,
       arc: ch.arc,
       publishedAt: ch.publishedAt,
@@ -431,7 +444,7 @@ function build() {
       updatedAt: latestChapter?.publishedAt || meta.updatedAt || '2026-12-12',
       synopsis: meta.synopsis || '',
       arcs: meta.arcs || [],
-      chapterCount: rawChapters.length,
+      chapterCount,
       totalWords,
       totalListeningMinutes,
       hasAiAudio,
@@ -459,7 +472,7 @@ function build() {
       defaultVoice: meta.defaultVoice || 'vi-VN-NamMinhNeural',
       updatedAt: storyDetail.updatedAt,
       synopsis: meta.synopsis || '',
-      chapterCount: rawChapters.length,
+      chapterCount,
       totalWords,
       totalListeningMinutes,
       hasAiAudio,

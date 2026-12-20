@@ -87,12 +87,19 @@ export function TocDrawer({
                         }`}
                       >
                         <span className="truncate">{ch.title}</span>
-                        {ch.hasMuse && (
-                          <Sparkles
-                            className="h-3 w-3 shrink-0 text-amber-500"
-                            aria-label="Có Bản Muse"
-                          />
-                        )}
+                        <span className="flex shrink-0 items-center gap-1">
+                          {ch.kind === 'afterword' && (
+                            <span className="rounded-full bg-stone-200/80 px-1.5 py-0.5 text-[10px] font-semibold text-stone-600 dark:bg-slate-700/80 dark:text-slate-300">
+                              Lời Bạt
+                            </span>
+                          )}
+                          {ch.hasMuse && (
+                            <Sparkles
+                              className="h-3 w-3 shrink-0 text-amber-500"
+                              aria-label="Có Bản Muse"
+                            />
+                          )}
+                        </span>
                       </Link>
                     );
                   })}

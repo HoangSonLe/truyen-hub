@@ -147,7 +147,9 @@ export function StoryDetailPage() {
                 to={`/doc/${story.slug}/${history.chapterNumber}`}
                 className="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
               >
-                Đọc tiếp chương {history.chapterNumber}
+                {Number.isInteger(history.chapterNumber)
+                  ? `Đọc tiếp chương ${history.chapterNumber}`
+                  : 'Đọc tiếp Lời Bạt'}
               </Link>
             )}
             {story.museSlug && (
@@ -244,6 +246,11 @@ export function StoryDetailPage() {
                   >
                     <span className="flex min-w-0 items-center gap-1.5">
                       <span className="truncate">{ch.title}</span>
+                      {ch.kind === 'afterword' && (
+                        <span className="inline-flex shrink-0 items-center rounded-full bg-stone-200/80 px-1.5 py-0.5 text-[10px] font-semibold text-stone-700 dark:bg-slate-700/80 dark:text-slate-300">
+                          Lời Bạt
+                        </span>
+                      )}
                       {ch.hasMuse && (
                         <span
                           title="Chương này đã có Bản Muse"
