@@ -257,6 +257,11 @@ function build() {
     const meta = JSON.parse(fs.readFileSync(metaPath, 'utf8'));
     const slug = meta.slug || dirName;
 
+    // `"hidden": true` trong story.json: tạm ẩn khỏi web (không xuất dữ liệu), chương vẫn được đồng bộ
+    if (meta.hidden) {
+      console.log(`[content:build] Ẩn truyện "${slug}" (hidden)`);
+      continue;
+    }
     if (storyMap.has(slug)) {
       console.warn(`[content:build] Bỏ qua truyện trùng slug "${slug}" (${path.relative(ROOT_DIR, storyDir)})`);
       continue;
@@ -337,6 +342,10 @@ function build() {
   }
 
   for (const { slug, meta, rawChapters } of parsedStories) {
+    // Bản liên kết bị ẩn hoặc không tồn tại thì gỡ liên kết, để web không hiện nút chuyển bản
+    if (meta.museSlug && !storyMap.has(meta.museSlug)) delete meta.museSlug;
+    if (meta.originalSlug && !storyMap.has(meta.originalSlug)) delete meta.originalSlug;
+
     const museStory = meta.museSlug ? storyMap.get(meta.museSlug) : null;
     const originalStory = meta.originalSlug ? storyMap.get(meta.originalSlug) : null;
     const museChapterNumbers = museStory ? museStory.chapterNumbers : null;

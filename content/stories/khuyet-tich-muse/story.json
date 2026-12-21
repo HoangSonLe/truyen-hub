@@ -1,5 +1,6 @@
 {
   "slug": "khuyet-tich-muse",
+  "hidden": true,
   "sourceDir": "03 - Khuyết Tích",
   "chaptersDir": "chuong-muse",
   "fallbackChaptersDir": "chuong",
