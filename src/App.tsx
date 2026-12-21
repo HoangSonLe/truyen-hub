@@ -4,6 +4,7 @@ import { Navbar } from './components/Navbar';
 import { ThemeProvider } from './context/ThemeContext';
 import { HomePage } from './pages/HomePage';
 import { ReaderPage } from './pages/ReaderPage';
+import { SketchGalleryPage } from './pages/SketchGalleryPage';
 import { StoryDetailPage } from './pages/StoryDetailPage';
 
 export function App() {
@@ -16,6 +17,7 @@ export function App() {
             <Routes>
               <Route path="/" element={<HomePage />} />
               <Route path="/truyen/:slug" element={<StoryDetailPage />} />
+              <Route path="/truyen/:slug/phac-hoa" element={<SketchGalleryPage />} />
               <Route path="/doc/:slug/:chapterNumber" element={<ReaderPage />} />
               <Route path="*" element={<HomePage />} />
             </Routes>

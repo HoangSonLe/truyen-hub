@@ -6,6 +6,7 @@
   "scripts": {
     "content:build": "node scripts/build-content.mjs",
     "content:guest": "node scripts/fetch-guest-stories.mjs",
+    "phac-hoa:import": "node scripts/import-phac-hoa.mjs",
     "predev": "npm run content:build",
     "dev": "vite --host",
     "prebuild": "npm run content:build",

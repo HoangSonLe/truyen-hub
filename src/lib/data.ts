@@ -3,12 +3,14 @@ import type {
   CatalogData,
   ChapterDetail,
   DonateGallery,
+  SketchGallery,
   StoryDetail,
 } from '../types/novel';
 
 const catalogCache = { data: null as CatalogData | null };
 let donatePromise: Promise<DonateGallery> | null = null;
 const storyCache = new Map<string, StoryDetail>();
+const sketchCache = new Map<string, SketchGallery>();
 const chapterCache = new Map<string, ChapterDetail>();
 const timingsCache = new Map<string, AudioTimingManifest>();
 
@@ -38,6 +40,14 @@ export async function getStoryDetail(slug: string): Promise<StoryDetail> {
   if (cached) return cached;
   const data = await fetchJson<StoryDetail>(`data/stories/${slug}.json`);
   storyCache.set(slug, data);
+  return data;
+}
+
+export async function getSketchGallery(slug: string): Promise<SketchGallery> {
+  const cached = sketchCache.get(slug);
+  if (cached) return cached;
+  const data = await fetchJson<SketchGallery>(`phac-hoa/${slug}/gallery.json`);
+  sketchCache.set(slug, data);
   return data;
 }
 

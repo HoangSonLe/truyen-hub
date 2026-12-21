@@ -1,6 +1,15 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
-import { ArrowDownToLine, ArrowUpDown, ArrowUpToLine, BookOpen, Eye, Sparkles, UserRound } from 'lucide-react';
+import {
+  ArrowDownToLine,
+  ArrowUpDown,
+  ArrowUpToLine,
+  BookOpen,
+  Eye,
+  Images,
+  Sparkles,
+  UserRound,
+} from 'lucide-react';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getStoryDetail } from '../lib/data';
 import { formatCompactNumber, formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
@@ -167,6 +176,15 @@ export function StoryDetailPage() {
                 className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
               >
                 Xem bản gốc đầy đủ
+              </Link>
+            )}
+            {story.sketchSlug && (
+              <Link
+                to={`/truyen/${story.sketchSlug}/phac-hoa`}
+                className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
+              >
+                <Images className="h-4 w-4" />
+                Phác họa
               </Link>
             )}
           </div>

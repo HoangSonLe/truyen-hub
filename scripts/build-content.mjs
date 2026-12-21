@@ -439,6 +439,11 @@ function build() {
       ...(meta.guest ? { guest: true } : {}),
     };
 
+    // Ảnh phác họa commit sẵn ở public/phac-hoa/<slug>/ (scripts/import-phac-hoa.mjs); bản Muse dùng chung bộ của bản gốc
+    const sketchSlug = [slug, meta.originalSlug].find(
+      (s) => s && fs.existsSync(path.join(PUBLIC_DIR, 'phac-hoa', s, 'gallery.json'))
+    );
+
     const storyDetail = {
       slug,
       title: meta.title,
@@ -458,6 +463,7 @@ function build() {
       totalListeningMinutes,
       hasAiAudio,
       ...editionFields,
+      ...(sketchSlug ? { sketchSlug } : {}),
       chapters: chapterSummaries,
       lore: [],
     };

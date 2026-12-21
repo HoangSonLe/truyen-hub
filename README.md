@@ -7,6 +7,7 @@ Web đọc truyện chữ tĩnh (Vite + React + Tailwind), chạy trên GitHub P
 - Nghe truyện bằng giọng có sẵn của trình duyệt (Web Speech API) — nút loa trên thanh công cụ.
 - Nút hộp quà "Ủng hộ" trên menu: mở popup ảnh vui kèm mã QR, xáo ngẫu nhiên, có nút lưu ảnh.
 - Nút "vBook" trên menu: popup hướng dẫn gắn extension My Lane vào app vBook, có nút chép link kho [vbook-extensions](https://github.com/HoangSonLe/vbook-extensions) (`SITE_CONFIG.vbookRepoUrl`).
+- Trang "Phác họa" (`#/truyen/<slug>/phac-hoa`): ảnh nhân vật, bối cảnh, vật phẩm chia theo quyển và nhóm, cuộn xem hết một lượt; nút hiện ở trang truyện khi có ảnh.
 
 ## Cấu trúc
 
@@ -16,8 +17,10 @@ content/stories/<slug>/
 └── chapters/*.md     # Chương (frontmatter: number, title, arc, publishedAt)
 content/donate/       # Ảnh ủng hộ tác giả (png/jpg/webp/avif/gif)
 public/covers/        # Ảnh bìa
+public/phac-hoa/<slug>/  # Ảnh phác họa WebP + gallery.json (sinh bằng import-phac-hoa.mjs, commit thẳng)
 scripts/
 ├── sync-from-second-brain.mjs  # Lấy chương đã commit từ repo nguồn, cắt ghi chú nội bộ
+├── import-phac-hoa.mjs         # Nén ảnh phác họa từ thư mục máy -> public/phac-hoa/<slug>/
 └── build-content.mjs           # Biên dịch content/ -> public/data/ (chạy tự động trước dev/build)
 ```
 
@@ -47,6 +50,21 @@ Bạn bè để truyện trong repo GitHub public của họ; khai báo repo và
 Chép ảnh vào `content/donate/` rồi commit/push — xong. Lúc build, `build-content.mjs` tự thu ảnh về tối đa 1600px (JPEG; GIF giữ nguyên) ra `public/donate/` và ghi danh sách vào `public/data/donate.json`. Thư mục trống thì nút "Ủng hộ" tự ẩn.
 
 Trước khi thêm, thử quét QR trong ảnh bằng app ngân hàng: ảnh AI ghép QR nhỏ, nghiêng hoặc bị vẽ lại có thể quét không ra.
+
+## Ảnh phác họa
+
+Ảnh gốc (PNG vài MB/ảnh) để ngoài repo, ví dụ `D:\AnhPhacHoa\TanTro\`. Thư mục này chứa các gói ảnh: file `*.zip` xuất từ Muse AI hoặc thư mục con đã giải nén. Mỗi gói có `gallery.json` ở gốc (mảng `{ "path", "name", "volume", "group" }`) và ảnh nằm trong `gallery/<path>`. Gói có chữ `den-trang` trong tên bị bỏ qua.
+
+```bash
+node scripts/import-phac-hoa.mjs --source "D:\AnhPhacHoa\TanTro" --story tan-tro
+```
+
+Script nén mỗi ảnh xuống WebP ~100 KB (rộng tối đa 1000px), ghi vào `public/phac-hoa/<slug>/` cùng `gallery.json`, rồi chỉ việc commit/push. Nên gọi thẳng bằng `node`: chạy `npm run ... -- --source` trong PowerShell sẽ mất tham số.
+
+- Ảnh cùng quyển + nhóm + tên (`name`) được gộp thành 1 mục, hiện cạnh nhau như nhiều cách hình dung; gói xếp trước theo tên thì ảnh hiện trước. Muốn đổi tên hoặc gộp/tách, sửa `name` trong `gallery.json` của gói nguồn rồi chạy lại.
+- Ghi chú nội bộ (`note`) không lên web. Muốn thêm lời giới thiệu cho độc giả, thêm `"desc"` vào mục tương ứng trong `public/phac-hoa/<slug>/gallery.json`; lần import sau vẫn giữ.
+- Ảnh không đổi thì file WebP giống hệt từng byte nên git không ghi thêm; ảnh xóa khỏi nguồn thì WebP cũ cũng bị xóa. Chỉ ảnh vẽ lại mới làm lịch sử repo tăng (~100 KB/ảnh).
+- Bản Muse (`originalSlug`) dùng chung bộ ảnh của bản gốc.
 
 ## Đếm lượt đọc (Cloudflare Worker + D1)
 

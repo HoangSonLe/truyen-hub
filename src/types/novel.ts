@@ -119,6 +119,8 @@ export interface StorySummary {
 }
 
 export interface StoryDetail extends StorySummary {
+  /** Slug có bộ ảnh phác họa (chính nó hoặc bản gốc), trang ở /truyen/<sketchSlug>/phac-hoa */
+  sketchSlug?: string;
   arcs: ArcInfo[];
   chapters: ChapterMeta[];
   lore: LoreDoc[];
@@ -182,4 +184,32 @@ export interface DonateImage {
 
 export interface DonateGallery {
   images: DonateImage[];
+}
+
+export interface SketchImage {
+  src: string;
+  width: number;
+  height: number;
+}
+
+/** 1 nhân vật / bối cảnh / vật phẩm; nhiều ảnh = nhiều cách hình dung */
+export interface SketchItem {
+  name: string;
+  desc?: string;
+  images: SketchImage[];
+}
+
+export interface SketchGroup {
+  id: string;
+  items: SketchItem[];
+}
+
+export interface SketchVolume {
+  id: string;
+  groups: SketchGroup[];
+}
+
+export interface SketchGallery {
+  story: string;
+  volumes: SketchVolume[];
 }

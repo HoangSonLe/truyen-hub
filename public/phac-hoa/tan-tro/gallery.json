@@ -1,0 +1,2020 @@
+{
+  "story": "tan-tro",
+  "volumes": [
+    {
+      "id": "chung",
+      "groups": [
+        {
+          "id": "than",
+          "items": [
+            {
+              "name": "Ẩn Diện — Vạn Tướng Quỷ Miện",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/an-dien.webp?v=0ea903e8",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_an_dien.webp?v=98346c57",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bức Màng Tinh Không & Bóng Ngoại Thần",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/buc-mang-tinh-khong.webp?v=baea906c",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Chung Yên — Chung Yên Hoàng Hôn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/chung-yen.webp?v=ab9355d2",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_chung_yen.webp?v=3d089190",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Dạ Mộng — Vô Để Chi Mộng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/da-mong.webp?v=3bfa056b",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_da_mong.webp?v=491123a4",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đức Giáo Hoàng — Quan Tài Chì Bạch Tháp",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/giao-hoang-quan-tai-chi.webp?v=7b904105",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Huyết Thực — Xích Nhục Chi Mẫu",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/huyet-thuc.webp?v=56b23b79",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_huyet_thuc.webp?v=f4314a50",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nguyên Sơ Liệt Nhật & Khí Cụ Giết Thần",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/nguyen-so-liet-nhat.webp?v=21cd07fd",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tân Cựu Nhật & Tùng Thần",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/tan-cuu-nhat-tung-than.webp?v=25c9bcf3",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thệ Ước — Vĩnh Hằng Thiên Bình",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/the-uoc.webp?v=83959d5f",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_the_uoc.webp?v=5435051e",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thiên Công — Vạn Vật Tái Chú Giả",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/thien-cong.webp?v=816cc83e",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_thien_cong.webp?v=7b7fc190",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tịnh Diệm — Thực Nhật Tịnh Tôn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/tinh-diem.webp?v=b066f2ec",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/than/god_tinh_diem.webp?v=1ce6039a",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "di-thu",
+          "items": [
+            {
+              "name": "Bệnh nhân Thất Tâm Chứng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/di-thu/benh-nhan-that-tam-chung.webp?v=0ac937a5",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Dị biến Huyết Thực của Ông Cả",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/di-thu/di-bien-huyet-thuc-ong-ca.webp?v=2b49e755",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Dị thú rìa Phế Lô Uyên",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/di-thu/di-thu-phe-lo-uyen.webp?v=c1d9a485",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thú bốn chân vảy trắng Rừng Xương",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/di-thu/thu-vay-trang-rung-xuong.webp?v=1b592414",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Khôi Lỗi Thép Đen Kỷ 2 nhiễm Sương Đỏ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/di-thu/khoi-loi-thep-den-ky-2.webp?v=7db515fe",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bảng dị thú & hiệu ứng Sương Đỏ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/di-thu/entity_di_thu_hieu_ung.webp?v=061641f5",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "dong-phuc",
+          "items": [
+            {
+              "name": "Đồng phục 1 — Tu sinh & Cha xứ Nhà Nguyện",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-1-nha-nguyen.webp?v=bd5ba41a",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 2 — Đội Tuần Đêm Tịnh Diệm",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-2-tuan-dem-tinh-diem.webp?v=d9106387",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 3 — Hỏa Hình Quan (Tòa Án Tịnh Hỏa)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-3-hoa-hinh-quan.webp?v=c1591ef9",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 4 — Sở Kiểm Duyệt Tự Cổ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-4-so-kiem-duyet.webp?v=139a9574",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 5 — Giám Khế Quan (Ngân Hàng Thệ Ước)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-5-giam-khe-quan.webp?v=110d95d8",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 6 — Tu Hội Cổ Khí",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-6-tu-hoi-co-khi.webp?v=33c9c7e5",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 7 — Hồng Y Đại Giáo Khu",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-7-hong-y-dai-giao-khu.webp?v=ecdc34ca",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng phục 8 — Tầm Khư Giả & Bách Diện Tụ Hội",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/dong-phuc/dong-phuc-8-tam-khu-bach-dien.webp?v=60e1cd07",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vat-pham",
+          "items": [
+            {
+              "name": "Biểu tượng / dấu sáp 6 hệ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/bieu-tuong-dau-sap-6-he.webp?v=3f505d15",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/prop_bieu_tuong.webp?v=ae54a64c",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cơ khí dân sinh — Thiết Long, xe áp giải, đèn khí",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/co-khi-dan-sinh-thiet-long.webp?v=549431cd",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Định Thần Tán 3 hạng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/dinh-than-tan-3-hang.webp?v=223d90cc",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hộp Cót Thanh Tẩy (Kaelen)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/hop-cot-kaelen.webp?v=00c18839",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Quân bị hạng nặng Kỷ 3",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/quan-bi-hang-nang.webp?v=eeeaaa9f",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thánh Hỏa bề mặt — kính màu & bàn thờ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/thanh-hoa-be-mat-kinh-mau.webp?v=23dfd5b3",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tiền tệ 3 bậc & Khế Phiếu Thệ Ước",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/tien-te-3-bac-khe-phieu.webp?v=4fa96071",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/vat-pham/prop_money.webp?v=372dd23f",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "truyen-tranh",
+          "items": [
+            {
+              "name": "Trang mở đầu Chương 1 (truyện tranh)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/truyen-tranh/style_anchor_v2_color.webp?v=43a0a345",
+                  "width": 933,
+                  "height": 1400
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/truyen-tranh/style_anchor_v1_bw.webp?v=a68a5ca5",
+                  "width": 933,
+                  "height": 1400
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quyen-1",
+      "groups": [
+        {
+          "id": "nhan-vat",
+          "items": [
+            {
+              "name": "Lucien Vance 24t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/01-lucien-vance.webp?v=9818741c",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/lucien_q1_ref.webp?v=a534caf9",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Clara Graves 12t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/02-clara-graves.webp?v=5b41eda9",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/clara_q1_ref.webp?v=a38838c4",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thầy Arthur Graves ~50t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/03-arthur-graves.webp?v=85903690",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_graves_fb.webp?v=32e24569",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Silas Corvus 38t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/04-silas-corvus.webp?v=60a3c80f",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_silas_fb.webp?v=ad7c11e6",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Lão Bram ~58t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/05-lao-bram.webp?v=a5e5be32",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_bram.webp?v=0058d78b",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đội Tuần Đêm Tịnh Diệm",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/06-doi-tuan-dem-tinh-diem.webp?v=e7292b37",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_patrol.webp?v=2444bc1b",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Kaelen Thorne 27t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/07-kaelen-thorne.webp?v=5d590add",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_kaelen_q1.webp?v=e42125e1",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Maren ~42t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/08-maren.webp?v=1b5892c8",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_maren.webp?v=58124a14",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cha xứ Bernard 73-75t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/09-bernard.webp?v=d175bc2d",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_bernard.webp?v=72843890",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Oswald Krenn 49t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/10-oswald-krenn.webp?v=9168255e",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_oswald.webp?v=78076623",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tobias Wren ~60t trông 80t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/11-tobias-wren.webp?v=0c3eda4f",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_tobias.webp?v=67d9b719",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nora Fenwick 19-21t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/12-nora-fenwick.webp?v=523141cb",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_nora.webp?v=2b971a8b",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hồng Y Gideon Marsh dáng ngoài 60t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/13-gideon-marsh.webp?v=207b0894",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_marsh.webp?v=35712034",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Janus ~30t Kẻ Bóp Diêm",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/14-janus.webp?v=772108ac",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_janus.webp?v=acfaafee",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Pell đầu mối chợ đen",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/15-pell.webp?v=035c2198",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_pell.webp?v=5cdb1a90",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Elly & con gái 6t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/16-elly-va-con-gai.webp?v=0bd2b8f2",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_elly.webp?v=3e475f9e",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Garrick Q1 48t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/17-garrick-q1.webp?v=672b0ab4",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_garrick_q1.webp?v=cbb54cea",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Toby 20t & Vera 33t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/18-toby-vera.webp?v=26c9d8a5",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_toby_vera.webp?v=d66ed880",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hagen Thính Tro",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/19-hagen.webp?v=945727e7",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_hagen.webp?v=393230e3",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Rusk Kẻ Trùm Chăn Xám",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/20-rusk.webp?v=46b1a0aa",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_rusk.webp?v=55e366a4",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bà Greta ~50t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/21-ba-greta.webp?v=5ab34b87",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_ba_greta.webp?v=7ca4b44d",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Lão Hob thợ rèn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/22-lao-hob.webp?v=ec614e12",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_hob.webp?v=387dd7fe",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Milo 9-11t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/23-milo.webp?v=6c8bd054",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_milo.webp?v=0a11313c",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Ông Hal",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/24-ong-hal.webp?v=5baac65a",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_ong_hal.webp?v=6d649015",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Ông Cả Làng Xương Trắng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/25-ong-ca.webp?v=aa3c349e",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_ong_ca.webp?v=19aba388",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Varek >35t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/26-varek.webp?v=237aa121",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_varek.webp?v=3936197b",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Dren >30t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/27-dren.webp?v=c8ee018f",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_dren.webp?v=2d05ae58",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Harrow >40t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/28-harrow.webp?v=220c4d79",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_harrow.webp?v=0f7c6fd7",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nhóm nạn nhân trích tủy",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/29-nhom-nan-nhan-trich-tuy.webp?v=6e3eb2f3",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_nan_nhan_tuy.webp?v=563d4c10",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Viên trinh sát cao gầy đội Kaelen",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/30-trinh-sat-cao-gay.webp?v=1ffcc135",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nhóm NPC nền Q1 (9 người)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/31-npc-nen-9-nguoi.webp?v=97097767",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Matthias Falk (Phó Phán Quan Đặc Phái)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/nhan-vat/char_matthias_falk.webp?v=1e78a6da",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boi-canh",
+          "items": [
+            {
+              "name": "Ngõ mưa & mặt ngoài tiệm thuốc bỏ hoang",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/01-ngo-mua-tiem-thuoc-ngoai.webp?v=56e7edd8",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_apothecary_ext.webp?v=d3a9b287",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Phòng tầng trệt tiệm thuốc bỏ hoang",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/02-phong-tret-tiem-thuoc.webp?v=f1cc6fb1",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/apothecary_int_ref.webp?v=1e403fa7",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hầm rễ thuốc",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/03-ham-re-thuoc.webp?v=c40d6131",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/cellar_ref.webp?v=d22c207e",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tường đá đen rìa tây & Xưởng Máu từ xa",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/04-tuong-da-den-ria-tay.webp?v=dd43a3f4",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_town_west_wall.webp?v=f0c36be8",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đáy khe Phế Lô Uyên",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/05-day-khe-phe-lo-uyen.webp?v=fe3c2ca4",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_ashpit.webp?v=70b94ae5",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Quán Tro Đỏ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/06-quan-tro-do.webp?v=efe782cf",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_red_ash_tavern.webp?v=fceb8980",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Xưởng Máu Số Tư",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/07-xuong-mau-so-tu.webp?v=c03677c6",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_blood_mill.webp?v=00669254",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hầm muối da Khu Tro Thải",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/08-ham-muoi-da.webp?v=09eaa40f",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_tannery_cellar.webp?v=120504c2",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Rừng Xương",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/09-rung-xuong.webp?v=ae048dd3",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_bone_forest.webp?v=c433fa04",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cổng Sắt Rìa Tây",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/10-cong-sat-ria-tay.webp?v=9cecd7c1",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_iron_gate.webp?v=8f464d0d",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Làng Xương Trắng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/11-lang-xuong-trang.webp?v=4bb9b08e",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_lang_xuong_trang.webp?v=3f15b524",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hầm Nấm Nhiệt Lò & Ngõ Lò Nguội",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/12-ham-nam-ngo-lo-nguoi.webp?v=35ea6cc4",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_ham_nam.webp?v=8ab10791",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Kho Phụ Số Bốn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/13-kho-phu-so-bon.webp?v=5faba378",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_kho_phu_so_bon.webp?v=7b69fbd4",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hầm Tủy Sống",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/14-ham-tuy-song.webp?v=dce7527a",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_ham_tuy_song.webp?v=2d9843a0",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nhà Nguyện & Tháp Chuông",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/15-nha-nguyen-thap-chuong.webp?v=9f626248",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/loc_nha_nguyen.webp?v=e4f16f92",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Kênh & Cầu Gỗ Đêm Thả Đèn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/16-kenh-cau-go-dem-tha-den.webp?v=2e2cbdb8",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đèo Sắt",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/17-deo-sat.webp?v=b3563cf1",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bản đồ Tàn Đăng Trấn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/18-ban-do-tan-dang-tran.webp?v=ff8d843e",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh Q1-01 — Đêm mưa rìa tây (Ch.1)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/19-canh-q1-01-dem-mua-ria-tay.webp?v=9cc57dae",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh Q1-02 — Bão Sương Đỏ trước Cổng Sắt (Ch.25–26)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/20-canh-q1-02-bao-suong-do-cong-sat.webp?v=ebee795f",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh Q1-03 — Đêm Thả Đèn phá vây (Hồi 3)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/21-canh-q1-03-dem-tha-den.webp?v=f352e547",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh Q1-04 — Hầm Tủy Sống (Hồi 4)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/22-canh-q1-04-ham-tuy-song.webp?v=54835da7",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh Q1-05 — Hồi chuông cuối Bernard (Ch.133)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/boi-canh/23-canh-q1-05-hoi-chuong-cuoi.webp?v=27b3d386",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vat-pham",
+          "items": [
+            {
+              "name": "Súng kíp hai nòng Lucien",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/01-sung-kip-hai-nong-lucien.webp?v=e0a89147",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_shotgun.webp?v=78458c5a",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồng hồ quả quýt nứt kính",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/02-dong-ho-qua-quyt-nut-kinh.webp?v=cca51e2c",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_pocketwatch.webp?v=03b26ea8",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hộp thiếc đen",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/03-hop-thiec-den.webp?v=94ea195d",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_tinbox_kit.webp?v=d1505804",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đèn dầu chụp đồng đục lỗ",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/04-den-dau-chup-dong-duc-lo.webp?v=0b79acda",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_cellar_lamp.webp?v=b86b0793",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Giấy dầu mật mã Graves",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/05-giay-dau-mat-ma-graves.webp?v=62b5d4a3",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_cipher_paper.webp?v=f153568f",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đèn Tịnh Diệm",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/06-den-tinh-diem.webp?v=4e5803f0",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_purify_lamp.webp?v=20fd05d8",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Mảnh mật thư mực tro",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/07-manh-mat-thu-muc-tro.webp?v=b38f31f4",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_ash_note.webp?v=06819f7b",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Ống Định Thần Tán sạch",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/08-ong-dinh-than-tan.webp?v=def4e85a",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_dinh_than_tan.webp?v=d7794bf1",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Mảnh ống ngắm Mắt Khư",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/09-manh-ong-ngam-mat-khu.webp?v=fa7348b2",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_broken_scope.webp?v=2e127726",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hộp Cót Thanh Tẩy Kaelen",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/10-hop-cot-thanh-tay-kaelen.webp?v=a4633040",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Phù Chì & Song Ấn Lò Khóa",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/11-phu-chi-song-an-lo-khoa.webp?v=28a29773",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_phu_chi_song_an.webp?v=31caf641",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Mảnh đồng cổ Bậc 8",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/12-manh-dong-co-bac-8.webp?v=4c8eb4cc",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_manh_dong_bac8.webp?v=fba0772c",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Giấy thông hành, thẻ hộ khẩu & dấu sáp",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/13-giay-thong-hanh-the-ho-khau.webp?v=d057f1a4",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_giay_to_dau_an.webp?v=4196c77b",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Di Hạch & hộp chì sáp trắng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/14-di-hach-hop-chi-sap-trang.webp?v=7bdbb795",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thẻ bát giác Khối Tây — Mười bảy",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/15-the-bat-giac-khoi-tay-muoi-bay.webp?v=ff763428",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bùa xương khô & Mảnh #3 Giáo Luật Tam Phân",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/16-bua-xuong-kho-manh-giao-luat.webp?v=fa534f6d",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Xương hóa thạch truy tung & hộp đồng vỏ chì",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/17-xuong-hoa-thach-truy-tung.webp?v=4386057f",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hộp nhạc cơ khí",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-1/vat-pham/prop_music_box.webp?v=96018943",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "quyen-2",
+      "groups": [
+        {
+          "id": "nhan-vat",
+          "items": [
+            {
+              "name": "Alistair Pym ~58t (Phó Ban Sở Kiểm Duyệt)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_alistair_pym.webp?v=28addb46",
+                  "width": 1000,
+                  "height": 750
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_alistair_pym-2.webp?v=ad7310ad",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Anselm Kroll >40t (Giám Khế Quan Thệ Ước)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_anselm_kroll.webp?v=3df355e9",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bà Hettie ~52t (chủ trọ Hẻm Ống Xả)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_ba_hettie.webp?v=5b831992",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bà Ruth ~55t (cầm trịch Chợ Đêm)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_ba_ruth.webp?v=442927e1",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_ba_ruth-2.webp?v=834bdd32",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Ba khách mặt nạ sáp trắng Bách Diện (Ch.177–178)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_bach_dien_ba_khach.webp?v=9dd4cf61",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bramwell >40t & phụ tá cuối 20 (thu nợ nhánh Harrow)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_bramwell.webp?v=ec1d4e14",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Clara Finch 14t (thợ phụ đồng hồ)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_clara_finch.webp?v=e5b149e2",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_clara_finch-2.webp?v=931d11e7",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Corbin ~38t (đặc phái Sở Kiểm Duyệt)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_corbin.webp?v=77faa7e6",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_corbin-2.webp?v=afb92f8a",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Davy Holt 17t (gác tập sự Cầu Đá Tầng Giữa)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_davy_holt.webp?v=bc1c1b57",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_davy_holt-2.webp?v=4cae04df",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Edmund Vale ~54t (cựu chủ tiệm đồng hồ / cựu kế toán Thệ Ước)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_edmund_vale.webp?v=09118581",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_edmund_vale-2.webp?v=a6c7bc7d",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Garrick ~48t (Quyển 2, cựu Tu Sĩ Cổ Khí)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_garrick_q2.webp?v=39357699",
+                  "width": 1000,
+                  "height": 750
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_garrick.webp?v=6fd6022e",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Kaelen Thorne 29t (Quyển 2)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_kaelen_q2.webp?v=6f718678",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Khách quen Phố Dây Cót (Garrow, Halstead, Tobb)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_khach_pho_day_cot.webp?v=e3628c44",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Lão Sáp Xám ~60t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_lao_sap_xam.webp?v=17e3d09b",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_lao_sap_xam-2.webp?v=c3c5e347",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Maren ~44t (Quyển 2, đầu mối Chợ Đêm)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_maren_q2.webp?v=123f1af3",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Matthias Falk ~46t (Phó Phán Quan Đặc Phái, Quyển 2)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_matthias_falk.webp?v=8adf49df",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nils ~31t",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_nils.webp?v=547dab67",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_nils-2.webp?v=c975c59f",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "NPC Chợ Đêm phụ (Orson Breen, 2 gác cống, phụ việc quầy Maren)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_npc_cho_dem_phu.webp?v=14128e14",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tay buôn mặt nạ sáp xám (tay chân Lão Sáp Xám, Ch.178)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_tay_buon_sap_xam.webp?v=f317a947",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Trinh sát cao gầy của Kaelen + 3 đồng đội",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_trinh_sat_kaelen.webp?v=698bc4f6",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tro Lạnh (Lucien 26t, danh tính Chợ Đêm)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_tro_lanh.webp?v=a5a019c5",
+                  "width": 1000,
+                  "height": 667
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_tro_lanh-2.webp?v=8e3400dc",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Walter Finch (Lucien 26t, vỏ bọc tiệm đồng hồ)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_walter_finch.webp?v=5ec42258",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/nhan-vat/char_walter_finch-2.webp?v=9b4006da",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "boi-canh",
+          "items": [
+            {
+              "name": "Cảnh biểu tượng Q2-01 — Tiệm đồng hồ E. Vale",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/canh_q2_01_tiem_dong_ho.webp?v=aa9cea01",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh Q2-02 Sảnh Ngân Hàng Thệ Ước (Kroll, Bramwell, Walter)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/canh_q2_02_tang_kinh_trang.webp?v=ebe6a027",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh biểu tượng Q2-03 — Quầy gỗ đen Chợ Đêm",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/canh_q2_03_quay_go_den.webp?v=dd8bd9d8",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cảnh biểu tượng Q2-04 — Khóa Kỷ Hai: trong/ngoài",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/canh_q2_04_khoa_ky_hai.webp?v=0381351d",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cầu Đá Tầng Giữa",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_cau_da_tang_giua.webp?v=8eac86da",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Chợ Đêm Cống Ngầm",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_cho_dem_cong_ngam.webp?v=47a51d19",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_cho_dem_cong_ngam-2.webp?v=f5a03a05",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hắc Thiết Bảo — toàn cảnh 4 tầng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_hac_thiet_bao.webp?v=3538cae0",
+                  "width": 1000,
+                  "height": 563
+                },
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_hac_thiet_bao-2.webp?v=410052d5",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hẻm Ống Xả & phòng áp mái trọ Bà Hettie",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_hem_ong_xa.webp?v=aa2982b6",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Mặt cắt dọc Hắc Thiết Bảo (5 lớp + cống ngầm/Giếng Cạn)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_mat_cat_hac_thiet_bao.webp?v=912f9916",
+                  "width": 933,
+                  "height": 1400
+                }
+              ]
+            },
+            {
+              "name": "Ngân Hàng Thệ Ước — sảnh tầng kính trắng",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_ngan_hang_the_uoc.webp?v=4322ed33",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Sở Kiểm Duyệt Tự Cổ & kho hầm ngăn sắt",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_so_kiem_duyet.webp?v=de9ee826",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Tiệm đồng hồ E. Vale — nội thất",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_tiem_e_vale.webp?v=05cf8e67",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Xưởng Cối Xay Cũ & rãnh thoát phía đông",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/boi-canh/loc_xuong_coi_xay_cu.webp?v=481e4e50",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        },
+        {
+          "id": "vat-pham",
+          "items": [
+            {
+              "name": "Chủ liệu Bậc 7 (lõi mắt đồng, kính phóng đại, dầu thạch anh)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_chu_lieu_bac_7.webp?v=a7b969e9",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đạn Ấn Giải Cấu + đầu đạn bẹp của Kaelen",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_dan_an_giai_cau.webp?v=9422dc84",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Di vật Ngăn 17 (bản vẽ, công thức, Sổ Phạt, dấu kho, kính thiên văn)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_di_vat_ngan_17.webp?v=c7ae7784",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Đồ nghề đồng hồ (khay dầu, nhện cơ khí, quay lệch tâm)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_do_nghe_dong_ho.webp?v=ab66a53e",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Hộp niêm sáp Kiểm Duyệt + lon bạc hà cạnh bếp gang",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_hop_sap_do_lon_bac_ha.webp?v=10244a72",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Khế Phiếu Ngân Hàng Thệ Ước & trát hủy, dấu sáp cán cân, chùm chìa đồng tiệm E. Vale",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_khe_phieu_the_uoc.webp?v=35941525",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Khóa đồng Kỷ Hai (3 khe lẫy)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_khoa_dong_ky_hai.webp?v=bdb55823",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Nẹp Khóa Nhiệt (Tro Lạnh)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_khoa_nhiet.webp?v=668bc7f6",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Mảnh đĩa đồng Kỷ Hai phủ bụi muối sáp xám truy vết",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_manh_dia_dong_ky_hai.webp?v=d2c39d80",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bộ ngụy trang Tro Lạnh (mặt nạ sắt + áo tơi + lanh quấn cổ tay)",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_nguy_trang_tro_lanh.webp?v=521537cf",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Cuộn ống chì móp ẩn lõi bạc cổ & mảnh bản đồng khắc sơ đồ, lọ nước chua",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_ong_chi_bac_co.webp?v=9ea82899",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Thẻ đồng rỉ vệt tro (Maren) & thẻ sắt bảo lãnh + thẻ đồng số ghế",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_the_dong_maren.webp?v=224eef8a",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Xe sàn lồng sắt bạt đen Khoang Giếng Cạn",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_xe_san_long_sat.webp?v=7e65a996",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Xương hóa thạch nứt đôi & hũ Định Thần Tán",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/quyen-2/vat-pham/prop_xuong_hoa_thach_dinh_than.webp?v=fd93ca8a",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
