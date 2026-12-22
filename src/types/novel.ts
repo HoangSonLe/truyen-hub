@@ -43,6 +43,8 @@ export interface ChapterMeta {
   listeningMinutes: number;
   hasAiAudio: boolean;
   audioTracks: AudioTrack[];
+  /** Mã băm nội dung chương, đổi khi sửa chương (vBook dùng để bỏ cache) */
+  rev?: string;
   hasMuse?: boolean;
   hasOriginal?: boolean;
 }
@@ -75,6 +77,7 @@ export interface ChapterDetail {
   readingMinutes: number;
   listeningMinutes: number;
   audioTracks: AudioTrack[];
+  rev?: string;
   paragraphs: ChapterParagraph[];
   prevChapter: { number: number; title: string; kind?: ChapterKind } | null;
   nextChapter: { number: number; title: string; kind?: ChapterKind } | null;

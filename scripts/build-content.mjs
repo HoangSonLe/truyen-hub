@@ -1,3 +1,4 @@
+import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
 import matter from 'gray-matter';
@@ -326,6 +327,12 @@ function build() {
         hasAiAudio: audioTracks.some((t) => t.engine === 'neural-mp3'),
         audioTracks,
         paragraphs,
+        // Mã phiên bản nội dung: sửa chương cũ là đổi rev, vBook thấy link chương mới nên tải lại thay vì dùng cache
+        rev: crypto
+          .createHash('sha1')
+          .update(JSON.stringify([parsed.data.title || '', parsed.data.timeline || '', paragraphs]))
+          .digest('hex')
+          .slice(0, 8),
       });
     }
 
@@ -383,6 +390,7 @@ function build() {
         readingMinutes: ch.readingMinutes,
         listeningMinutes: ch.listeningMinutes,
         audioTracks: ch.audioTracks,
+        rev: ch.rev,
         paragraphs: ch.paragraphs,
         prevChapter: prev
           ? { number: prev.number, title: prev.title, ...(prev.kind ? { kind: prev.kind } : {}) }
@@ -426,6 +434,7 @@ function build() {
       listeningMinutes: ch.listeningMinutes,
       hasAiAudio: ch.hasAiAudio,
       audioTracks: ch.audioTracks,
+      rev: ch.rev,
       ...(museChapterNumbers ? { hasMuse: museChapterNumbers.has(ch.number) } : {}),
       ...(originalChapterNumbers
         ? { hasOriginal: originalChapterNumbers.has(ch.number) }
