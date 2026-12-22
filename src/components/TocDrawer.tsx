@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Sparkles, X } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { scrollChildToCenter } from '../lib/scroll';
+import { chapterPath } from '../lib/site-meta.mjs';
 import type { StoryDetail } from '../types/novel';
 
 interface TocDrawerProps {
@@ -78,7 +79,7 @@ export function TocDrawer({
                       <Link
                         key={ch.number}
                         ref={active ? activeRef : undefined}
-                        to={`/doc/${story.slug}/${ch.number}`}
+                        to={chapterPath(story.slug, ch.number)}
                         onClick={onClose}
                         className={`flex items-center justify-between gap-2 rounded-xl px-3 py-2 text-sm transition-colors ${
                           active

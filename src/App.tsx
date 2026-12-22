@@ -1,4 +1,4 @@
-import { HashRouter, Route, Routes } from 'react-router-dom';
+import { BrowserRouter, Route, Routes } from 'react-router-dom';
 import { Footer } from './components/Footer';
 import { Navbar } from './components/Navbar';
 import { ThemeProvider } from './context/ThemeContext';
@@ -7,10 +7,13 @@ import { ReaderPage } from './pages/ReaderPage';
 import { SketchGalleryPage } from './pages/SketchGalleryPage';
 import { StoryDetailPage } from './pages/StoryDetailPage';
 
+// '/truyen-hub/' → '/truyen-hub' (chạy ở gốc domain thì '/')
+const ROUTER_BASENAME = import.meta.env.BASE_URL.replace(/\/$/, '') || '/';
+
 export function App() {
   return (
     <ThemeProvider>
-      <HashRouter>
+      <BrowserRouter basename={ROUTER_BASENAME}>
         <div className="flex min-h-screen flex-col">
           <Navbar />
           <main className="flex-1">
@@ -24,7 +27,7 @@ export function App() {
           </main>
           <Footer />
         </div>
-      </HashRouter>
+      </BrowserRouter>
     </ThemeProvider>
   );
 }

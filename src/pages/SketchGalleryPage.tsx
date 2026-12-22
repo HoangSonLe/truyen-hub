@@ -3,19 +3,11 @@ import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft } from 'lucide-react';
 import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getSketchGallery, getStoryDetail } from '../lib/data';
+import { usePageMeta } from '../lib/seo';
+import { SKETCH_GROUP_LABELS, sketchDescription, sketchPath, sketchTitle, storyPath } from '../lib/site-meta.mjs';
 import type { SketchGallery, SketchItem, StoryDetail } from '../types/novel';
 
-const GROUP_LABELS: Record<string, string> = {
-  'nhan-vat': 'Nhân vật',
-  'boi-canh': 'Bối cảnh',
-  'vat-pham': 'Vật phẩm',
-  than: 'Thần linh',
-  'di-thu': 'Dị thú',
-  'dong-phuc': 'Đồng phục',
-  'truyen-tranh': 'Truyện tranh',
-};
-
-const groupLabel = (id: string) => GROUP_LABELS[id] ?? id;
+const groupLabel = (id: string) => SKETCH_GROUP_LABELS[id] ?? id;
 
 function volumeShortLabel(id: string) {
   const m = /^quyen-(\d+)$/.exec(id);
@@ -67,6 +59,16 @@ export function SketchGalleryPage() {
   const [error, setError] = useState<string | null>(null);
   const [activeId, setActiveId] = useState<string | null>(null);
   const navRef = useRef<HTMLElement>(null);
+
+  usePageMeta(
+    gallery && story
+      ? {
+          title: sketchTitle(story.title),
+          description: sketchDescription(story.title, gallery),
+          path: sketchPath(gallery.story),
+        }
+      : null
+  );
 
   useEffect(() => {
     if (!slug) return;
@@ -131,7 +133,7 @@ export function SketchGalleryPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
         <p className="text-red-600 dark:text-red-400">{error}</p>
-        <Link to={slug ? `/truyen/${slug}` : '/'} className="mt-4 inline-block text-amber-600 underline">
+        <Link to={slug ? storyPath(slug) : '/'} className="mt-4 inline-block text-amber-600 underline">
           Về trang truyện
         </Link>
       </div>
@@ -152,7 +154,7 @@ export function SketchGalleryPage() {
   return (
     <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6">
       <Link
-        to={`/truyen/${slug}`}
+        to={storyPath(slug!)}
         className="inline-flex items-center gap-1.5 text-sm text-stone-500 hover:text-amber-600 dark:text-slate-400"
       >
         <ArrowLeft className="h-4 w-4" />

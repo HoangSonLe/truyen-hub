@@ -14,6 +14,8 @@ import { ScrollButtons } from '../components/ScrollButtons';
 import { assetUrl, getStoryDetail } from '../lib/data';
 import { formatCompactNumber, formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
 import { scrollChildToCenter } from '../lib/scroll';
+import { usePageMeta } from '../lib/seo';
+import { chapterPath, sketchPath, storyDescription, storyPath, storyTitle } from '../lib/site-meta.mjs';
 import { getStoryHistory } from '../lib/storage';
 import { getStoryViews, type StoryViews } from '../lib/views';
 import type { StoryDetail } from '../types/novel';
@@ -29,6 +31,10 @@ export function StoryDetailPage() {
   const activeRef = useRef<HTMLAnchorElement>(null);
 
   const history = useMemo(() => (slug ? getStoryHistory(slug) : null), [slug]);
+
+  usePageMeta(
+    story ? { title: storyTitle(story), description: storyDescription(story), path: storyPath(story.slug) } : null
+  );
 
   useEffect(() => {
     if (!slug) return;
@@ -144,7 +150,7 @@ export function StoryDetailPage() {
           <div className="mt-5 flex flex-wrap gap-2">
             {firstChapter && (
               <Link
-                to={`/doc/${story.slug}/${firstChapter.number}`}
+                to={chapterPath(story.slug, firstChapter.number)}
                 className="inline-flex items-center gap-2 rounded-xl bg-amber-600 px-5 py-2.5 text-sm font-semibold text-white hover:bg-amber-700"
               >
                 <BookOpen className="h-4 w-4" />
@@ -153,7 +159,7 @@ export function StoryDetailPage() {
             )}
             {history && (
               <Link
-                to={`/doc/${story.slug}/${history.chapterNumber}`}
+                to={chapterPath(story.slug, history.chapterNumber)}
                 className="inline-flex items-center gap-2 rounded-xl border border-stone-300 px-5 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
               >
                 {Number.isInteger(history.chapterNumber)
@@ -163,7 +169,7 @@ export function StoryDetailPage() {
             )}
             {story.museSlug && (
               <Link
-                to={`/truyen/${story.museSlug}`}
+                to={storyPath(story.museSlug)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-amber-500/40 bg-amber-50/70 px-4 py-2.5 text-sm font-semibold text-amber-800 hover:border-amber-500 dark:border-amber-500/30 dark:bg-amber-500/10 dark:text-amber-300"
               >
                 <Sparkles className="h-4 w-4" />
@@ -172,7 +178,7 @@ export function StoryDetailPage() {
             )}
             {story.originalSlug && (
               <Link
-                to={`/truyen/${story.originalSlug}`}
+                to={storyPath(story.originalSlug)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
               >
                 Xem bản gốc đầy đủ
@@ -180,7 +186,7 @@ export function StoryDetailPage() {
             )}
             {story.sketchSlug && (
               <Link
-                to={`/truyen/${story.sketchSlug}/phac-hoa`}
+                to={sketchPath(story.sketchSlug)}
                 className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
               >
                 <Images className="h-4 w-4" />
@@ -257,7 +263,7 @@ export function StoryDetailPage() {
                 <li key={ch.number}>
                   <Link
                     ref={history?.chapterNumber === ch.number ? activeRef : undefined}
-                    to={`/doc/${story.slug}/${ch.number}`}
+                    to={chapterPath(story.slug, ch.number)}
                     className={`flex items-baseline justify-between gap-3 border-b border-dashed border-stone-200 py-2.5 text-sm hover:text-amber-600 dark:border-slate-800 ${
                       history?.chapterNumber === ch.number ? 'font-semibold text-amber-700 dark:text-amber-400' : ''
                     }`}

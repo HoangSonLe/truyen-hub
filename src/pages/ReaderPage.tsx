@@ -15,6 +15,8 @@ import {
   saveReaderPrefs,
   upsertReadingHistory,
 } from '../lib/storage';
+import { usePageMeta } from '../lib/seo';
+import { chapterDescription, chapterPath, chapterTitle, storyPath } from '../lib/site-meta.mjs';
 import { getStoryViews, recordChapterView } from '../lib/views';
 import type {
   ChapterDetail,
@@ -163,7 +165,7 @@ export function ReaderPage() {
     onAutoNext: () => {
       if (!chapter?.nextChapter) return;
       autoListenRef.current = true;
-      navigate(`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`);
+      navigate(chapterPath(chapter.storySlug, chapter.nextChapter.number));
     },
     // Chương sau đã tải sẵn thì đọc nối thẳng sang đó, trang chạy theo sau (onHandoff)
     getNextParagraphs: () => {
@@ -173,7 +175,7 @@ export function ReaderPage() {
     },
     onHandoff: () => {
       if (!chapter?.nextChapter) return;
-      navigate(`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`);
+      navigate(chapterPath(chapter.storySlug, chapter.nextChapter.number));
     },
   });
 
@@ -319,9 +321,9 @@ export function ReaderPage() {
       const target = e.target as HTMLElement | null;
       if (target && ['INPUT', 'TEXTAREA', 'SELECT'].includes(target.tagName)) return;
       if (e.key === 'ArrowLeft' && chapter?.prevChapter) {
-        navigate(`/doc/${chapter.storySlug}/${chapter.prevChapter.number}`);
+        navigate(chapterPath(chapter.storySlug, chapter.prevChapter.number));
       } else if (e.key === 'ArrowRight' && chapter?.nextChapter) {
-        navigate(`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`);
+        navigate(chapterPath(chapter.storySlug, chapter.nextChapter.number));
       } else if (e.key === 't' || e.key === 'T') {
         setTocOpen((v) => !v);
       } else if (e.key === 's' || e.key === 'S') {
@@ -331,6 +333,19 @@ export function ReaderPage() {
     window.addEventListener('keydown', onKeyDown);
     return () => window.removeEventListener('keydown', onKeyDown);
   }, [chapter, navigate]);
+
+  const pageMeta = useMemo(
+    () =>
+      chapter
+        ? {
+            title: chapterTitle(chapter),
+            description: chapterDescription(chapter),
+            path: chapterPath(chapter.storySlug, chapter.number),
+          }
+        : null,
+    [chapter]
+  );
+  usePageMeta(pageMeta);
 
   const themeStyle = THEME_STYLES[prefs.theme];
   const arcTitle = useMemo(
@@ -432,7 +447,7 @@ export function ReaderPage() {
     return (
       <div className="mx-auto max-w-3xl px-4 py-16 text-center">
         <p className="text-red-600 dark:text-red-400">{error}</p>
-        <Link to={slug ? `/truyen/${slug}` : '/'} className="mt-4 inline-block text-amber-600 underline">
+        <Link to={slug ? storyPath(slug) : '/'} className="mt-4 inline-block text-amber-600 underline">
           Quay lại trang truyện
         </Link>
       </div>
@@ -461,7 +476,7 @@ export function ReaderPage() {
       <div className={`sticky top-14 z-30 border-b ${themeStyle.border} ${themeStyle.pageBg}`}>
         <div className="mx-auto flex max-w-5xl items-center justify-between gap-2 px-4 py-2 sm:px-6">
           <div className="flex min-w-0 items-center gap-2 text-xs sm:text-sm">
-            <Link to={`/truyen/${chapter.storySlug}`} className="truncate font-semibold hover:text-amber-600">
+            <Link to={storyPath(chapter.storySlug)} className="truncate font-semibold hover:text-amber-600">
               {chapter.storyTitle}
             </Link>
             <span className={themeStyle.muted}>/</span>
@@ -479,7 +494,7 @@ export function ReaderPage() {
             </span>
             {chapter.prevChapter && (
               <Link
-                to={`/doc/${chapter.storySlug}/${chapter.prevChapter.number}`}
+                to={chapterPath(chapter.storySlug, chapter.prevChapter.number)}
                 title={`Chương trước (←): ${chapter.prevChapter.title}`}
                 aria-label="Chương trước"
                 className={toolButton}
@@ -489,7 +504,7 @@ export function ReaderPage() {
             )}
             {chapter.nextChapter && (
               <Link
-                to={`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`}
+                to={chapterPath(chapter.storySlug, chapter.nextChapter.number)}
                 title={`Chương kế tiếp (→): ${chapter.nextChapter.title}`}
                 aria-label="Chương kế tiếp"
                 className={toolButton}
@@ -682,7 +697,7 @@ export function ReaderPage() {
         <nav className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2" aria-label="Chuyển chương">
           {chapter.prevChapter ? (
             <Link
-              to={`/doc/${chapter.storySlug}/${chapter.prevChapter.number}`}
+              to={chapterPath(chapter.storySlug, chapter.prevChapter.number)}
               className={`group flex flex-col gap-1 rounded-[14px] border px-4 py-3.5 text-left transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.paperBg} ${themeStyle.border} ${themeStyle.paperShadow}`}
             >
               <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>
@@ -715,7 +730,7 @@ export function ReaderPage() {
 
           {chapter.nextChapter ? (
             <Link
-              to={`/doc/${chapter.storySlug}/${chapter.nextChapter.number}`}
+              to={chapterPath(chapter.storySlug, chapter.nextChapter.number)}
               className={`group flex flex-col items-end gap-1 rounded-[14px] border px-4 py-3.5 text-right transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.nextPrimaryBg} ${themeStyle.nextPrimaryBorder} ${themeStyle.paperShadow}`}
             >
               <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>
@@ -735,7 +750,7 @@ export function ReaderPage() {
             </Link>
           ) : (
             <Link
-              to={`/truyen/${chapter.storySlug}`}
+              to={storyPath(chapter.storySlug)}
               className={`group flex flex-col items-end gap-1 rounded-[14px] border px-4 py-3.5 text-right transition-all duration-150 hover:-translate-y-0.5 hover:border-amber-500 ${themeStyle.nextPrimaryBg} ${themeStyle.nextPrimaryBorder} ${themeStyle.paperShadow}`}
             >
               <span className={`inline-flex items-center gap-1 text-[11px] font-bold uppercase tracking-[0.06em] ${themeStyle.accent}`}>

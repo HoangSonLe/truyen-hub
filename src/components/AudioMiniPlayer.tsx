@@ -16,6 +16,7 @@ import {
 import { useAudio, type SleepTimerMode } from '../context/AudioContext';
 import { assetUrl } from '../lib/data';
 import { formatTimeSeconds } from '../lib/format';
+import { chapterPath } from '../lib/site-meta.mjs';
 
 const SPEED_OPTIONS = [0.75, 1.0, 1.15, 1.25, 1.5, 1.75, 2.0];
 const SLEEP_OPTIONS: { value: SleepTimerMode; label: string }[] = [
@@ -208,7 +209,7 @@ export function AudioMiniPlayer() {
       <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-3 py-2 sm:px-6">
         {/* Story + Chapter info */}
         <Link
-          to={`/doc/${chapter.storySlug}/${chapter.number}`}
+          to={chapterPath(chapter.storySlug, chapter.number)}
           className="flex min-w-0 flex-1 items-center gap-3 group"
         >
           {chapter.storyCover && (

@@ -4,6 +4,7 @@ import { Bookmark, Clock, Headphones, Quote, Trash2 } from 'lucide-react';
 import { StoryCard } from '../components/StoryCard';
 import { useAudio } from '../context/AudioContext';
 import { assetUrl, getCatalog, getChapterDetail } from '../lib/data';
+import { chapterPath, storyPath } from '../lib/site-meta.mjs';
 import {
   getBookmarkedSlugs,
   getParagraphBookmarks,
@@ -117,7 +118,7 @@ export function LibraryPage() {
                 >
                   {item.storyCover && (
                     <Link
-                      to={`/truyen/${item.storySlug}`}
+                      to={storyPath(item.storySlug)}
                       className="h-24 w-16 shrink-0 overflow-hidden rounded-lg bg-stone-900"
                     >
                       <img
@@ -129,7 +130,7 @@ export function LibraryPage() {
                   )}
                   <div className="min-w-0 flex-1">
                     <Link
-                      to={`/truyen/${item.storySlug}`}
+                      to={storyPath(item.storySlug)}
                       className="block truncate text-base font-bold text-stone-900 hover:text-amber-700 dark:text-slate-100"
                     >
                       {item.storyTitle}
@@ -143,7 +144,7 @@ export function LibraryPage() {
                     </p>
                     <div className="mt-2.5 flex items-center gap-2">
                       <Link
-                        to={`/doc/${item.storySlug}/${item.chapterNumber}`}
+                        to={chapterPath(item.storySlug, item.chapterNumber)}
                         className="rounded-lg bg-amber-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-amber-700"
                       >
                         Đọc tiếp
@@ -194,7 +195,7 @@ export function LibraryPage() {
                 className="flex items-start justify-between gap-4 rounded-2xl border border-stone-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"
               >
                 <Link
-                  to={`/doc/${q.storySlug}/${q.chapterNumber}?p=${q.paragraphIndex}`}
+                  to={`${chapterPath(q.storySlug, q.chapterNumber)}?p=${q.paragraphIndex}`}
                   className="min-w-0 flex-1 group"
                 >
                   <div className="text-xs font-semibold text-amber-700 dark:text-amber-400">

@@ -4,6 +4,8 @@ import { Sparkles, UserRound } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
 import { assetUrl, getCatalog } from '../lib/data';
 import { formatDateVi, formatStatusLabel, formatViewCount } from '../lib/format';
+import { usePageMeta } from '../lib/seo';
+import { HOME_DESCRIPTION, HOME_TITLE, storyPath } from '../lib/site-meta.mjs';
 import { getAllStoryViews } from '../lib/views';
 import type { StorySummary } from '../types/novel';
 
@@ -11,6 +13,8 @@ export function HomePage() {
   const [stories, setStories] = useState<StorySummary[] | null>(null);
   const [storyViews, setStoryViews] = useState<Record<string, number> | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  usePageMeta({ title: HOME_TITLE, description: HOME_DESCRIPTION, path: '/' });
 
   useEffect(() => {
     let cancelled = false;
@@ -44,7 +48,7 @@ export function HomePage() {
         {stories?.map((s) => (
           <Link
             key={s.slug}
-            to={`/truyen/${s.slug}`}
+            to={storyPath(s.slug)}
             className="flex gap-4 rounded-2xl border border-stone-200 bg-white p-4 transition-colors hover:border-amber-500 dark:border-slate-800 dark:bg-slate-900/60"
           >
             {s.cover && (

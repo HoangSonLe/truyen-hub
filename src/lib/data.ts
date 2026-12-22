@@ -16,7 +16,8 @@ const timingsCache = new Map<string, AudioTimingManifest>();
 
 export function assetUrl(relativePath: string): string {
   const clean = relativePath.replace(/^\/+/, '');
-  return `./${clean}`;
+  // Tính từ base (/truyen-hub/), không tính từ trang hiện tại: ./ sẽ hỏng ở trang lồng nhau như /doc/tan-tro/1/
+  return `${import.meta.env.BASE_URL}${clean}`;
 }
 
 async function fetchJson<T>(relativePath: string): Promise<T> {

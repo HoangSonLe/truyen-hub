@@ -4,10 +4,23 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>My Lane — Truyện Chữ Nguyên Sang</title>
-    <meta
-      name="description"
-      content="My Lane — Đọc truyện chữ nguyên sang tiếng Việt."
-    />
+    <meta name="description" content="Đọc truyện chữ nguyên sang tiếng Việt — gọn, nhẹ, tập trung vào câu chữ." />
+    <!-- scripts/prerender.mjs chèn nội dung chữ của từng trang vào #root cho máy tìm kiếm; có JS thì ẩn đi để React vẽ trang -->
+    <script>document.documentElement.classList.add('js');</script>
+    <style>
+      .js .prerendered { display: none; }
+      .prerendered { max-width: 46rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; line-height: 1.75; color: #1c1917; }
+      .prerendered h1 { margin: 0.5rem 0 1rem; font-size: 1.75rem; font-weight: 700; line-height: 1.3; }
+      .prerendered h2 { margin: 2rem 0 0.75rem; font-size: 1.25rem; font-weight: 700; }
+      .prerendered p, .prerendered ul, .prerendered dl { margin: 0.75rem 0; }
+      .prerendered ul { padding-left: 1.25rem; list-style: disc; }
+      .prerendered a { color: #b45309; text-decoration: underline; }
+      .prerendered img { max-width: 100%; height: auto; border-radius: 0.75rem; }
+      .prerendered blockquote { margin: 1rem 0; padding-left: 1rem; border-left: 3px solid #d97706; font-style: italic; }
+      .prerendered hr { width: 30%; margin: 2rem auto; border-color: #d6d3d1; }
+      .prerendered dt { float: left; clear: left; width: 7rem; color: #78716c; }
+      .prerendered dd { margin-left: 7rem; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link

@@ -2,6 +2,7 @@ import { Headphones, BookText, Sparkles, UserRound } from 'lucide-react';
 import { Link } from 'react-router-dom';
 import { assetUrl } from '../lib/data';
 import { formatMinutes, formatStatusLabel, formatWordCount } from '../lib/format';
+import { storyPath } from '../lib/site-meta.mjs';
 import type { StorySummary } from '../types/novel';
 
 interface StoryCardProps {
@@ -11,7 +12,7 @@ interface StoryCardProps {
 export function StoryCard({ story }: StoryCardProps) {
   return (
     <Link
-      to={`/truyen/${story.slug}`}
+      to={storyPath(story.slug)}
       className="group flex flex-col overflow-hidden rounded-2xl border border-stone-200/90 bg-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-amber-500/50 hover:shadow-md dark:border-slate-800 dark:bg-slate-900/90"
     >
       <div className="relative aspect-[2/3] w-full overflow-hidden bg-stone-900">

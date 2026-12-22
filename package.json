@@ -10,7 +10,7 @@
     "predev": "npm run content:build",
     "dev": "vite --host",
     "prebuild": "npm run content:build",
-    "build": "tsc --noEmit && vite build",
+    "build": "tsc --noEmit && vite build && node scripts/prerender.mjs",
     "preview": "vite preview"
   },
   "dependencies": {
