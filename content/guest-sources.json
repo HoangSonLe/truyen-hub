@@ -7,6 +7,13 @@
       "repo": "ten-github-cua-ban/ten-repo",
       "ref": "main",
       "path": "truyen"
+    },
+    {
+      "id": "heimdallll",
+      "enabled": true,
+      "repo": "Heimdallll/WriteStoryByAI",
+      "ref": "main",
+      "path": "truyen"
     }
   ]
 }
