@@ -7,10 +7,12 @@ import {
   BookOpen,
   Eye,
   Images,
+  Share2,
   Sparkles,
   UserRound,
 } from 'lucide-react';
 import { ScrollButtons } from '../components/ScrollButtons';
+import { ShareButton } from '../components/ShareButton';
 import { assetUrl, getStoryDetail } from '../lib/data';
 import { formatCompactNumber, formatDateVi, formatStatusLabel, formatWordCount } from '../lib/format';
 import { scrollChildToCenter } from '../lib/scroll';
@@ -193,6 +195,15 @@ export function StoryDetailPage() {
                 Phác họa
               </Link>
             )}
+            <ShareButton
+              shareTitle={story.title}
+              path={storyPath(story.slug)}
+              label="Chia sẻ truyện"
+              className="inline-flex items-center gap-1.5 rounded-xl border border-stone-300 px-4 py-2.5 text-sm font-semibold hover:border-amber-500 dark:border-slate-700"
+            >
+              <Share2 className="h-4 w-4" />
+              Chia sẻ
+            </ShareButton>
           </div>
         </div>
       </section>

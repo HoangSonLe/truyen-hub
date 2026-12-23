@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 import { createPortal } from 'react-dom';
 import { Check, Copy, Puzzle, X } from 'lucide-react';
 import { SITE_CONFIG } from '../config/site';
+import { copyText } from '../lib/clipboard';
 
 interface VbookModalProps {
   open: boolean;
@@ -13,14 +14,6 @@ const STEPS = [
   'Mở app vBook, vào mục Extension (Tiện ích), chọn thêm kho rồi dán link vừa chép.',
   `Cài “${SITE_CONFIG.name}” trong danh sách hiện ra là đọc được ngay trong app.`,
 ];
-
-function selectContents(el: HTMLElement) {
-  const range = document.createRange();
-  range.selectNodeContents(el);
-  const selection = window.getSelection();
-  selection?.removeAllRanges();
-  selection?.addRange(range);
-}
 
 export function VbookModal({ open, onClose }: VbookModalProps) {
   const [copied, setCopied] = useState(false);
@@ -50,16 +43,7 @@ export function VbookModal({ open, onClose }: VbookModalProps) {
   }, [copied]);
 
   const copy = async () => {
-    try {
-      await navigator.clipboard.writeText(url);
-      setCopied(true);
-    } catch {
-      // Clipboard API bị chặn (http, webview trong app): bôi đen link, thử execCommand,
-      // không được thì link vẫn đang bôi đen để người đọc tự chép
-      if (!linkRef.current) return;
-      selectContents(linkRef.current);
-      if (document.execCommand('copy')) setCopied(true);
-    }
+    if (await copyText(url, linkRef.current)) setCopied(true);
   };
 
   if (!open) return null;

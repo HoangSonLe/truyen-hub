@@ -1,9 +1,10 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useNavigate, useParams } from 'react-router-dom';
-import { ChevronLeft, ChevronRight, List, Settings, Sparkles, Square, Volume2, X } from 'lucide-react';
+import { ChevronLeft, ChevronRight, List, Settings, Share2, Sparkles, Square, Volume2, X } from 'lucide-react';
 import { ListenBar } from '../components/ListenBar';
 import { ReaderSettingsModal } from '../components/ReaderSettingsModal';
 import { ScrollButtons } from '../components/ScrollButtons';
+import { ShareButton } from '../components/ShareButton';
 import { TocDrawer } from '../components/TocDrawer';
 import { useWebSpeech } from '../hooks/useWebSpeech';
 import { getChapterDetail, getStoryDetail, peekChapterDetail } from '../lib/data';
@@ -522,6 +523,14 @@ export function ReaderPage() {
                 {speech.isPlaying ? <Square className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
               </button>
             )}
+            <ShareButton
+              shareTitle={`${chapter.storyTitle} — ${chapter.title}`}
+              path={chapterPath(chapter.storySlug, chapter.number)}
+              label="Chia sẻ chương"
+              className={toolButton}
+            >
+              <Share2 className="h-3.5 w-3.5" />
+            </ShareButton>
             <button type="button" onClick={() => setTocOpen(true)} title="Mục lục (T)" className={toolButton}>
               <List className="h-3.5 w-3.5" />
               <span className="hidden sm:inline">Mục lục</span>
