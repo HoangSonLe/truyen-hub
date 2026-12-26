@@ -8,6 +8,7 @@ export const HOME_DESCRIPTION = 'Đọc truyện chữ nguyên sang tiếng Vi�
 export const SKETCH_GROUP_LABELS = {
   'nhan-vat': 'Nhân vật',
   'boi-canh': 'Bối cảnh',
+  'ban-do': 'Bản đồ',
   'vat-pham': 'Vật phẩm',
   than: 'Thần linh',
   'di-thu': 'Dị thú',

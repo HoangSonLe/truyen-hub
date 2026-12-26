@@ -408,6 +408,66 @@
               ]
             }
           ]
+        },
+        {
+          "id": "ban-do",
+          "items": [
+            {
+              "name": "Bản đồ Đại Lục Tàn Tro",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/ban-do/01-dai-luc-gothic-tieng-viet-mau.webp?v=c151f226",
+                  "width": 1000,
+                  "height": 750
+                },
+                {
+                  "src": "phac-hoa/tan-tro/chung/ban-do/02-dai-luc-full-v2-mau.webp?v=244fd6fc",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bản đồ Thánh Đô Thực Nhật",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/ban-do/03-khu-vuc-thanh-do-mau.webp?v=c4e7acd2",
+                  "width": 1000,
+                  "height": 750
+                }
+              ]
+            },
+            {
+              "name": "Bản đồ Liên Minh Tam Vương Quốc",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/ban-do/04-khu-vuc-tam-vuong-quoc-v2-mau.webp?v=973dfd48",
+                  "width": 1000,
+                  "height": 750
+                }
+              ]
+            },
+            {
+              "name": "Bản đồ Hoang Vực — Tuyến Thiết Long",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/ban-do/05-khu-vuc-hoang-vuc-thiet-long-mau.webp?v=831d6ca2",
+                  "width": 1000,
+                  "height": 563
+                }
+              ]
+            },
+            {
+              "name": "Bản đồ Giáo Phận Tây Bắc",
+              "images": [
+                {
+                  "src": "phac-hoa/tan-tro/chung/ban-do/06-khu-vuc-tay-bac-v2-mau.webp?v=f93e4d0b",
+                  "width": 1000,
+                  "height": 750
+                }
+              ]
+            }
+          ]
         }
       ]
     },
