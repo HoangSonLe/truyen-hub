@@ -54,6 +54,8 @@ function cleanName(name) {
   return String(name || '')
     .replace(/\s*🔒\s*SPOILER/giu, '')
     .replace(/\s*\(mục \d+\)/giu, '')
+    // Gói ảnh gốc còn ghi tên cũ; Q1 đã đổi thành Corvin để không trùng Garrick ở Q2
+    .replace(/^Garrick Q1(?=\s|$)/u, 'Corvin')
     .replace(/\s+/g, ' ')
     .trim();
 }
