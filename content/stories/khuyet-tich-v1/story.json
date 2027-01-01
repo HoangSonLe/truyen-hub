@@ -1,0 +1,26 @@
+{
+  "slug": "khuyet-tich-v1",
+  "sourceDir": "03 - Khuyết Tích/luu-tru",
+  "chaptersDir": "chuong-v1",
+  "originalSlug": "khuyet-tich",
+  "editionLabel": "Bản v1",
+  "title": "Khuyết Tích (Bản v1)",
+  "subtitle": "Bản viết đầu · 49 chương · đã dừng, thay bằng bản viết lại",
+  "author": "Lê Hoàng Sơn",
+  "cover": "covers/khuyet-tich.jpg",
+  "status": "hiatus",
+  "genres": ["Linh Dị", "Dân Gian", "Kinh Dị", "Trinh Thám"],
+  "tags": ["Bản v1", "Dị Bản Cổ Tích", "Hồ Sơ Độc Lập", "Nguyên Sang"],
+  "featured": false,
+  "showTimeline": true,
+  "defaultVoice": "web-speech",
+  "updatedAt": "2027-01-01",
+  "synopsis": "Bản viết đầu tiên của 《Khuyết Tích》, 49 chương, dừng ở Hồ Sơ 29. Giữ lại để đối chiếu với bản viết lại từ đầu năm 2027.\n\nThư Khố Dân Gian ở số 19 Phố Hàng Giấy giữ một Tủ Gỗ Lim ba ngăn: Ngăn 1 Cổ Tích Khuyết, Ngăn 2 Đồng Dao và Bài Vè, Ngăn 3 Truyền Miệng và Kiêng Kỵ Nghề. Mỗi Hồ Sơ là một dị bản tối của tích cũ, do thủ kho Trịnh Hoài Ân sưu tầm, có cả những chuyến điền dã để lại di chứng trên chính người sưu tầm.",
+  "arcs": [
+    { "id": "quyen-1", "number": 1, "title": "Cuốn 1: Tủ Gỗ Lim" },
+    { "id": "quyen-2", "number": 2, "title": "Cuốn 2: Tủ Gỗ Lim" },
+    { "id": "quyen-3", "number": 3, "title": "Cuốn 3" },
+    { "id": "quyen-4", "number": 4, "title": "Cuốn 4" },
+    { "id": "quyen-5", "number": 5, "title": "Cuốn 5: Đa Vùng Miền" }
+  ]
+}
