@@ -1,39 +1,59 @@
 {
   "slug": "khuyet-tich",
   "sourceDir": "03 - Khuyết Tích",
-  "museSlug": "khuyet-tich-muse",
   "title": "Khuyết Tích",
   "subtitle": "Chép để nhớ, cấm đọc thành tiếng",
   "author": "Lê Hoàng Sơn",
   "cover": "covers/khuyet-tich.jpg",
   "status": "ongoing",
-  "genres": ["Linh Dị", "Dân Gian", "Kinh Dị", "Trinh Thám"],
-  "tags": ["Dị Bản Cổ Tích", "Đồng Dao", "Quái Đàm", "Hồ Sơ Độc Lập", "Nguyên Sang"],
+  "genres": [
+    "Linh Dị",
+    "Dân Gian",
+    "Kinh Dị",
+    "Trinh Thám"
+  ],
+  "tags": [
+    "Dị Bản Cổ Tích",
+    "Đồng Dao",
+    "Cổ Tích Nước Ngoài",
+    "Hồ Sơ Độc Lập",
+    "Nguyên Sang"
+  ],
   "featured": true,
   "showTimeline": true,
   "defaultVoice": "web-speech",
-  "updatedAt": "2026-12-17",
-  "synopsis": "“Chép để nhớ, cấm đọc thành tiếng.”\n\nNgười ta hay tưởng cổ tích và đồng dao sinh ra để ru trẻ con ngủ. Thật ra ngày xưa các cụ kể mấy chuyện ấy quanh bếp lửa ban đêm là để nhắc nhau: thứ gì ngoài kia tuyệt đối đừng tò mò chạm vào.\n\nCuối ngõ hẹp Phố Hàng Giấy có một thư khố dân gian cũ kỹ, nơi đặt chiếc Tủ Gỗ Lim ba ngăn đóng dấu son đỏ khuyết góc. Tiếp quản chùm chìa khóa từ người thầy cũ, Trịnh Hoài Ân lần lượt mở lại những cuộn băng cassette điền dã, xấp giấy dó úa vàng và lời kể rải rác khắp các thập niên — để gặp lại phần tối bị lược bỏ của Trương Chi, Bắc Kim Thang, Bà Già Áo Đỏ, Trầu Cau, Cây Tre Trăm Đốt hay Chi Chi Chành Chành.\n\nMỗi hồ sơ là một câu chuyện đứng riêng trọn vẹn, khi bi thương ma mị, khi lạnh gáy giữa đêm mưa sông nước. Nhưng thi thoảng một cái tên thoáng qua, một con dấu vỡ góc hay vệt nước lạnh tanh mùi bùn sông đọng dưới đáy ly trà lại khẽ nhắc rằng: những tích cũ kia chưa bao giờ chịu nằm yên trên giấy.",
+  "updatedAt": "2027-01-01",
+  "synopsis": "“Chép để nhớ, cấm đọc thành tiếng.”\n\nCuối ngõ Hàng Giấy có một thư khố dân gian cũ, nơi đặt chiếc Tủ Gỗ Lim ba ngăn. Mỗi hồ sơ trong tủ là một tài liệu trần: một lá thư không gửi, một biên bản bị gạch, một cuộn băng, một bệnh án, một sổ cứu đói. Và mỗi hồ sơ là một cuộc cãi nhau với một tích cũ: Tấm Cám, Trương Chi, Thạch Sanh, Đá Vọng Phu, rồi Bạch Xà, Lọ Lem, Râu Xanh, Cô bé bán diêm… Tích gốc nói dối ở đâu, hồ sơ kéo chỗ ấy ra.\n\nSáu mùa, mỗi mùa một kho tích và một người ở thư khố phải trả giá. Trịnh Hoài Ân đọc hồ sơ thành tiếng để làm bản âm thanh, và bị người quanh mình quên dần. Phan Minh Triết nghe lại băng, và bắt đầu nhớ những việc không phải của mình. Ngoài ngõ, trẻ con bắt đầu hát những bài đồng dao bằng đúng lời cổ mà sách bây giờ không in.\n\nMỗi chương đứng riêng, một tích, một sắc thái: khi ma mị, khi hài đen, khi bi, khi nhân tính. Không ai giảng luật. Không ai thú tội trọn vụ. Không câu nào chấm điểm.",
   "arcs": [
     {
       "id": "quyen-1",
       "number": 1,
-      "title": "Cuốn 1: Tủ Gỗ Lim Mở Ngăn"
+      "title": "Mùa 1: Người Không Có Trong Sổ"
     },
     {
       "id": "quyen-2",
       "number": 2,
-      "title": "Cuốn 2: Sương Ngõ & Bãi Bồi"
+      "title": "Mùa 2: Ngăn Ngoại Lai"
     },
     {
       "id": "quyen-3",
       "number": 3,
-      "title": "Cuốn 3: Đồi Sương & Bếp Kín"
+      "title": "Mùa 3: Đồng Dao"
     },
     {
       "id": "quyen-4",
       "number": 4,
-      "title": "Cuốn 4: Nhịp Cưa & Bến Phá"
+      "title": "Mùa 4: Sử Chép Sai"
+    },
+    {
+      "id": "quyen-5",
+      "number": 5,
+      "title": "Mùa 5: Sự Tích"
+    },
+    {
+      "id": "quyen-6",
+      "number": 6,
+      "title": "Mùa 6: Người Đọc Cuối"
     }
   ]
 }
